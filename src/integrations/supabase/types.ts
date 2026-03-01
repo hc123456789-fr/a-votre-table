@@ -14,16 +14,300 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      addresses: {
+        Row: {
+          city: string
+          created_at: string
+          id: string
+          is_default: boolean | null
+          label: string
+          lat: number | null
+          lng: number | null
+          postal_code: string
+          street: string
+          user_id: string
+        }
+        Insert: {
+          city: string
+          created_at?: string
+          id?: string
+          is_default?: boolean | null
+          label?: string
+          lat?: number | null
+          lng?: number | null
+          postal_code: string
+          street: string
+          user_id: string
+        }
+        Update: {
+          city?: string
+          created_at?: string
+          id?: string
+          is_default?: boolean | null
+          label?: string
+          lat?: number | null
+          lng?: number | null
+          postal_code?: string
+          street?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      chef_availability: {
+        Row: {
+          available: boolean
+          chef_id: string
+          created_at: string
+          date: string
+          id: string
+        }
+        Insert: {
+          available?: boolean
+          chef_id: string
+          created_at?: string
+          date: string
+          id?: string
+        }
+        Update: {
+          available?: boolean
+          chef_id?: string
+          created_at?: string
+          date?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      chef_menus: {
+        Row: {
+          category: Database["public"]["Enums"]["menu_category"]
+          chef_id: string
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          photo_url: string | null
+        }
+        Insert: {
+          category?: Database["public"]["Enums"]["menu_category"]
+          chef_id: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          photo_url?: string | null
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["menu_category"]
+          chef_id?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          photo_url?: string | null
+        }
+        Relationships: []
+      }
+      chef_profiles: {
+        Row: {
+          created_at: string
+          cuisine_types: string[] | null
+          id: string
+          location: string | null
+          price_from: number | null
+          specialty: string | null
+          stripe_account_id: string | null
+          tagline: string | null
+          training: string | null
+          travel_radius_km: number | null
+          updated_at: string
+          user_id: string
+          verified_at: string | null
+          years_experience: number | null
+        }
+        Insert: {
+          created_at?: string
+          cuisine_types?: string[] | null
+          id?: string
+          location?: string | null
+          price_from?: number | null
+          specialty?: string | null
+          stripe_account_id?: string | null
+          tagline?: string | null
+          training?: string | null
+          travel_radius_km?: number | null
+          updated_at?: string
+          user_id: string
+          verified_at?: string | null
+          years_experience?: number | null
+        }
+        Update: {
+          created_at?: string
+          cuisine_types?: string[] | null
+          id?: string
+          location?: string | null
+          price_from?: number | null
+          specialty?: string | null
+          stripe_account_id?: string | null
+          tagline?: string | null
+          training?: string | null
+          travel_radius_km?: number | null
+          updated_at?: string
+          user_id?: string
+          verified_at?: string | null
+          years_experience?: number | null
+        }
+        Relationships: []
+      }
+      documents: {
+        Row: {
+          admin_notes: string | null
+          created_at: string
+          file_url: string
+          id: string
+          status: Database["public"]["Enums"]["document_status"]
+          type: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_notes?: string | null
+          created_at?: string
+          file_url: string
+          id?: string
+          status?: Database["public"]["Enums"]["document_status"]
+          type: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_notes?: string | null
+          created_at?: string
+          file_url?: string
+          id?: string
+          status?: Database["public"]["Enums"]["document_status"]
+          type?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      extra_profiles: {
+        Row: {
+          created_at: string
+          experience_level: string | null
+          hourly_rate: number | null
+          id: string
+          skills: string[] | null
+          updated_at: string
+          user_id: string
+          verified_at: string | null
+        }
+        Insert: {
+          created_at?: string
+          experience_level?: string | null
+          hourly_rate?: number | null
+          id?: string
+          skills?: string[] | null
+          updated_at?: string
+          user_id: string
+          verified_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          experience_level?: string | null
+          hourly_rate?: number | null
+          id?: string
+          skills?: string[] | null
+          updated_at?: string
+          user_id?: string
+          verified_at?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          created_at: string
+          full_name: string | null
+          id: string
+          location: string | null
+          phone: string | null
+          updated_at: string
+          user_id: string
+          verified: boolean
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          location?: string | null
+          phone?: string | null
+          updated_at?: string
+          user_id: string
+          verified?: boolean
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          location?: string | null
+          phone?: string | null
+          updated_at?: string
+          user_id?: string
+          verified?: boolean
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      assign_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: undefined
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "client" | "chef" | "extra" | "admin"
+      document_status: "pending" | "approved" | "rejected"
+      menu_category: "entree" | "plat" | "dessert" | "amuse_bouche" | "fromage"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +434,10 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["client", "chef", "extra", "admin"],
+      document_status: ["pending", "approved", "rejected"],
+      menu_category: ["entree", "plat", "dessert", "amuse_bouche", "fromage"],
+    },
   },
 } as const
