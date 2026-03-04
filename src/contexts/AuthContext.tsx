@@ -4,12 +4,20 @@ import { supabase } from "@/integrations/supabase/client";
 
 type AppRole = "client" | "chef" | "extra" | "admin";
 
+interface ProfileData {
+  full_name: string | null;
+  avatar_url: string | null;
+  phone: string | null;
+  bio: string | null;
+  location: string | null;
+}
+
 interface AuthContextType {
   user: User | null;
   session: Session | null;
   loading: boolean;
   roles: AppRole[];
-  profile: { full_name: string; avatar_url: string | null } | null;
+  profile: ProfileData | null;
   signOut: () => Promise<void>;
   refreshRoles: () => Promise<void>;
 }
@@ -31,7 +39,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const [roles, setRoles] = useState<AppRole[]>([]);
-  const [profile, setProfile] = useState<{ full_name: string; avatar_url: string | null } | null>(null);
+  const [profile, setProfile] = useState<ProfileData | null>(null);
 
   const fetchRoles = async (userId: string) => {
     const { data } = await supabase
@@ -44,7 +52,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const fetchProfile = async (userId: string) => {
     const { data } = await supabase
       .from("profiles")
-      .select("full_name, avatar_url")
+      .select("full_name, avatar_url, phone, bio, location")
       .eq("user_id", userId)
       .single();
     setProfile(data);
@@ -60,7 +68,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setSession(session);
         setUser(session?.user ?? null);
         if (session?.user) {
-          // Use setTimeout to avoid Supabase client deadlock
           setTimeout(() => {
             fetchRoles(session.user.id);
             fetchProfile(session.user.id);

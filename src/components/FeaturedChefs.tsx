@@ -1,4 +1,5 @@
-import { Star, MapPin } from "lucide-react";
+import { Star, MapPin, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import chef1 from "@/assets/chef-1.jpg";
 import chef2 from "@/assets/chef-2.jpg";
 import chef3 from "@/assets/chef-3.jpg";
@@ -37,10 +38,10 @@ const FeaturedChefs = () => {
   return (
     <section id="chefs" className="py-24 lg:py-32 bg-background">
       <div className="container mx-auto px-6 lg:px-12">
-        <h2 className="text-3xl lg:text-4xl font-serif font-medium text-center text-foreground tracking-tight">
+        <h2 className="text-3xl lg:text-5xl font-serif font-bold text-center text-foreground tracking-tight">
           Découvrez nos chefs
         </h2>
-        <p className="mt-4 text-center text-muted-foreground text-sm max-w-lg mx-auto">
+        <p className="mt-4 text-center text-muted-foreground text-base max-w-lg mx-auto">
           Des talents sélectionnés pour sublimer vos moments à table.
         </p>
 
@@ -48,49 +49,53 @@ const FeaturedChefs = () => {
           {chefs.map((chef, index) => (
             <div
               key={index}
-              className="group cursor-pointer"
+              className="group cursor-pointer bg-card rounded-xl overflow-hidden shadow-soft hover:shadow-card transition-all duration-300 hover:-translate-y-1"
             >
-              <div className="relative overflow-hidden aspect-[3/4] bg-muted">
+              <div className="relative overflow-hidden aspect-[3/4]">
                 <img
                   src={chef.image}
                   alt={chef.name}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   loading="lazy"
                 />
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[hsl(var(--overlay))]/60 to-transparent p-6">
+                  <div className="flex items-center gap-1.5 text-white">
+                    <Star size={14} className="fill-accent text-accent" />
+                    <span className="text-sm font-semibold">{chef.rating}</span>
+                    <span className="text-white/60 text-sm">({chef.reviews} avis)</span>
+                  </div>
+                </div>
               </div>
-              <div className="mt-5">
-                <h3 className="text-lg font-serif font-medium text-foreground">
+              <div className="p-6">
+                <h3 className="text-xl font-serif font-bold text-foreground">
                   {chef.name}
                 </h3>
                 <p className="text-sm text-muted-foreground mt-1">{chef.tagline}</p>
-                <div className="flex items-center gap-3 mt-3 text-sm text-muted-foreground">
-                  <span className="flex items-center gap-1">
-                    <MapPin size={14} strokeWidth={1.5} />
-                    {chef.location}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Star size={14} strokeWidth={1.5} className="fill-foreground text-foreground" />
-                    {chef.rating} ({chef.reviews})
+                <div className="flex items-center gap-1.5 mt-3 text-sm text-muted-foreground">
+                  <MapPin size={14} strokeWidth={1.5} />
+                  {chef.location}
+                </div>
+                <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
+                  <p className="text-sm font-semibold text-foreground">
+                    À partir de {chef.price}€<span className="font-normal text-muted-foreground">/pers.</span>
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent group-hover:gap-2 transition-all">
+                    Découvrir <ArrowRight size={14} />
                   </span>
                 </div>
-                <p className="mt-2 text-sm font-medium text-foreground">
-                  À partir de {chef.price}€/personne
-                </p>
-                <button className="mt-4 text-sm font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground transition-colors">
-                  Voir le profil
-                </button>
               </div>
             </div>
           ))}
         </div>
 
         <div className="mt-14 text-center">
-          <a
-            href="#"
-            className="inline-flex items-center justify-center px-8 py-3.5 text-sm font-medium tracking-wide uppercase border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+          <Link
+            to="/chefs"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-semibold tracking-wide uppercase border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-lg transition-all"
           >
             Tous nos chefs
-          </a>
+            <ArrowRight size={16} />
+          </Link>
         </div>
       </div>
     </section>
