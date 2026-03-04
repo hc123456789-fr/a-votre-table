@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import experienceImage from "@/assets/experience-dinner.jpg";
 
 const ExperienceSection = () => {
@@ -10,23 +11,23 @@ const ExperienceSection = () => {
           className="w-full h-full object-cover"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-foreground/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(var(--overlay))]/75 to-[hsl(var(--overlay))]/50" />
       </div>
 
-      <div className="relative z-10 container mx-auto px-6 lg:px-12 text-center max-w-2xl py-24">
-        <h2 className="text-3xl lg:text-5xl font-serif font-medium text-primary-foreground tracking-tight leading-tight">
+      <div className="relative z-10 container mx-auto px-6 lg:px-12 text-center max-w-3xl py-24">
+        <h2 className="text-4xl lg:text-6xl font-serif font-black text-white tracking-tight leading-tight">
           Un dîner qui reste.
         </h2>
-        <p className="mt-6 text-primary-foreground/80 text-sm sm:text-base leading-relaxed font-light">
-          Parce qu'un repas à la maison peut devenir un souvenir, nous sélectionnons des chefs
+        <p className="mt-8 text-white/80 text-base sm:text-lg leading-relaxed font-light max-w-xl mx-auto">
+          Parce qu'un repas à la maison peut devenir un souvenir impérissable, nous sélectionnons des chefs
           qui transforment chaque occasion en moment d'exception.
         </p>
-        <a
-          href="#chefs"
-          className="inline-flex items-center justify-center mt-10 px-8 py-3.5 text-sm font-medium tracking-wide uppercase bg-primary-foreground text-primary hover:bg-primary-foreground/90 transition-colors"
+        <Link
+          to="/chefs"
+          className="inline-flex items-center justify-center mt-10 px-10 py-4 text-sm font-semibold tracking-wide uppercase bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg transition-all shadow-elevated"
         >
           Découvrir nos chefs
-        </a>
+        </Link>
       </div>
     </section>
   );
