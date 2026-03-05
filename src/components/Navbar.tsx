@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Menu, X, LogOut, User, Bell } from "lucide-react";
+import { Menu, X, LogOut, User } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import logo from "@/assets/logo-avt.png";
@@ -25,7 +25,7 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border/60">
       <div className="container mx-auto px-6 lg:px-12">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+        <div className="flex items-center justify-between h-16 lg:h-18">
           <Link to="/" className="flex items-center gap-2.5">
             <img src={logo} alt="À Votre Table" className="h-9 w-9" />
             <span className="font-serif text-lg font-bold tracking-tight text-foreground">
@@ -33,19 +33,19 @@ const Navbar = () => {
             </span>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-7">
             <Link to="/chefs" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
               Nos Chefs
             </Link>
             <Link to="/extras-jobs" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-              Extras
+              Missions Extra
             </Link>
-            <a href="/#comment-ca-marche" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <Link to="/comment-ca-marche" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
               Comment ça marche
-            </a>
-            <a href="/#temoignages" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-              Témoignages
-            </a>
+            </Link>
+            <Link to="/faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+              FAQ
+            </Link>
           </div>
 
           <div className="hidden lg:flex items-center gap-3">
@@ -72,7 +72,7 @@ const Navbar = () => {
                 </Link>
                 <Link
                   to="/auth/signup"
-                  className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg transition-colors"
+                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-xl transition-colors"
                 >
                   Créer un compte
                 </Link>
@@ -91,10 +91,11 @@ const Navbar = () => {
 
         {isOpen && (
           <div className="lg:hidden pb-6 border-t border-border animate-fade-in">
-            <div className="flex flex-col gap-4 pt-4">
+            <div className="flex flex-col gap-3 pt-4">
               <Link to="/chefs" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">Nos Chefs</Link>
-              <Link to="/extras-jobs" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">Extras</Link>
-              <a href="/#comment-ca-marche" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">Comment ça marche</a>
+              <Link to="/extras-jobs" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">Missions Extra</Link>
+              <Link to="/comment-ca-marche" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">Comment ça marche</Link>
+              <Link to="/faq" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">FAQ</Link>
               {user ? (
                 <>
                   <Link to={getDashboardPath()} onClick={() => setIsOpen(false)} className="text-sm font-semibold text-foreground">Mon espace</Link>
@@ -103,7 +104,7 @@ const Navbar = () => {
               ) : (
                 <>
                   <Link to="/auth/login" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">Connexion</Link>
-                  <Link to="/auth/signup" onClick={() => setIsOpen(false)} className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold bg-accent text-accent-foreground rounded-lg mt-2">
+                  <Link to="/auth/signup" onClick={() => setIsOpen(false)} className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold bg-accent text-accent-foreground rounded-xl mt-2">
                     Créer un compte
                   </Link>
                 </>
