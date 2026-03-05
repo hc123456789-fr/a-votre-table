@@ -6,41 +6,44 @@ const steps = [
     icon: CalendarDays,
     step: "01",
     title: "Choisissez votre date",
-    description: "Sélectionnez une date et indiquez le nombre d'invités pour votre soirée.",
+    description: "Indiquez quand vous recevez et combien vous serez. C'est parti !",
   },
   {
     icon: UserSearch,
     step: "02",
-    title: "Sélectionnez votre chef",
-    description: "Parcourez les profils, menus et avis. Trouvez le chef parfait pour vous.",
+    title: "Trouvez votre chef",
+    description: "Parcourez les profils, les menus, les avis. Le coup de cœur, c'est par ici.",
   },
   {
     icon: Wine,
     step: "03",
-    title: "Profitez de l'expérience",
-    description: "Votre chef s'occupe de tout. Savourez chaque instant.",
+    title: "Savourez l'instant",
+    description: "Votre chef s'occupe de tout. Vous ? Vous profitez, tout simplement.",
   },
 ];
 
 const HowItWorks = () => {
   return (
-    <section id="comment-ca-marche" className="py-24 lg:py-32 bg-secondary">
+    <section id="comment-ca-marche" className="py-20 lg:py-28 bg-secondary">
       <div className="container mx-auto px-6 lg:px-12">
-        <h2 className="text-3xl lg:text-5xl font-serif font-bold text-center text-foreground tracking-tight">
-          Comment ça marche
+        <p className="text-sm font-semibold text-accent uppercase tracking-widest text-center mb-3">
+          En 3 étapes
+        </p>
+        <h2 className="text-3xl lg:text-4xl font-serif font-bold text-center text-foreground tracking-tight">
+          Comment ça marche ?
         </h2>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10">
           {steps.map((item, index) => (
             <div
               key={index}
-              className="relative bg-background p-8 lg:p-10 rounded-xl shadow-soft group hover:shadow-card transition-all duration-300 hover:-translate-y-1"
+              className="relative bg-background p-7 lg:p-8 rounded-2xl shadow-soft group hover:shadow-card transition-all duration-300 hover:-translate-y-1"
             >
-              <span className="text-6xl font-serif font-black text-accent/15 group-hover:text-accent/25 transition-colors absolute top-4 right-6">
+              <span className="text-5xl font-serif font-black text-accent/12 group-hover:text-accent/20 transition-colors absolute top-4 right-5">
                 {item.step}
               </span>
               <div className="mb-4">
-                <item.icon size={28} strokeWidth={1.5} className="text-accent" />
+                <item.icon size={26} strokeWidth={1.5} className="text-accent" />
               </div>
               <h3 className="text-lg font-serif font-bold text-foreground mb-2">
                 {item.title}
@@ -52,12 +55,12 @@ const HowItWorks = () => {
           ))}
         </div>
 
-        <div className="mt-14 text-center">
+        <div className="mt-12 text-center">
           <Link
             to="/chefs"
-            className="inline-flex items-center justify-center px-10 py-4 text-sm font-semibold tracking-wide uppercase bg-primary text-primary-foreground hover:bg-forest-light rounded-lg transition-colors"
+            className="inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold tracking-wide bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-xl transition-colors"
           >
-            Réserver maintenant
+            Trouver un chef
           </Link>
         </div>
       </div>

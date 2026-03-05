@@ -20,6 +20,11 @@ import ClientDashboard from "./pages/dashboard/ClientDashboard";
 import ChefDashboard from "./pages/dashboard/ChefDashboard";
 import ExtraDashboard from "./pages/dashboard/ExtraDashboard";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import About from "./pages/About";
+import FAQ from "./pages/FAQ";
+import HowItWorksPage from "./pages/HowItWorksPage";
+import Legal from "./pages/Legal";
+import Privacy from "./pages/Privacy";
 
 const queryClient = new QueryClient();
 
@@ -45,6 +50,11 @@ const App = () => (
             <Route path="/dashboard/chef" element={<ProtectedRoute requiredRole="chef"><ChefDashboard /></ProtectedRoute>} />
             <Route path="/dashboard/extra" element={<ProtectedRoute requiredRole="extra"><ExtraDashboard /></ProtectedRoute>} />
             <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><AdminDashboard /></ProtectedRoute>} />
+            <Route path="/a-propos" element={<About />} />
+            <Route path="/faq" element={<FAQ />} />
+            <Route path="/comment-ca-marche" element={<HowItWorksPage />} />
+            <Route path="/mentions-legales" element={<Legal />} />
+            <Route path="/confidentialite" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>

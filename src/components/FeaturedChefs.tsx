@@ -36,20 +36,24 @@ const chefs = [
 
 const FeaturedChefs = () => {
   return (
-    <section id="chefs" className="py-24 lg:py-32 bg-background">
+    <section id="chefs" className="py-20 lg:py-28 bg-background">
       <div className="container mx-auto px-6 lg:px-12">
-        <h2 className="text-3xl lg:text-5xl font-serif font-bold text-center text-foreground tracking-tight">
-          Découvrez nos chefs
+        <p className="text-sm font-semibold text-accent uppercase tracking-widest text-center mb-3">
+          Nos talents
+        </p>
+        <h2 className="text-3xl lg:text-4xl font-serif font-bold text-center text-foreground tracking-tight">
+          Des chefs qui font la différence
         </h2>
-        <p className="mt-4 text-center text-muted-foreground text-base max-w-lg mx-auto">
-          Des talents sélectionnés pour sublimer vos moments à table.
+        <p className="mt-3 text-center text-muted-foreground text-base max-w-lg mx-auto">
+          Passionnés, créatifs, généreux. Trouvez celui qui fera de votre soirée un moment unique.
         </p>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
           {chefs.map((chef, index) => (
-            <div
+            <Link
               key={index}
-              className="group cursor-pointer bg-card rounded-xl overflow-hidden shadow-soft hover:shadow-card transition-all duration-300 hover:-translate-y-1"
+              to="/chefs"
+              className="group bg-card rounded-2xl overflow-hidden shadow-soft hover:shadow-card transition-all duration-300 hover:-translate-y-1"
             >
               <div className="relative overflow-hidden aspect-[3/4]">
                 <img
@@ -58,7 +62,7 @@ const FeaturedChefs = () => {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   loading="lazy"
                 />
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[hsl(var(--overlay))]/60 to-transparent p-6">
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[hsl(var(--overlay))]/60 to-transparent p-5">
                   <div className="flex items-center gap-1.5 text-white">
                     <Star size={14} className="fill-accent text-accent" />
                     <span className="text-sm font-semibold">{chef.rating}</span>
@@ -66,32 +70,32 @@ const FeaturedChefs = () => {
                   </div>
                 </div>
               </div>
-              <div className="p-6">
-                <h3 className="text-xl font-serif font-bold text-foreground">
+              <div className="p-5">
+                <h3 className="text-lg font-serif font-bold text-foreground">
                   {chef.name}
                 </h3>
-                <p className="text-sm text-muted-foreground mt-1">{chef.tagline}</p>
-                <div className="flex items-center gap-1.5 mt-3 text-sm text-muted-foreground">
-                  <MapPin size={14} strokeWidth={1.5} />
+                <p className="text-sm text-muted-foreground mt-0.5">{chef.tagline}</p>
+                <div className="flex items-center gap-1.5 mt-2 text-sm text-muted-foreground">
+                  <MapPin size={13} strokeWidth={1.5} />
                   {chef.location}
                 </div>
-                <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
+                <div className="flex items-center justify-between mt-4 pt-3 border-t border-border">
                   <p className="text-sm font-semibold text-foreground">
-                    À partir de {chef.price}€<span className="font-normal text-muted-foreground">/pers.</span>
+                    Dès {chef.price}€<span className="font-normal text-muted-foreground">/pers.</span>
                   </p>
                   <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent group-hover:gap-2 transition-all">
                     Découvrir <ArrowRight size={14} />
                   </span>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
-        <div className="mt-14 text-center">
+        <div className="mt-12 text-center">
           <Link
             to="/chefs"
-            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-semibold tracking-wide uppercase border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-lg transition-all"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-semibold border-2 border-foreground text-foreground hover:bg-foreground hover:text-background rounded-xl transition-all"
           >
             Tous nos chefs
             <ArrowRight size={16} />
