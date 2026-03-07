@@ -20,9 +20,10 @@ const values = [
 ];
 
 const ValueProposition = () => {
+  const { ref, style } = useScrollFadeIn();
   return (
     <section className="py-20 lg:py-28 bg-background">
-      <div className="container mx-auto px-6 lg:px-12">
+      <div ref={ref} style={style} className="container mx-auto px-6 lg:px-12">
         <p className="text-sm font-semibold text-accent uppercase tracking-widest text-center mb-3">
           Pourquoi nous ?
         </p>
