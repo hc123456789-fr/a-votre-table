@@ -1,4 +1,5 @@
 import { Star } from "lucide-react";
+import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 
 const testimonials = [
   {
