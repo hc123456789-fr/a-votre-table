@@ -1,4 +1,5 @@
 import { ChefHat, UtensilsCrossed, CircleCheckBig } from "lucide-react";
+import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 
 const values = [
   {
