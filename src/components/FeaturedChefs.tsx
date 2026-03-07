@@ -1,5 +1,6 @@
 import { Star, MapPin, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import chef1 from "@/assets/chef-1.jpg";
 import chef2 from "@/assets/chef-2.jpg";
 import chef3 from "@/assets/chef-3.jpg";
