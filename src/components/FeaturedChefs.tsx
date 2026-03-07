@@ -1,5 +1,6 @@
 import { Star, MapPin, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import chef1 from "@/assets/chef-1.jpg";
 import chef2 from "@/assets/chef-2.jpg";
 import chef3 from "@/assets/chef-3.jpg";
@@ -35,9 +36,10 @@ const chefs = [
 ];
 
 const FeaturedChefs = () => {
+  const { ref, style } = useScrollFadeIn();
   return (
     <section id="chefs" className="py-20 lg:py-28 bg-background">
-      <div className="container mx-auto px-6 lg:px-12">
+      <div ref={ref} style={style} className="container mx-auto px-6 lg:px-12">
         <p className="text-sm font-semibold text-accent uppercase tracking-widest text-center mb-3">
           Nos talents
         </p>

@@ -1,11 +1,13 @@
 import { Users, Briefcase, Clock, Search, Award, CalendarCheck } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import extrasImage from "@/assets/extras-kitchen.jpg";
 
 const ExtrasSection = () => {
+  const { ref, style } = useScrollFadeIn();
   return (
     <section id="extras" className="py-20 lg:py-28 bg-secondary">
-      <div className="container mx-auto px-6 lg:px-12">
+      <div ref={ref} style={style} className="container mx-auto px-6 lg:px-12">
         <div className="relative overflow-hidden mb-14 aspect-[21/9] max-h-[320px] rounded-2xl">
           <img
             src={extrasImage}

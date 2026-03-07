@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import experienceImage from "@/assets/experience-dinner.jpg";
+import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 
 const ExperienceSection = () => {
+  const { ref, style } = useScrollFadeIn(0.1);
   return (
-    <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
+    <section ref={ref} style={style} className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0">
         <img
           src={experienceImage}
