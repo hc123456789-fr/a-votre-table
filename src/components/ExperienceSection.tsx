@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import experienceImage from "@/assets/experience-dinner.jpg";
+import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 
 const ExperienceSection = () => {
   return (
