@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
+import ChatPanel from "@/components/ChatPanel";
 
 const sb = supabase as any;
 
@@ -33,7 +34,6 @@ const ClientDashboard = () => {
   const { toast } = useToast();
   const [tab, setTab] = useState("bookings");
   const [bookings, setBookings] = useState<any[]>([]);
-  const [conversations, setConversations] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   // Profile edit
@@ -52,25 +52,8 @@ const ClientDashboard = () => {
   }, [profile]);
 
   const fetchAll = async () => {
-    const [bookingRes, msgRes] = await Promise.all([
-      sb.from("bookings").select("*").eq("client_id", user!.id).order("event_date", { ascending: false }),
-      sb.from("messages").select("*").or(`sender_id.eq.${user!.id},receiver_id.eq.${user!.id}`).order("created_at", { ascending: false }).limit(50),
-    ]);
-    setBookings(bookingRes.data || []);
-    
-    // Group messages by conversation partner
-    const msgs = msgRes.data || [];
-    const partners = new Map<string, any>();
-    msgs.forEach((m: any) => {
-      const partnerId = m.sender_id === user!.id ? m.receiver_id : m.sender_id;
-      if (!partners.has(partnerId)) {
-        partners.set(partnerId, { partnerId, lastMessage: m, unread: 0 });
-      }
-      if (!m.read && m.receiver_id === user!.id) {
-        partners.get(partnerId)!.unread++;
-      }
-    });
-    setConversations(Array.from(partners.values()));
+    const { data } = await sb.from("bookings").select("*").eq("client_id", user!.id).order("event_date", { ascending: false });
+    setBookings(data || []);
     setLoading(false);
   };
 
@@ -172,34 +155,7 @@ const ClientDashboard = () => {
             </div>
           )}
 
-          {tab === "messages" && (
-            <div>
-              <h1 className="font-serif text-3xl font-bold text-foreground mb-6">Messages</h1>
-              {conversations.length === 0 ? (
-                <div className="bg-card rounded-xl border border-border p-12 text-center">
-                  <MessageSquare size={40} className="mx-auto text-muted-foreground/30 mb-4" />
-                  <p className="text-muted-foreground">Aucun message pour le moment.</p>
-                  <p className="text-sm text-muted-foreground mt-1">Vos conversations avec les chefs apparaîtront ici.</p>
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  {conversations.map(c => (
-                    <div key={c.partnerId} className="bg-card rounded-xl border border-border p-4 flex items-center justify-between hover:bg-muted/30 transition-colors cursor-pointer">
-                      <div>
-                        <p className="font-semibold text-foreground text-sm">{c.lastMessage.content?.substring(0, 60)}...</p>
-                        <p className="text-xs text-muted-foreground mt-1">
-                          {new Date(c.lastMessage.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
-                        </p>
-                      </div>
-                      {c.unread > 0 && (
-                        <span className="bg-accent text-accent-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">{c.unread}</span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
+          {tab === "messages" && <ChatPanel />}
 
           {tab === "settings" && (
             <div className="max-w-2xl">
