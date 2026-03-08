@@ -16,7 +16,7 @@ const Index = () => {
         <ValueProposition />
         <HowItWorks />
         <FeaturedChefs />
-        <Testimonials />
+        <PrestationsGallery />
         <ExperienceSection />
       </main>
       <Footer />

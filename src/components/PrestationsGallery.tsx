@@ -1,0 +1,46 @@
+import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
+import prestation1 from "@/assets/prestation-1.jpg";
+import prestation2 from "@/assets/prestation-2.jpg";
+
+const images = [
+  { src: prestation1, alt: "Prestation dîner à domicile — dressage" },
+  { src: prestation2, alt: "Prestation dîner à domicile — plat" },
+];
+
+const PrestationsGallery = () => {
+  const { ref, style } = useScrollFadeIn();
+
+  return (
+    <section id="prestations" className="py-20 lg:py-28 bg-secondary">
+      <div ref={ref} style={style} className="container mx-auto px-6 lg:px-12">
+        <p className="text-sm font-semibold text-accent uppercase tracking-widest text-center mb-3">
+          En images
+        </p>
+        <h2 className="text-3xl lg:text-4xl font-serif font-bold text-center text-foreground tracking-tight">
+          Nos prestations
+        </h2>
+        <p className="mt-4 text-center text-muted-foreground max-w-xl mx-auto">
+          Découvrez quelques moments capturés lors de nos événements à domicile.
+        </p>
+
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {images.map((img, index) => (
+            <div
+              key={index}
+              className="rounded-2xl overflow-hidden shadow-card hover:shadow-elevated transition-all duration-300"
+            >
+              <img
+                src={img.src}
+                alt={img.alt}
+                className="w-full h-72 md:h-96 object-cover"
+                loading="lazy"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default PrestationsGallery;

@@ -56,6 +56,7 @@ const App = () => (
             <Route path="/comment-ca-marche" element={<HowItWorksPage />} />
             <Route path="/mentions-legales" element={<Legal />} />
             <Route path="/confidentialite" element={<Privacy />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>

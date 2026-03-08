@@ -77,7 +77,7 @@ const Navbar = () => {
                 </Link>
                 <Link
                   to="/auth/signup"
-                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-xl transition-colors"
+                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold bg-accent text-accent-foreground hover:opacity-90 rounded-xl transition-colors"
                 >
                   Créer un compte
                 </Link>

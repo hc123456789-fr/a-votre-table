@@ -71,6 +71,11 @@ const Footer = () => {
                   Confidentialité
                 </Link>
               </li>
+              <li>
+                <Link to="/contact" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors">
+                  Contact
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
