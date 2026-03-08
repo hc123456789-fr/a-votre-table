@@ -47,6 +47,9 @@ const Navbar = () => {
             <Link to="/faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
               FAQ
             </Link>
+            <Link to="/contact" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+              Contact
+            </Link>
           </div>
 
           <div className="hidden lg:flex items-center gap-3">
@@ -74,7 +77,7 @@ const Navbar = () => {
                 </Link>
                 <Link
                   to="/auth/signup"
-                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-xl transition-colors"
+                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold bg-accent text-accent-foreground hover:opacity-90 rounded-xl transition-colors"
                 >
                   Créer un compte
                 </Link>
@@ -98,6 +101,7 @@ const Navbar = () => {
               <Link to="/extras-jobs" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">Missions Extra</Link>
               <Link to="/comment-ca-marche" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">Comment ça marche</Link>
               <Link to="/faq" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">FAQ</Link>
+              <Link to="/contact" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">Contact</Link>
               {user ? (
                 <>
                   <Link to={getDashboardPath()} onClick={() => setIsOpen(false)} className="text-sm font-semibold text-foreground">Mon espace</Link>

@@ -25,6 +25,7 @@ import FAQ from "./pages/FAQ";
 import HowItWorksPage from "./pages/HowItWorksPage";
 import Legal from "./pages/Legal";
 import Privacy from "./pages/Privacy";
+import Contact from "./pages/Contact";
 
 const queryClient = new QueryClient();
 
@@ -55,6 +56,7 @@ const App = () => (
             <Route path="/comment-ca-marche" element={<HowItWorksPage />} />
             <Route path="/mentions-legales" element={<Legal />} />
             <Route path="/confidentialite" element={<Privacy />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>
