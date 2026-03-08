@@ -34,7 +34,6 @@ const ClientDashboard = () => {
   const { toast } = useToast();
   const [tab, setTab] = useState("bookings");
   const [bookings, setBookings] = useState<any[]>([]);
-  const [conversations, setConversations] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   // Profile edit
