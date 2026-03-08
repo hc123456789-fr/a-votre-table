@@ -101,6 +101,7 @@ const Navbar = () => {
               <Link to="/extras-jobs" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">Missions Extra</Link>
               <Link to="/comment-ca-marche" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">Comment ça marche</Link>
               <Link to="/faq" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">FAQ</Link>
+              <Link to="/contact" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">Contact</Link>
               {user ? (
                 <>
                   <Link to={getDashboardPath()} onClick={() => setIsOpen(false)} className="text-sm font-semibold text-foreground">Mon espace</Link>
