@@ -8,7 +8,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
             <div className="flex items-center gap-2.5 mb-3">
-              <img src={logo} alt="À Votre Table" className="h-8 w-8 brightness-200" />
+              <img src={logo} alt="À Votre Table" className="h-10 w-10" />
               <span className="font-serif text-lg font-bold">À Votre Table</span>
             </div>
             <p className="text-sm text-primary-foreground/60 font-light leading-relaxed">
