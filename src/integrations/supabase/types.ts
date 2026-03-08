@@ -53,6 +53,163 @@ export type Database = {
         }
         Relationships: []
       }
+      admin_logs: {
+        Row: {
+          action: string
+          admin_id: string
+          created_at: string
+          details: Json | null
+          id: string
+          target_id: string | null
+          target_table: string | null
+          target_user_id: string | null
+        }
+        Insert: {
+          action: string
+          admin_id: string
+          created_at?: string
+          details?: Json | null
+          id?: string
+          target_id?: string | null
+          target_table?: string | null
+          target_user_id?: string | null
+        }
+        Update: {
+          action?: string
+          admin_id?: string
+          created_at?: string
+          details?: Json | null
+          id?: string
+          target_id?: string | null
+          target_table?: string | null
+          target_user_id?: string | null
+        }
+        Relationships: []
+      }
+      applications: {
+        Row: {
+          chef_notes: string | null
+          cover_note: string | null
+          created_at: string
+          extra_id: string
+          id: string
+          job_id: string
+          status: Database["public"]["Enums"]["application_status"]
+          updated_at: string
+        }
+        Insert: {
+          chef_notes?: string | null
+          cover_note?: string | null
+          created_at?: string
+          extra_id: string
+          id?: string
+          job_id: string
+          status?: Database["public"]["Enums"]["application_status"]
+          updated_at?: string
+        }
+        Update: {
+          chef_notes?: string | null
+          cover_note?: string | null
+          created_at?: string
+          extra_id?: string
+          id?: string
+          job_id?: string
+          status?: Database["public"]["Enums"]["application_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "applications_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "job_postings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bookings: {
+        Row: {
+          address_id: string | null
+          address_text: string | null
+          admin_notes: string | null
+          amount: number | null
+          cancel_reason: string | null
+          cancelled_by: string | null
+          chef_id: string
+          chef_notes: string | null
+          chef_payout: number | null
+          client_id: string
+          client_notes: string | null
+          commission: number | null
+          created_at: string
+          dietary_requirements: string | null
+          event_date: string
+          event_time: string | null
+          guests: number
+          id: string
+          menu_notes: string | null
+          occasion: string | null
+          status: Database["public"]["Enums"]["booking_status"]
+          updated_at: string
+        }
+        Insert: {
+          address_id?: string | null
+          address_text?: string | null
+          admin_notes?: string | null
+          amount?: number | null
+          cancel_reason?: string | null
+          cancelled_by?: string | null
+          chef_id: string
+          chef_notes?: string | null
+          chef_payout?: number | null
+          client_id: string
+          client_notes?: string | null
+          commission?: number | null
+          created_at?: string
+          dietary_requirements?: string | null
+          event_date: string
+          event_time?: string | null
+          guests?: number
+          id?: string
+          menu_notes?: string | null
+          occasion?: string | null
+          status?: Database["public"]["Enums"]["booking_status"]
+          updated_at?: string
+        }
+        Update: {
+          address_id?: string | null
+          address_text?: string | null
+          admin_notes?: string | null
+          amount?: number | null
+          cancel_reason?: string | null
+          cancelled_by?: string | null
+          chef_id?: string
+          chef_notes?: string | null
+          chef_payout?: number | null
+          client_id?: string
+          client_notes?: string | null
+          commission?: number | null
+          created_at?: string
+          dietary_requirements?: string | null
+          event_date?: string
+          event_time?: string | null
+          guests?: number
+          id?: string
+          menu_notes?: string | null
+          occasion?: string | null
+          status?: Database["public"]["Enums"]["booking_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bookings_address_id_fkey"
+            columns: ["address_id"]
+            isOneToOne: false
+            referencedRelation: "addresses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       chef_availability: {
         Row: {
           available: boolean
@@ -224,6 +381,147 @@ export type Database = {
         }
         Relationships: []
       }
+      job_postings: {
+        Row: {
+          chef_id: string
+          created_at: string
+          description: string | null
+          duration_hours: number
+          event_date: string
+          filled_spots: number
+          id: string
+          location: string | null
+          pay_rate: number
+          requirements: string | null
+          role: string
+          spots: number
+          start_time: string | null
+          status: Database["public"]["Enums"]["job_status"]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          chef_id: string
+          created_at?: string
+          description?: string | null
+          duration_hours?: number
+          event_date: string
+          filled_spots?: number
+          id?: string
+          location?: string | null
+          pay_rate: number
+          requirements?: string | null
+          role?: string
+          spots?: number
+          start_time?: string | null
+          status?: Database["public"]["Enums"]["job_status"]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          chef_id?: string
+          created_at?: string
+          description?: string | null
+          duration_hours?: number
+          event_date?: string
+          filled_spots?: number
+          id?: string
+          location?: string | null
+          pay_rate?: number
+          requirements?: string | null
+          role?: string
+          spots?: number
+          start_time?: string | null
+          status?: Database["public"]["Enums"]["job_status"]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      messages: {
+        Row: {
+          booking_id: string | null
+          content: string
+          created_at: string
+          id: string
+          job_id: string | null
+          read: boolean
+          receiver_id: string
+          sender_id: string
+        }
+        Insert: {
+          booking_id?: string | null
+          content: string
+          created_at?: string
+          id?: string
+          job_id?: string | null
+          read?: boolean
+          receiver_id: string
+          sender_id: string
+        }
+        Update: {
+          booking_id?: string | null
+          content?: string
+          created_at?: string
+          id?: string
+          job_id?: string | null
+          read?: boolean
+          receiver_id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "job_postings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notifications: {
+        Row: {
+          content: string | null
+          created_at: string
+          id: string
+          link: string | null
+          metadata: Json | null
+          read: boolean
+          title: string
+          type: Database["public"]["Enums"]["notification_type"]
+          user_id: string
+        }
+        Insert: {
+          content?: string | null
+          created_at?: string
+          id?: string
+          link?: string | null
+          metadata?: Json | null
+          read?: boolean
+          title: string
+          type: Database["public"]["Enums"]["notification_type"]
+          user_id: string
+        }
+        Update: {
+          content?: string | null
+          created_at?: string
+          id?: string
+          link?: string | null
+          metadata?: Json | null
+          read?: boolean
+          title?: string
+          type?: Database["public"]["Enums"]["notification_type"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -262,6 +560,116 @@ export type Database = {
           verified?: boolean
         }
         Relationships: []
+      }
+      reviews: {
+        Row: {
+          booking_id: string | null
+          comment: string | null
+          created_at: string
+          id: string
+          is_visible: boolean
+          job_id: string | null
+          moderated_at: string | null
+          moderated_by: string | null
+          rating: number
+          reviewee_id: string
+          reviewer_id: string
+        }
+        Insert: {
+          booking_id?: string | null
+          comment?: string | null
+          created_at?: string
+          id?: string
+          is_visible?: boolean
+          job_id?: string | null
+          moderated_at?: string | null
+          moderated_by?: string | null
+          rating: number
+          reviewee_id: string
+          reviewer_id: string
+        }
+        Update: {
+          booking_id?: string | null
+          comment?: string | null
+          created_at?: string
+          id?: string
+          is_visible?: boolean
+          job_id?: string | null
+          moderated_at?: string | null
+          moderated_by?: string | null
+          rating?: number
+          reviewee_id?: string
+          reviewer_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "job_postings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      transactions: {
+        Row: {
+          amount: number
+          booking_id: string | null
+          commission: number
+          created_at: string
+          description: string | null
+          id: string
+          net_amount: number
+          payee_id: string | null
+          payer_id: string
+          status: Database["public"]["Enums"]["transaction_status"]
+          stripe_payment_id: string | null
+          stripe_payout_id: string | null
+        }
+        Insert: {
+          amount: number
+          booking_id?: string | null
+          commission?: number
+          created_at?: string
+          description?: string | null
+          id?: string
+          net_amount: number
+          payee_id?: string | null
+          payer_id: string
+          status?: Database["public"]["Enums"]["transaction_status"]
+          stripe_payment_id?: string | null
+          stripe_payout_id?: string | null
+        }
+        Update: {
+          amount?: number
+          booking_id?: string | null
+          commission?: number
+          created_at?: string
+          description?: string | null
+          id?: string
+          net_amount?: number
+          payee_id?: string | null
+          payer_id?: string
+          status?: Database["public"]["Enums"]["transaction_status"]
+          stripe_payment_id?: string | null
+          stripe_payout_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transactions_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
@@ -306,8 +714,40 @@ export type Database = {
     }
     Enums: {
       app_role: "client" | "chef" | "extra" | "admin"
+      application_status:
+        | "pending"
+        | "shortlisted"
+        | "accepted"
+        | "declined"
+        | "withdrawn"
+      booking_status:
+        | "pending"
+        | "accepted"
+        | "declined"
+        | "paid"
+        | "completed"
+        | "cancelled"
+        | "refunded"
       document_status: "pending" | "approved" | "rejected"
+      job_status: "open" | "filled" | "cancelled" | "completed"
       menu_category: "entree" | "plat" | "dessert" | "amuse_bouche" | "fromage"
+      notification_type:
+        | "new_booking"
+        | "booking_accepted"
+        | "booking_declined"
+        | "booking_cancelled"
+        | "new_application"
+        | "application_accepted"
+        | "application_declined"
+        | "new_message"
+        | "payment_received"
+        | "payout_completed"
+        | "new_review"
+        | "account_verified"
+        | "admin_alert"
+        | "new_registration"
+        | "dispute_opened"
+      transaction_status: "pending" | "completed" | "refunded" | "failed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -436,8 +876,43 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["client", "chef", "extra", "admin"],
+      application_status: [
+        "pending",
+        "shortlisted",
+        "accepted",
+        "declined",
+        "withdrawn",
+      ],
+      booking_status: [
+        "pending",
+        "accepted",
+        "declined",
+        "paid",
+        "completed",
+        "cancelled",
+        "refunded",
+      ],
       document_status: ["pending", "approved", "rejected"],
+      job_status: ["open", "filled", "cancelled", "completed"],
       menu_category: ["entree", "plat", "dessert", "amuse_bouche", "fromage"],
+      notification_type: [
+        "new_booking",
+        "booking_accepted",
+        "booking_declined",
+        "booking_cancelled",
+        "new_application",
+        "application_accepted",
+        "application_declined",
+        "new_message",
+        "payment_received",
+        "payout_completed",
+        "new_review",
+        "account_verified",
+        "admin_alert",
+        "new_registration",
+        "dispute_opened",
+      ],
+      transaction_status: ["pending", "completed", "refunded", "failed"],
     },
   },
 } as const
