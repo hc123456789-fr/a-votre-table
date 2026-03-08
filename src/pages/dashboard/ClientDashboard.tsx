@@ -52,25 +52,8 @@ const ClientDashboard = () => {
   }, [profile]);
 
   const fetchAll = async () => {
-    const [bookingRes, msgRes] = await Promise.all([
-      sb.from("bookings").select("*").eq("client_id", user!.id).order("event_date", { ascending: false }),
-      sb.from("messages").select("*").or(`sender_id.eq.${user!.id},receiver_id.eq.${user!.id}`).order("created_at", { ascending: false }).limit(50),
-    ]);
-    setBookings(bookingRes.data || []);
-    
-    // Group messages by conversation partner
-    const msgs = msgRes.data || [];
-    const partners = new Map<string, any>();
-    msgs.forEach((m: any) => {
-      const partnerId = m.sender_id === user!.id ? m.receiver_id : m.sender_id;
-      if (!partners.has(partnerId)) {
-        partners.set(partnerId, { partnerId, lastMessage: m, unread: 0 });
-      }
-      if (!m.read && m.receiver_id === user!.id) {
-        partners.get(partnerId)!.unread++;
-      }
-    });
-    setConversations(Array.from(partners.values()));
+    const { data } = await sb.from("bookings").select("*").eq("client_id", user!.id).order("event_date", { ascending: false });
+    setBookings(data || []);
     setLoading(false);
   };
 
