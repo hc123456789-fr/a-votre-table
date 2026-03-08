@@ -47,6 +47,9 @@ const Navbar = () => {
             <Link to="/faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
               FAQ
             </Link>
+            <Link to="/contact" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+              Contact
+            </Link>
           </div>
 
           <div className="hidden lg:flex items-center gap-3">
