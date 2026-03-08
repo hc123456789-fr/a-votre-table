@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-const sb = supabase as any;
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,18 +27,15 @@ const PostJobPage = () => {
   const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
-    date: "",
+    title: "",
+    event_date: "",
     start_time: "",
     duration_hours: 4,
     location: "",
-    event_type: "",
-    role_needed: "commis",
-    extras_needed: 1,
+    role: "commis",
+    spots: 1,
     pay_rate: 15,
-    pay_type: "hourly" as "hourly" | "flat",
-    experience_required: "debutant",
-    dress_code: "",
-    language_requirements: "",
+    requirements: "",
     description: "",
   });
 
@@ -49,9 +45,18 @@ const PostJobPage = () => {
     e.preventDefault();
     if (!user) return;
     setLoading(true);
-    const { error } = await sb.from("job_postings").insert({
+    const { error } = await (supabase as any).from("job_postings").insert({
       chef_id: user.id,
-      ...form,
+      title: form.title || `Mission ${form.role}`,
+      event_date: form.event_date,
+      start_time: form.start_time || null,
+      duration_hours: form.duration_hours,
+      location: form.location,
+      role: form.role,
+      spots: form.spots,
+      pay_rate: form.pay_rate,
+      requirements: form.requirements,
+      description: form.description,
     });
     setLoading(false);
     if (error) {
@@ -74,14 +79,19 @@ const PostJobPage = () => {
         <p className="text-muted-foreground mb-8">Trouvez le renfort dont vous avez besoin pour vos prestations.</p>
 
         <form onSubmit={handleSubmit} className="bg-card rounded-xl border border-border p-6 lg:p-8 space-y-6">
+          <div className="space-y-2">
+            <Label>Titre de l'annonce</Label>
+            <Input value={form.title} onChange={e => update("title", e.target.value)} placeholder="Ex: Commis pour dîner privé" required />
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label>Date</Label>
-              <Input type="date" value={form.date} onChange={e => update("date", e.target.value)} min={new Date().toISOString().split("T")[0]} required />
+              <Input type="date" value={form.event_date} onChange={e => update("event_date", e.target.value)} min={new Date().toISOString().split("T")[0]} required />
             </div>
             <div className="space-y-2">
               <Label>Heure de début</Label>
-              <Input type="time" value={form.start_time} onChange={e => update("start_time", e.target.value)} required />
+              <Input type="time" value={form.start_time} onChange={e => update("start_time", e.target.value)} />
             </div>
           </div>
 
@@ -96,15 +106,10 @@ const PostJobPage = () => {
             </div>
           </div>
 
-          <div className="space-y-2">
-            <Label>Type d'événement</Label>
-            <Input value={form.event_type} onChange={e => update("event_type", e.target.value)} placeholder="Mariage, Dîner privé, Corporate..." />
-          </div>
-
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label>Rôle recherché</Label>
-              <Select value={form.role_needed} onValueChange={v => update("role_needed", v)}>
+              <Select value={form.role} onValueChange={v => update("role", v)}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {roleOptions.map(r => <SelectItem key={r.value} value={r.value}>{r.label}</SelectItem>)}
@@ -112,54 +117,24 @@ const PostJobPage = () => {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Nombre d'extras</Label>
-              <Input type="number" value={form.extras_needed} onChange={e => update("extras_needed", parseInt(e.target.value))} min={1} />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label>Rémunération</Label>
-              <Input type="number" value={form.pay_rate} onChange={e => update("pay_rate", parseFloat(e.target.value))} min={1} step={0.5} />
-            </div>
-            <div className="space-y-2">
-              <Label>Type de paiement</Label>
-              <Select value={form.pay_type} onValueChange={v => update("pay_type", v)}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="hourly">€/heure</SelectItem>
-                  <SelectItem value="flat">Forfait</SelectItem>
-                </SelectContent>
-              </Select>
+              <Label>Nombre de postes</Label>
+              <Input type="number" value={form.spots} onChange={e => update("spots", parseInt(e.target.value))} min={1} />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label>Niveau d'expérience requis</Label>
-            <Select value={form.experience_required} onValueChange={v => update("experience_required", v)}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="debutant">Débutant</SelectItem>
-                <SelectItem value="intermediaire">Intermédiaire</SelectItem>
-                <SelectItem value="professionnel">Professionnel</SelectItem>
-              </SelectContent>
-            </Select>
+            <Label>Rémunération (€/heure)</Label>
+            <Input type="number" value={form.pay_rate} onChange={e => update("pay_rate", parseFloat(e.target.value))} min={1} step={0.5} />
+          </div>
+
+          <div className="space-y-2">
+            <Label>Prérequis (optionnel)</Label>
+            <Input value={form.requirements} onChange={e => update("requirements", e.target.value)} placeholder="Expérience en service, tenue noire..." />
           </div>
 
           <div className="space-y-2">
             <Label>Description de la mission</Label>
             <Textarea value={form.description} onChange={e => update("description", e.target.value)} placeholder="Décrivez les tâches, l'ambiance, les attentes..." rows={4} />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label>Code vestimentaire (optionnel)</Label>
-              <Input value={form.dress_code} onChange={e => update("dress_code", e.target.value)} placeholder="Tenue noire, tablier..." />
-            </div>
-            <div className="space-y-2">
-              <Label>Langues requises (optionnel)</Label>
-              <Input value={form.language_requirements} onChange={e => update("language_requirements", e.target.value)} placeholder="Français, Anglais..." />
-            </div>
           </div>
 
           <Button type="submit" disabled={loading} className="w-full bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg py-3">

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Menu, X, LogOut, User } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import NotificationBell from "@/components/NotificationBell";
 import logo from "@/assets/logo-avt.png";
 
 const Navbar = () => {
@@ -51,6 +52,7 @@ const Navbar = () => {
           <div className="hidden lg:flex items-center gap-3">
             {user ? (
               <>
+                <NotificationBell />
                 <Link
                   to={getDashboardPath()}
                   className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-foreground hover:bg-muted rounded-lg transition-colors"

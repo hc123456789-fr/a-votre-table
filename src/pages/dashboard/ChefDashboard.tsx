@@ -1,15 +1,16 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-const sb = supabase as any;
 import { useAuth } from "@/contexts/AuthContext";
-import { Calendar, MessageSquare, Briefcase, Users, Euro, Settings, Star, Check, X, Clock, ArrowRight } from "lucide-react";
+import { Calendar, MessageSquare, Briefcase, Euro, Settings, Check, X, Clock, ArrowRight, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
+
+const sb = supabase as any;
 
 const tabs = [
   { key: "requests", label: "Demandes", icon: Clock },
@@ -36,9 +37,9 @@ const ChefDashboard = () => {
   const [bookings, setBookings] = useState<any[]>([]);
   const [chefProfile, setChefProfile] = useState<any>(null);
   const [jobPostings, setJobPostings] = useState<any[]>([]);
+  const [applications, setApplications] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Profile form
   const [editProfile, setEditProfile] = useState({
     tagline: "", specialty: "", location: "", price_from: "", training: "",
     travel_radius_km: 20, cuisine_types: "",
@@ -51,12 +52,20 @@ const ChefDashboard = () => {
 
   const fetchAll = async () => {
     const [bookingRes, chefRes, jobRes] = await Promise.all([
-      sb.from("bookings").select("*").eq("chef_id", user!.id).order("date", { ascending: false }),
+      sb.from("bookings").select("*").eq("chef_id", user!.id).order("event_date", { ascending: false }),
       supabase.from("chef_profiles").select("*").eq("user_id", user!.id).single(),
-      sb.from("job_postings").select("*").eq("chef_id", user!.id).order("date", { ascending: false }),
+      sb.from("job_postings").select("*").eq("chef_id", user!.id).order("event_date", { ascending: false }),
     ]);
     setBookings(bookingRes.data || []);
     setJobPostings(jobRes.data || []);
+
+    // Fetch applications for chef's jobs
+    const jobIds = (jobRes.data || []).map((j: any) => j.id);
+    if (jobIds.length > 0) {
+      const { data: appData } = await sb.from("applications").select("*").in("job_id", jobIds).order("created_at", { ascending: false });
+      setApplications(appData || []);
+    }
+
     if (chefRes.data) {
       setChefProfile(chefRes.data);
       setEditProfile({
@@ -75,7 +84,13 @@ const ChefDashboard = () => {
 
   const handleBookingAction = async (bookingId: string, action: "accepted" | "declined") => {
     await sb.from("bookings").update({ status: action }).eq("id", bookingId);
-    toast({ title: action === "accepted" ? "Réservation acceptée" : "Réservation refusée" });
+    toast({ title: action === "accepted" ? "Réservation acceptée !" : "Réservation refusée" });
+    fetchAll();
+  };
+
+  const handleApplicationAction = async (appId: string, status: "accepted" | "declined") => {
+    await sb.from("applications").update({ status }).eq("id", appId);
+    toast({ title: status === "accepted" ? "Candidature acceptée !" : "Candidature refusée" });
     fetchAll();
   };
 
@@ -98,6 +113,7 @@ const ChefDashboard = () => {
   const pendingBookings = bookings.filter(b => b.status === "pending");
   const confirmedBookings = bookings.filter(b => ["accepted", "paid"].includes(b.status));
   const completedBookings = bookings.filter(b => b.status === "completed");
+  const pendingApps = applications.filter(a => a.status === "pending");
 
   return (
     <div className="min-h-screen bg-background">
@@ -118,6 +134,9 @@ const ChefDashboard = () => {
                 {t.key === "requests" && pendingBookings.length > 0 && (
                   <span className="ml-auto bg-accent text-accent-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">{pendingBookings.length}</span>
                 )}
+                {t.key === "jobs" && pendingApps.length > 0 && (
+                  <span className="ml-auto bg-accent text-accent-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">{pendingApps.length}</span>
+                )}
               </button>
             ))}
           </nav>
@@ -133,7 +152,6 @@ const ChefDashboard = () => {
         </div>
 
         <main className="flex-1 p-6 lg:p-10 pb-24 lg:pb-10">
-          {/* Requests */}
           {tab === "requests" && (
             <div className="space-y-6">
               <h1 className="font-serif text-3xl font-bold text-foreground">Demandes de réservation</h1>
@@ -149,15 +167,20 @@ const ChefDashboard = () => {
                       <div className="flex items-start justify-between mb-4">
                         <div>
                           <p className="font-serif font-bold text-foreground text-lg">
-                            {new Date(b.date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}
+                            {new Date(b.event_date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}
                           </p>
-                          <p className="text-sm text-muted-foreground">{b.guest_count} invités · {b.occasion || "Dîner"} · {Number(b.budget_per_person || 0)}€/pers.</p>
+                          <p className="text-sm text-muted-foreground">
+                            {b.guests} invités · {b.occasion || "Dîner"}
+                            {b.amount && ` · ${Number(b.amount)}€`}
+                          </p>
+                          {b.address_text && <p className="text-sm text-muted-foreground mt-1">📍 {b.address_text}</p>}
                         </div>
                         <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${statusLabels.pending.color}`}>
                           {statusLabels.pending.label}
                         </span>
                       </div>
                       {b.client_notes && <p className="text-sm text-muted-foreground mb-4 italic">"{b.client_notes}"</p>}
+                      {b.dietary_requirements && <p className="text-sm text-muted-foreground mb-4">⚠️ {b.dietary_requirements}</p>}
                       <div className="flex gap-3">
                         <Button onClick={() => handleBookingAction(b.id, "accepted")} className="bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg flex-1">
                           <Check size={16} className="mr-2" /> Accepter
@@ -173,7 +196,6 @@ const ChefDashboard = () => {
             </div>
           )}
 
-          {/* Bookings */}
           {tab === "bookings" && (
             <div className="space-y-6">
               <h1 className="font-serif text-3xl font-bold text-foreground">Réservations confirmées</h1>
@@ -188,10 +210,11 @@ const ChefDashboard = () => {
                       <div>
                         <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${statusLabels[b.status]?.color}`}>{statusLabels[b.status]?.label}</span>
                         <p className="font-serif font-bold text-foreground mt-1">
-                          {new Date(b.date).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long" })}
+                          {new Date(b.event_date).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long" })}
                         </p>
-                        <p className="text-sm text-muted-foreground">{b.guest_count} invités</p>
+                        <p className="text-sm text-muted-foreground">{b.guests} invités{b.address_text && ` · ${b.address_text}`}</p>
                       </div>
+                      {b.amount && <p className="font-semibold text-foreground">{Number(b.amount)}€</p>}
                     </div>
                   ))}
                 </div>
@@ -199,7 +222,6 @@ const ChefDashboard = () => {
             </div>
           )}
 
-          {/* Jobs */}
           {tab === "jobs" && (
             <div className="space-y-6">
               <div className="flex items-center justify-between">
@@ -208,6 +230,38 @@ const ChefDashboard = () => {
                   Nouvelle annonce
                 </Link>
               </div>
+
+              {/* Pending applications */}
+              {pendingApps.length > 0 && (
+                <div>
+                  <h2 className="font-semibold text-foreground mb-3">Candidatures en attente ({pendingApps.length})</h2>
+                  <div className="space-y-3">
+                    {pendingApps.map(a => {
+                      const job = jobPostings.find(j => j.id === a.job_id);
+                      return (
+                        <div key={a.id} className="bg-card rounded-xl border border-border p-5">
+                          <div className="flex items-center justify-between mb-3">
+                            <div>
+                              <p className="font-semibold text-foreground">{job?.title || "Mission"}</p>
+                              {a.cover_note && <p className="text-sm text-muted-foreground mt-1 italic">"{a.cover_note}"</p>}
+                            </div>
+                          </div>
+                          <div className="flex gap-3">
+                            <Button size="sm" onClick={() => handleApplicationAction(a.id, "accepted")} className="bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg">
+                              <Check size={14} className="mr-1" /> Accepter
+                            </Button>
+                            <Button size="sm" variant="outline" onClick={() => handleApplicationAction(a.id, "declined")} className="rounded-lg">
+                              <X size={14} className="mr-1" /> Refuser
+                            </Button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Job listings */}
               {jobPostings.length === 0 ? (
                 <div className="bg-card rounded-xl border border-border p-12 text-center">
                   <Briefcase size={40} className="mx-auto text-muted-foreground/30 mb-4" />
@@ -215,25 +269,32 @@ const ChefDashboard = () => {
                 </div>
               ) : (
                 <div className="space-y-3">
-                  {jobPostings.map(j => (
-                    <div key={j.id} className="bg-card rounded-xl border border-border p-5">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="font-serif font-bold text-foreground">{j.event_type || "Mission"} — {j.role_needed}</p>
-                          <p className="text-sm text-muted-foreground">{new Date(j.date).toLocaleDateString("fr-FR")} · {j.location}</p>
+                  {jobPostings.map(j => {
+                    const jobApps = applications.filter(a => a.job_id === j.id);
+                    return (
+                      <div key={j.id} className="bg-card rounded-xl border border-border p-5">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="font-serif font-bold text-foreground">{j.title}</p>
+                            <p className="text-sm text-muted-foreground">
+                              {new Date(j.event_date).toLocaleDateString("fr-FR")} · {j.location} · {j.role}
+                            </p>
+                            <p className="text-sm text-muted-foreground mt-1">
+                              <Users size={12} className="inline mr-1" />{j.filled_spots}/{j.spots} postes pourvus · {jobApps.length} candidature(s)
+                            </p>
+                          </div>
+                          <span className={`px-3 py-1 rounded-full text-xs font-semibold ${j.status === "open" ? "bg-accent/10 text-accent" : "bg-muted text-muted-foreground"}`}>
+                            {j.status === "open" ? "Ouvert" : j.status === "filled" ? "Pourvu" : j.status}
+                          </span>
                         </div>
-                        <span className={`px-3 py-1 rounded-full text-xs font-semibold ${j.status === "open" ? "bg-accent/10 text-accent" : "bg-muted text-muted-foreground"}`}>
-                          {j.status === "open" ? "Ouvert" : j.status}
-                        </span>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>
           )}
 
-          {/* Earnings */}
           {tab === "earnings" && (
             <div className="space-y-6">
               <h1 className="font-serif text-3xl font-bold text-foreground">Revenus</h1>
@@ -244,7 +305,7 @@ const ChefDashboard = () => {
                 </div>
                 <div className="bg-card rounded-xl border border-border p-6 text-center">
                   <p className="text-3xl font-bold text-foreground">
-                    {completedBookings.reduce((s, b) => s + (Number(b.total_amount) || 0), 0)}€
+                    {completedBookings.reduce((s, b) => s + (Number(b.chef_payout) || 0), 0)}€
                   </p>
                   <p className="text-sm text-muted-foreground mt-1">Revenus totaux</p>
                 </div>
@@ -256,7 +317,6 @@ const ChefDashboard = () => {
             </div>
           )}
 
-          {/* Profile */}
           {tab === "profile" && (
             <div className="space-y-6 max-w-2xl">
               <h1 className="font-serif text-3xl font-bold text-foreground">Mon profil chef</h1>
@@ -271,20 +331,17 @@ const ChefDashboard = () => {
                 <div className="space-y-2"><Label>Formation</Label><Textarea value={editProfile.training} onChange={e => setEditProfile(p => ({ ...p, training: e.target.value }))} /></div>
                 <div className="space-y-2"><Label>Bio</Label><Textarea value={editBio} onChange={e => setEditBio(e.target.value)} placeholder="Parlez de vous..." rows={4} /></div>
                 <div className="space-y-2"><Label>Rayon de déplacement (km)</Label><Input type="number" value={editProfile.travel_radius_km} onChange={e => setEditProfile(p => ({ ...p, travel_radius_km: parseInt(e.target.value) }))} /></div>
-                <Button onClick={handleSaveProfile} className="bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg">
-                  Enregistrer
-                </Button>
+                <Button onClick={handleSaveProfile} className="bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg">Enregistrer</Button>
               </div>
             </div>
           )}
 
-          {/* Messages */}
           {tab === "messages" && (
             <div>
               <h1 className="font-serif text-3xl font-bold text-foreground mb-6">Messages</h1>
               <div className="bg-card rounded-xl border border-border p-12 text-center">
                 <MessageSquare size={40} className="mx-auto text-muted-foreground/30 mb-4" />
-                <p className="text-muted-foreground">Aucun message pour le moment.</p>
+                <p className="text-muted-foreground">La messagerie sera bientôt disponible.</p>
               </div>
             </div>
           )}

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-const sb = supabase as any;
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,11 +27,10 @@ const BookingFlow = () => {
 
   const [formData, setFormData] = useState({
     date: "",
-    timeSlot: "diner" as "dejeuner" | "diner" | "autre",
+    time: "",
     guestCount: 4,
     occasion: "",
-    cuisinePreferences: "",
-    allergies: "",
+    dietaryRequirements: "",
     budgetPerPerson: 60,
     firstName: "",
     lastName: "",
@@ -59,18 +57,24 @@ const BookingFlow = () => {
       label: "Booking",
     }).select().single();
 
-    // Create booking
-    const { error } = await sb.from("bookings").insert({
+    const amount = formData.budgetPerPerson * formData.guestCount;
+    const commission = Math.round(amount * 0.15 * 100) / 100;
+
+    // Create booking with correct column names
+    const { error } = await (supabase as any).from("bookings").insert({
       client_id: user.id,
       chef_id: chefId!,
-      date: formData.date,
-      time_slot: formData.timeSlot,
-      guest_count: formData.guestCount,
+      event_date: formData.date,
+      event_time: formData.time || null,
+      guests: formData.guestCount,
       occasion: formData.occasion,
-      cuisine_preferences: formData.cuisinePreferences ? formData.cuisinePreferences.split(",").map(s => s.trim()) : [],
-      allergies: formData.allergies,
-      budget_per_person: formData.budgetPerPerson,
+      dietary_requirements: formData.dietaryRequirements,
       address_id: addr?.id,
+      address_text: `${formData.street}, ${formData.postalCode} ${formData.city}`,
+      menu_notes: formData.notes,
+      amount,
+      commission,
+      chef_payout: amount - commission,
       client_notes: formData.notes,
     });
 
@@ -145,15 +149,8 @@ const BookingFlow = () => {
                 <Input type="date" value={formData.date} onChange={e => update("date", e.target.value)} min={new Date().toISOString().split("T")[0]} required />
               </div>
               <div className="space-y-2">
-                <Label>Créneau</Label>
-                <Select value={formData.timeSlot} onValueChange={v => update("timeSlot", v)}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="dejeuner">Déjeuner</SelectItem>
-                    <SelectItem value="diner">Dîner</SelectItem>
-                    <SelectItem value="autre">Autre</SelectItem>
-                  </SelectContent>
-                </Select>
+                <Label>Heure</Label>
+                <Input type="time" value={formData.time} onChange={e => update("time", e.target.value)} />
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -182,12 +179,8 @@ const BookingFlow = () => {
           <div className="space-y-6 animate-fade-in">
             <h2 className="font-serif text-xl font-bold text-foreground">Vos préférences</h2>
             <div className="space-y-2">
-              <Label>Types de cuisine souhaités</Label>
-              <Input placeholder="Française, Italienne, Japonaise..." value={formData.cuisinePreferences} onChange={e => update("cuisinePreferences", e.target.value)} />
-            </div>
-            <div className="space-y-2">
               <Label>Allergies / Restrictions alimentaires</Label>
-              <Textarea placeholder="Gluten, lactose, végétarien..." value={formData.allergies} onChange={e => update("allergies", e.target.value)} />
+              <Textarea placeholder="Gluten, lactose, végétarien..." value={formData.dietaryRequirements} onChange={e => update("dietaryRequirements", e.target.value)} />
             </div>
             <div className="space-y-2">
               <Label>Budget par personne (€)</Label>
@@ -254,14 +247,14 @@ const BookingFlow = () => {
             <div className="bg-card rounded-xl border border-border p-6 space-y-4">
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div><span className="text-muted-foreground">Date</span><p className="font-semibold text-foreground">{new Date(formData.date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p></div>
-                <div><span className="text-muted-foreground">Créneau</span><p className="font-semibold text-foreground capitalize">{formData.timeSlot === "dejeuner" ? "Déjeuner" : formData.timeSlot === "diner" ? "Dîner" : "Autre"}</p></div>
+                <div><span className="text-muted-foreground">Heure</span><p className="font-semibold text-foreground">{formData.time || "À définir"}</p></div>
                 <div><span className="text-muted-foreground">Invités</span><p className="font-semibold text-foreground">{formData.guestCount} personnes</p></div>
                 <div><span className="text-muted-foreground">Occasion</span><p className="font-semibold text-foreground">{formData.occasion || "—"}</p></div>
                 <div><span className="text-muted-foreground">Budget</span><p className="font-semibold text-foreground">{formData.budgetPerPerson}€/pers.</p></div>
-                <div><span className="text-muted-foreground">Adresse</span><p className="font-semibold text-foreground">{formData.street}, {formData.postalCode} {formData.city}</p></div>
+                <div><span className="text-muted-foreground">Total estimé</span><p className="font-semibold text-accent">{formData.budgetPerPerson * formData.guestCount}€</p></div>
               </div>
-              {formData.cuisinePreferences && <div className="text-sm"><span className="text-muted-foreground">Cuisine</span><p className="text-foreground">{formData.cuisinePreferences}</p></div>}
-              {formData.allergies && <div className="text-sm"><span className="text-muted-foreground">Allergies</span><p className="text-foreground">{formData.allergies}</p></div>}
+              <div className="text-sm"><span className="text-muted-foreground">Adresse</span><p className="text-foreground">{formData.street}, {formData.postalCode} {formData.city}</p></div>
+              {formData.dietaryRequirements && <div className="text-sm"><span className="text-muted-foreground">Restrictions</span><p className="text-foreground">{formData.dietaryRequirements}</p></div>}
               {formData.notes && <div className="text-sm"><span className="text-muted-foreground">Notes</span><p className="text-foreground">{formData.notes}</p></div>}
             </div>
             <div className="flex gap-3">
