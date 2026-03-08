@@ -252,15 +252,7 @@ const ExtraDashboard = () => {
             </div>
           )}
 
-          {tab === "messages" && (
-            <div>
-              <h1 className="font-serif text-3xl font-bold text-foreground mb-6">Messages</h1>
-              <div className="bg-card rounded-xl border border-border p-12 text-center">
-                <MessageSquare size={40} className="mx-auto text-muted-foreground/30 mb-4" />
-                <p className="text-muted-foreground">La messagerie sera bientôt disponible.</p>
-              </div>
-            </div>
-          )}
+          {tab === "messages" && <ChatPanel />}
         </main>
       </div>
     </div>
