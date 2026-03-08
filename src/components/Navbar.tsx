@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Menu, X, LogOut, User } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import NotificationBell from "@/components/NotificationBell";
 import logo from "@/assets/logo-avt.png";
 
 const Navbar = () => {
