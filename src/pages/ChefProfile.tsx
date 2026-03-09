@@ -197,12 +197,15 @@ const ChefProfile = () => {
                 </div>
               )}
 
-              {/* Sample Menus */}
-              {menus.length > 0 && (
+              {/* New-style Menus */}
+              {hasNewMenus && <MenuDisplay chefId={id!} />}
+
+              {/* Legacy Sample Menus (fallback) */}
+              {!hasNewMenus && legacyMenus.length > 0 && (
                 <div>
                   <h2 className="text-2xl font-serif font-bold text-foreground mb-6">Exemples de menus</h2>
                   <div className="flex gap-2 mb-6 overflow-x-auto">
-                    {menuCategories.filter(cat => menus.some(m => m.category === cat.key)).map(cat => (
+                    {menuCategories.filter(cat => legacyMenus.some(m => m.category === cat.key)).map(cat => (
                       <button
                         key={cat.key}
                         onClick={() => setActiveMenuTab(cat.key)}
@@ -217,7 +220,7 @@ const ChefProfile = () => {
                     ))}
                   </div>
                   <div className="space-y-4">
-                    {menus.filter(m => m.category === activeMenuTab).map(menu => (
+                    {legacyMenus.filter(m => m.category === activeMenuTab).map(menu => (
                       <div key={menu.id} className="p-5 bg-card rounded-xl border border-border">
                         <h4 className="font-serif font-bold text-foreground">{menu.name}</h4>
                         {menu.description && (
@@ -225,7 +228,7 @@ const ChefProfile = () => {
                         )}
                       </div>
                     ))}
-                    {menus.filter(m => m.category === activeMenuTab).length === 0 && (
+                    {legacyMenus.filter(m => m.category === activeMenuTab).length === 0 && (
                       <p className="text-sm text-muted-foreground">Aucun plat dans cette catégorie.</p>
                     )}
                   </div>
