@@ -7,6 +7,7 @@ import { Star, MapPin, Clock, Heart, ArrowLeft, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MenuDisplay from "@/components/chef/MenuDisplay";
 
 const ChefProfile = () => {
   const { id } = useParams<{ id: string }>();
