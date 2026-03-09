@@ -17,6 +17,7 @@ const sb = supabase as any;
 const tabs = [
   { key: "requests", label: "Demandes", icon: Clock },
   { key: "bookings", label: "Réservations", icon: Calendar },
+  { key: "menus", label: "Menus", icon: UtensilsCrossed },
   { key: "jobs", label: "Extras", icon: Briefcase },
   { key: "earnings", label: "Revenus", icon: Euro },
   { key: "profile", label: "Profil", icon: Settings },
