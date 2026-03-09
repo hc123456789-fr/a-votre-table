@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
 import ChatPanel from "@/components/ChatPanel";
+import ChefMenuManager from "@/components/dashboard/ChefMenuManager";
 
 const sb = supabase as any;
 
