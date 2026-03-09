@@ -20,6 +20,7 @@ const ChefProfile = () => {
   const [isFavorite, setIsFavorite] = useState(false);
   const [loading, setLoading] = useState(true);
   const [activeMenuTab, setActiveMenuTab] = useState("entree");
+  const [hasNewMenus, setHasNewMenus] = useState(false);
 
   useEffect(() => {
     if (id) fetchChefData();

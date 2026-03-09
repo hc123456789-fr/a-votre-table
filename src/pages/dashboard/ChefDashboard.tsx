@@ -339,6 +339,8 @@ const ChefDashboard = () => {
             </div>
           )}
 
+          {tab === "menus" && <ChefMenuManager />}
+
           {tab === "messages" && <ChatPanel />}
         </main>
       </div>
