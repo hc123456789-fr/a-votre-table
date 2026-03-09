@@ -15,7 +15,7 @@ const ChefProfile = () => {
   const navigate = useNavigate();
   const [chef, setChef] = useState<any>(null);
   const [profile, setProfile] = useState<any>(null);
-  const [menus, setMenus] = useState<any[]>([]);
+  const [legacyMenus, setLegacyMenus] = useState<any[]>([]);
   const [reviews, setReviews] = useState<any[]>([]);
   const [isFavorite, setIsFavorite] = useState(false);
   const [loading, setLoading] = useState(true);
