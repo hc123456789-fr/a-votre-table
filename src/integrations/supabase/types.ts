@@ -438,6 +438,83 @@ export type Database = {
         }
         Relationships: []
       }
+      menu_items: {
+        Row: {
+          category: Database["public"]["Enums"]["menu_category"]
+          created_at: string
+          description: string | null
+          id: string
+          menu_id: string
+          name: string
+          photo_url: string | null
+          position: number
+        }
+        Insert: {
+          category?: Database["public"]["Enums"]["menu_category"]
+          created_at?: string
+          description?: string | null
+          id?: string
+          menu_id: string
+          name: string
+          photo_url?: string | null
+          position?: number
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["menu_category"]
+          created_at?: string
+          description?: string | null
+          id?: string
+          menu_id?: string
+          name?: string
+          photo_url?: string | null
+          position?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "menu_items_menu_id_fkey"
+            columns: ["menu_id"]
+            isOneToOne: false
+            referencedRelation: "menus"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      menus: {
+        Row: {
+          chef_id: string
+          cover_photo_url: string | null
+          created_at: string
+          description: string | null
+          id: string
+          is_published: boolean
+          price_per_person: number | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          chef_id: string
+          cover_photo_url?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_published?: boolean
+          price_per_person?: number | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          chef_id?: string
+          cover_photo_url?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_published?: boolean
+          price_per_person?: number | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       messages: {
         Row: {
           booking_id: string | null

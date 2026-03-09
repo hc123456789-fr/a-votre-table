@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
-import { Calendar, MessageSquare, Briefcase, Euro, Settings, Check, X, Clock, ArrowRight, Users } from "lucide-react";
+import { Calendar, MessageSquare, Briefcase, Euro, Settings, Check, X, Clock, ArrowRight, Users, UtensilsCrossed } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,12 +10,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
 import ChatPanel from "@/components/ChatPanel";
+import ChefMenuManager from "@/components/dashboard/ChefMenuManager";
 
 const sb = supabase as any;
 
 const tabs = [
   { key: "requests", label: "Demandes", icon: Clock },
   { key: "bookings", label: "Réservations", icon: Calendar },
+  { key: "menus", label: "Menus", icon: UtensilsCrossed },
   { key: "jobs", label: "Extras", icon: Briefcase },
   { key: "earnings", label: "Revenus", icon: Euro },
   { key: "profile", label: "Profil", icon: Settings },
@@ -336,6 +338,8 @@ const ChefDashboard = () => {
               </div>
             </div>
           )}
+
+          {tab === "menus" && <ChefMenuManager />}
 
           {tab === "messages" && <ChatPanel />}
         </main>
