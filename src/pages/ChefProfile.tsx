@@ -36,7 +36,11 @@ const ChefProfile = () => {
 
     setChef(chefRes.data);
     setProfile(profileRes.data);
-    setMenus(menuRes.data || []);
+    setLegacyMenus(menuRes.data || []);
+
+    // Check if chef has new-style menus
+    const { data: newMenus } = await sb.from("menus").select("id").eq("chef_id", id!).eq("is_published", true).limit(1);
+    setHasNewMenus((newMenus || []).length > 0);
     setReviews(reviewRes.data || []);
 
     if (user) {
