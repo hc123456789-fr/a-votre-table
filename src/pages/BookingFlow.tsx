@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -10,6 +10,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, ArrowRight, Check, Calendar, Users, UtensilsCrossed, User } from "lucide-react";
 import Navbar from "@/components/Navbar";
+
+type MenuWithItems = {
+  id: string;
+  title: string;
+  description: string | null;
+  price_per_person: number | null;
+  cover_photo_url: string | null;
+  menu_items: { id: string; name: string; category: string; description: string | null }[];
+};
 
 const occasions = [
   "Dîner romantique", "Anniversaire", "Dîner entre amis", "Événement corporate",
@@ -24,12 +33,14 @@ const BookingFlow = () => {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [chefMenus, setChefMenus] = useState<MenuWithItems[]>([]);
 
   const [formData, setFormData] = useState({
     date: "",
     time: "",
     guestCount: 4,
     occasion: "",
+    menuId: "",
     dietaryRequirements: "",
     budgetPerPerson: 60,
     firstName: "",
@@ -41,6 +52,19 @@ const BookingFlow = () => {
     postalCode: "",
     notes: "",
   });
+
+  useEffect(() => {
+    if (!chefId) return;
+    const fetchMenus = async () => {
+      const { data } = await supabase
+        .from("menus")
+        .select("id, title, description, price_per_person, cover_photo_url, menu_items(id, name, category, description)")
+        .eq("chef_id", chefId)
+        .eq("is_published", true);
+      if (data) setChefMenus(data as MenuWithItems[]);
+    };
+    fetchMenus();
+  }, [chefId]);
 
   const update = (field: string, value: any) => setFormData(prev => ({ ...prev, [field]: value }));
 
@@ -57,7 +81,9 @@ const BookingFlow = () => {
       label: "Booking",
     }).select().single();
 
-    const amount = formData.budgetPerPerson * formData.guestCount;
+    const selectedMenu = chefMenus.find(m => m.id === formData.menuId);
+    const pricePerPerson = selectedMenu?.price_per_person || formData.budgetPerPerson;
+    const amount = pricePerPerson * formData.guestCount;
     const commission = Math.round(amount * 0.15 * 100) / 100;
 
     // Create booking with correct column names
@@ -72,6 +98,7 @@ const BookingFlow = () => {
       address_id: addr?.id,
       address_text: `${formData.street}, ${formData.postalCode} ${formData.city}`,
       menu_notes: formData.notes,
+      menu_id: formData.menuId || null,
       amount,
       commission,
       chef_payout: amount - commission,
@@ -178,14 +205,63 @@ const BookingFlow = () => {
         {step === 2 && (
           <div className="space-y-6 animate-fade-in">
             <h2 className="font-serif text-xl font-bold text-foreground">Vos préférences</h2>
+            
+            {chefMenus.length > 0 && (
+              <div className="space-y-3">
+                <Label>Choisir un menu</Label>
+                <div className="grid gap-3">
+                  {chefMenus.map(menu => {
+                    const selected = formData.menuId === menu.id;
+                    const categories = ["amuse_bouche", "entree", "plat", "fromage", "dessert"] as const;
+                    const categoryLabels: Record<string, string> = { amuse_bouche: "Amuse-bouche", entree: "Entrée", plat: "Plat", fromage: "Fromage", dessert: "Dessert" };
+                    return (
+                      <button
+                        key={menu.id}
+                        type="button"
+                        onClick={() => update("menuId", selected ? "" : menu.id)}
+                        className={`w-full text-left rounded-xl border-2 p-4 transition-all ${
+                          selected ? "border-accent bg-accent/5" : "border-border hover:border-accent/40"
+                        }`}
+                      >
+                        <div className="flex gap-4">
+                          {menu.cover_photo_url && (
+                            <img src={menu.cover_photo_url} alt={menu.title} className="w-20 h-20 rounded-lg object-cover shrink-0" />
+                          )}
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between gap-2">
+                              <h3 className="font-serif font-bold text-foreground">{menu.title}</h3>
+                              {menu.price_per_person && (
+                                <span className="text-accent font-bold whitespace-nowrap">{menu.price_per_person}€/pers.</span>
+                              )}
+                            </div>
+                            {menu.description && <p className="text-muted-foreground text-sm mt-1 line-clamp-2">{menu.description}</p>}
+                            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-muted-foreground">
+                              {categories.map(cat => {
+                                const items = menu.menu_items.filter(i => i.category === cat);
+                                if (!items.length) return null;
+                                return <span key={cat}>{categoryLabels[cat]}: {items.map(i => i.name).join(", ")}</span>;
+                              })}
+                            </div>
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="text-xs text-muted-foreground">Optionnel — vous pouvez aussi discuter du menu avec le chef après la réservation.</p>
+              </div>
+            )}
+
             <div className="space-y-2">
               <Label>Allergies / Restrictions alimentaires</Label>
               <Textarea placeholder="Gluten, lactose, végétarien..." value={formData.dietaryRequirements} onChange={e => update("dietaryRequirements", e.target.value)} />
             </div>
-            <div className="space-y-2">
-              <Label>Budget par personne (€)</Label>
-              <Input type="number" value={formData.budgetPerPerson} onChange={e => update("budgetPerPerson", parseInt(e.target.value))} min={20} step={5} />
-            </div>
+            {!formData.menuId && (
+              <div className="space-y-2">
+                <Label>Budget par personne (€)</Label>
+                <Input type="number" value={formData.budgetPerPerson} onChange={e => update("budgetPerPerson", parseInt(e.target.value))} min={20} step={5} />
+              </div>
+            )}
             <div className="flex gap-3">
               <Button variant="outline" onClick={() => setStep(1)} className="flex-1 rounded-lg">Retour</Button>
               <Button onClick={() => setStep(3)} className="flex-1 bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg">
@@ -245,17 +321,32 @@ const BookingFlow = () => {
           <div className="space-y-6 animate-fade-in">
             <h2 className="font-serif text-xl font-bold text-foreground">Récapitulatif</h2>
             <div className="bg-card rounded-xl border border-border p-6 space-y-4">
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div><span className="text-muted-foreground">Date</span><p className="font-semibold text-foreground">{new Date(formData.date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p></div>
-                <div><span className="text-muted-foreground">Heure</span><p className="font-semibold text-foreground">{formData.time || "À définir"}</p></div>
-                <div><span className="text-muted-foreground">Invités</span><p className="font-semibold text-foreground">{formData.guestCount} personnes</p></div>
-                <div><span className="text-muted-foreground">Occasion</span><p className="font-semibold text-foreground">{formData.occasion || "—"}</p></div>
-                <div><span className="text-muted-foreground">Budget</span><p className="font-semibold text-foreground">{formData.budgetPerPerson}€/pers.</p></div>
-                <div><span className="text-muted-foreground">Total estimé</span><p className="font-semibold text-accent">{formData.budgetPerPerson * formData.guestCount}€</p></div>
-              </div>
-              <div className="text-sm"><span className="text-muted-foreground">Adresse</span><p className="text-foreground">{formData.street}, {formData.postalCode} {formData.city}</p></div>
-              {formData.dietaryRequirements && <div className="text-sm"><span className="text-muted-foreground">Restrictions</span><p className="text-foreground">{formData.dietaryRequirements}</p></div>}
-              {formData.notes && <div className="text-sm"><span className="text-muted-foreground">Notes</span><p className="text-foreground">{formData.notes}</p></div>}
+              {(() => {
+                const selectedMenu = chefMenus.find(m => m.id === formData.menuId);
+                const pricePerPerson = selectedMenu?.price_per_person || formData.budgetPerPerson;
+                const total = pricePerPerson * formData.guestCount;
+                return (
+                  <>
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div><span className="text-muted-foreground">Date</span><p className="font-semibold text-foreground">{new Date(formData.date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p></div>
+                      <div><span className="text-muted-foreground">Heure</span><p className="font-semibold text-foreground">{formData.time || "À définir"}</p></div>
+                      <div><span className="text-muted-foreground">Invités</span><p className="font-semibold text-foreground">{formData.guestCount} personnes</p></div>
+                      <div><span className="text-muted-foreground">Occasion</span><p className="font-semibold text-foreground">{formData.occasion || "—"}</p></div>
+                      <div><span className="text-muted-foreground">Prix/pers.</span><p className="font-semibold text-foreground">{pricePerPerson}€</p></div>
+                      <div><span className="text-muted-foreground">Total estimé</span><p className="font-semibold text-accent">{total}€</p></div>
+                    </div>
+                    {selectedMenu && (
+                      <div className="text-sm border-t border-border pt-3">
+                        <span className="text-muted-foreground">Menu sélectionné</span>
+                        <p className="font-semibold text-foreground">{selectedMenu.title}</p>
+                      </div>
+                    )}
+                    <div className="text-sm"><span className="text-muted-foreground">Adresse</span><p className="text-foreground">{formData.street}, {formData.postalCode} {formData.city}</p></div>
+                    {formData.dietaryRequirements && <div className="text-sm"><span className="text-muted-foreground">Restrictions</span><p className="text-foreground">{formData.dietaryRequirements}</p></div>}
+                    {formData.notes && <div className="text-sm"><span className="text-muted-foreground">Notes</span><p className="text-foreground">{formData.notes}</p></div>}
+                  </>
+                );
+              })()}
             </div>
             <div className="flex gap-3">
               <Button variant="outline" onClick={() => setStep(3)} className="flex-1 rounded-lg">Retour</Button>
