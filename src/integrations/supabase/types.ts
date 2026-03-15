@@ -147,6 +147,7 @@ export type Database = {
           event_time: string | null
           guests: number
           id: string
+          menu_id: string | null
           menu_notes: string | null
           occasion: string | null
           status: Database["public"]["Enums"]["booking_status"]
@@ -171,6 +172,7 @@ export type Database = {
           event_time?: string | null
           guests?: number
           id?: string
+          menu_id?: string | null
           menu_notes?: string | null
           occasion?: string | null
           status?: Database["public"]["Enums"]["booking_status"]
@@ -195,6 +197,7 @@ export type Database = {
           event_time?: string | null
           guests?: number
           id?: string
+          menu_id?: string | null
           menu_notes?: string | null
           occasion?: string | null
           status?: Database["public"]["Enums"]["booking_status"]
@@ -206,6 +209,13 @@ export type Database = {
             columns: ["address_id"]
             isOneToOne: false
             referencedRelation: "addresses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bookings_menu_id_fkey"
+            columns: ["menu_id"]
+            isOneToOne: false
+            referencedRelation: "menus"
             referencedColumns: ["id"]
           },
         ]
