@@ -321,17 +321,32 @@ const BookingFlow = () => {
           <div className="space-y-6 animate-fade-in">
             <h2 className="font-serif text-xl font-bold text-foreground">Récapitulatif</h2>
             <div className="bg-card rounded-xl border border-border p-6 space-y-4">
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div><span className="text-muted-foreground">Date</span><p className="font-semibold text-foreground">{new Date(formData.date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p></div>
-                <div><span className="text-muted-foreground">Heure</span><p className="font-semibold text-foreground">{formData.time || "À définir"}</p></div>
-                <div><span className="text-muted-foreground">Invités</span><p className="font-semibold text-foreground">{formData.guestCount} personnes</p></div>
-                <div><span className="text-muted-foreground">Occasion</span><p className="font-semibold text-foreground">{formData.occasion || "—"}</p></div>
-                <div><span className="text-muted-foreground">Budget</span><p className="font-semibold text-foreground">{formData.budgetPerPerson}€/pers.</p></div>
-                <div><span className="text-muted-foreground">Total estimé</span><p className="font-semibold text-accent">{formData.budgetPerPerson * formData.guestCount}€</p></div>
-              </div>
-              <div className="text-sm"><span className="text-muted-foreground">Adresse</span><p className="text-foreground">{formData.street}, {formData.postalCode} {formData.city}</p></div>
-              {formData.dietaryRequirements && <div className="text-sm"><span className="text-muted-foreground">Restrictions</span><p className="text-foreground">{formData.dietaryRequirements}</p></div>}
-              {formData.notes && <div className="text-sm"><span className="text-muted-foreground">Notes</span><p className="text-foreground">{formData.notes}</p></div>}
+              {(() => {
+                const selectedMenu = chefMenus.find(m => m.id === formData.menuId);
+                const pricePerPerson = selectedMenu?.price_per_person || formData.budgetPerPerson;
+                const total = pricePerPerson * formData.guestCount;
+                return (
+                  <>
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div><span className="text-muted-foreground">Date</span><p className="font-semibold text-foreground">{new Date(formData.date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p></div>
+                      <div><span className="text-muted-foreground">Heure</span><p className="font-semibold text-foreground">{formData.time || "À définir"}</p></div>
+                      <div><span className="text-muted-foreground">Invités</span><p className="font-semibold text-foreground">{formData.guestCount} personnes</p></div>
+                      <div><span className="text-muted-foreground">Occasion</span><p className="font-semibold text-foreground">{formData.occasion || "—"}</p></div>
+                      <div><span className="text-muted-foreground">Prix/pers.</span><p className="font-semibold text-foreground">{pricePerPerson}€</p></div>
+                      <div><span className="text-muted-foreground">Total estimé</span><p className="font-semibold text-accent">{total}€</p></div>
+                    </div>
+                    {selectedMenu && (
+                      <div className="text-sm border-t border-border pt-3">
+                        <span className="text-muted-foreground">Menu sélectionné</span>
+                        <p className="font-semibold text-foreground">{selectedMenu.title}</p>
+                      </div>
+                    )}
+                    <div className="text-sm"><span className="text-muted-foreground">Adresse</span><p className="text-foreground">{formData.street}, {formData.postalCode} {formData.city}</p></div>
+                    {formData.dietaryRequirements && <div className="text-sm"><span className="text-muted-foreground">Restrictions</span><p className="text-foreground">{formData.dietaryRequirements}</p></div>}
+                    {formData.notes && <div className="text-sm"><span className="text-muted-foreground">Notes</span><p className="text-foreground">{formData.notes}</p></div>}
+                  </>
+                );
+              })()}
             </div>
             <div className="flex gap-3">
               <Button variant="outline" onClick={() => setStep(3)} className="flex-1 rounded-lg">Retour</Button>
