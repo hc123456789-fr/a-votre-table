@@ -33,12 +33,14 @@ const BookingFlow = () => {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [chefMenus, setChefMenus] = useState<MenuWithItems[]>([]);
 
   const [formData, setFormData] = useState({
     date: "",
     time: "",
     guestCount: 4,
     occasion: "",
+    menuId: "",
     dietaryRequirements: "",
     budgetPerPerson: 60,
     firstName: "",
@@ -50,6 +52,19 @@ const BookingFlow = () => {
     postalCode: "",
     notes: "",
   });
+
+  useEffect(() => {
+    if (!chefId) return;
+    const fetchMenus = async () => {
+      const { data } = await supabase
+        .from("menus")
+        .select("id, title, description, price_per_person, cover_photo_url, menu_items(id, name, category, description)")
+        .eq("chef_id", chefId)
+        .eq("is_published", true);
+      if (data) setChefMenus(data as MenuWithItems[]);
+    };
+    fetchMenus();
+  }, [chefId]);
 
   const update = (field: string, value: any) => setFormData(prev => ({ ...prev, [field]: value }));
 
