@@ -81,7 +81,9 @@ const BookingFlow = () => {
       label: "Booking",
     }).select().single();
 
-    const amount = formData.budgetPerPerson * formData.guestCount;
+    const selectedMenu = chefMenus.find(m => m.id === formData.menuId);
+    const pricePerPerson = selectedMenu?.price_per_person || formData.budgetPerPerson;
+    const amount = pricePerPerson * formData.guestCount;
     const commission = Math.round(amount * 0.15 * 100) / 100;
 
     // Create booking with correct column names
@@ -96,6 +98,7 @@ const BookingFlow = () => {
       address_id: addr?.id,
       address_text: `${formData.street}, ${formData.postalCode} ${formData.city}`,
       menu_notes: formData.notes,
+      menu_id: formData.menuId || null,
       amount,
       commission,
       chef_payout: amount - commission,
