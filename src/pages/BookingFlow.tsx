@@ -205,14 +205,63 @@ const BookingFlow = () => {
         {step === 2 && (
           <div className="space-y-6 animate-fade-in">
             <h2 className="font-serif text-xl font-bold text-foreground">Vos préférences</h2>
+            
+            {chefMenus.length > 0 && (
+              <div className="space-y-3">
+                <Label>Choisir un menu</Label>
+                <div className="grid gap-3">
+                  {chefMenus.map(menu => {
+                    const selected = formData.menuId === menu.id;
+                    const categories = ["amuse_bouche", "entree", "plat", "fromage", "dessert"] as const;
+                    const categoryLabels: Record<string, string> = { amuse_bouche: "Amuse-bouche", entree: "Entrée", plat: "Plat", fromage: "Fromage", dessert: "Dessert" };
+                    return (
+                      <button
+                        key={menu.id}
+                        type="button"
+                        onClick={() => update("menuId", selected ? "" : menu.id)}
+                        className={`w-full text-left rounded-xl border-2 p-4 transition-all ${
+                          selected ? "border-accent bg-accent/5" : "border-border hover:border-accent/40"
+                        }`}
+                      >
+                        <div className="flex gap-4">
+                          {menu.cover_photo_url && (
+                            <img src={menu.cover_photo_url} alt={menu.title} className="w-20 h-20 rounded-lg object-cover shrink-0" />
+                          )}
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between gap-2">
+                              <h3 className="font-serif font-bold text-foreground">{menu.title}</h3>
+                              {menu.price_per_person && (
+                                <span className="text-accent font-bold whitespace-nowrap">{menu.price_per_person}€/pers.</span>
+                              )}
+                            </div>
+                            {menu.description && <p className="text-muted-foreground text-sm mt-1 line-clamp-2">{menu.description}</p>}
+                            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-muted-foreground">
+                              {categories.map(cat => {
+                                const items = menu.menu_items.filter(i => i.category === cat);
+                                if (!items.length) return null;
+                                return <span key={cat}>{categoryLabels[cat]}: {items.map(i => i.name).join(", ")}</span>;
+                              })}
+                            </div>
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="text-xs text-muted-foreground">Optionnel — vous pouvez aussi discuter du menu avec le chef après la réservation.</p>
+              </div>
+            )}
+
             <div className="space-y-2">
               <Label>Allergies / Restrictions alimentaires</Label>
               <Textarea placeholder="Gluten, lactose, végétarien..." value={formData.dietaryRequirements} onChange={e => update("dietaryRequirements", e.target.value)} />
             </div>
-            <div className="space-y-2">
-              <Label>Budget par personne (€)</Label>
-              <Input type="number" value={formData.budgetPerPerson} onChange={e => update("budgetPerPerson", parseInt(e.target.value))} min={20} step={5} />
-            </div>
+            {!formData.menuId && (
+              <div className="space-y-2">
+                <Label>Budget par personne (€)</Label>
+                <Input type="number" value={formData.budgetPerPerson} onChange={e => update("budgetPerPerson", parseInt(e.target.value))} min={20} step={5} />
+              </div>
+            )}
             <div className="flex gap-3">
               <Button variant="outline" onClick={() => setStep(1)} className="flex-1 rounded-lg">Retour</Button>
               <Button onClick={() => setStep(3)} className="flex-1 bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg">
