@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -10,6 +10,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, ArrowRight, Check, Calendar, Users, UtensilsCrossed, User } from "lucide-react";
 import Navbar from "@/components/Navbar";
+
+type MenuWithItems = {
+  id: string;
+  title: string;
+  description: string | null;
+  price_per_person: number | null;
+  cover_photo_url: string | null;
+  menu_items: { id: string; name: string; category: string; description: string | null }[];
+};
 
 const occasions = [
   "Dîner romantique", "Anniversaire", "Dîner entre amis", "Événement corporate",
