@@ -46,9 +46,9 @@ const HeroSection = () => {
 
         <div className="relative z-10 container mx-auto px-6 lg:px-12 text-center py-24">
           <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-serif font-bold text-white tracking-tight leading-[0.95] opacity-0 animate-fade-in-up">
-            Un chef,
+            La maison
             <br />
-            <span className="italic font-medium">chez vous.</span>
+            <span className="italic font-medium">sait recevoir.</span>
           </h1>
           <p className="mt-6 text-lg sm:text-xl text-white/80 font-sans font-light max-w-lg mx-auto opacity-0 animate-fade-in-up animate-delay-200">
             Transformez votre dîner en expérience.
