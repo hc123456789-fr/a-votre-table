@@ -24,11 +24,11 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border/60">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-border/40 shadow-sm">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-16 lg:h-18">
           <Link to="/" className="flex items-center gap-2.5">
-            <img src={logo} alt="À Votre Table" className="h-9 w-9" />
+            <img src={logo} alt="À Votre Table" className="h-11 w-11" />
             <span className="font-serif text-lg font-bold tracking-tight text-foreground">
               À Votre Table
             </span>
