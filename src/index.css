@@ -6,42 +6,42 @@
 
 @layer base {
   :root {
-    /* Woody & Natural — Brown, Black, Green */
-    --background: 30 12% 90%;
+    /* Clean White base with woody accents */
+    --background: 0 0% 100%;
     --foreground: 20 15% 10%;
 
-    --card: 30 14% 86%;
+    --card: 30 10% 97%;
     --card-foreground: 20 15% 10%;
 
-    --popover: 30 10% 94%;
+    --popover: 0 0% 100%;
     --popover-foreground: 20 15% 10%;
 
     --primary: 25 30% 14%;
-    --primary-foreground: 30 12% 92%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 30 10% 82%;
+    --secondary: 30 8% 93%;
     --secondary-foreground: 20 15% 10%;
 
-    --muted: 28 10% 78%;
+    --muted: 30 6% 94%;
     --muted-foreground: 20 10% 40%;
 
-    --accent: 140 30% 30%;
+    --accent: 140 30% 28%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 28 12% 74%;
-    --input: 28 12% 74%;
-    --ring: 140 30% 30%;
+    --border: 28 10% 85%;
+    --input: 28 10% 85%;
+    --ring: 140 30% 28%;
 
     --radius: 0.75rem;
 
     /* Custom natural tokens */
-    --warm-cream: 30 14% 88%;
-    --warm-sand: 28 12% 78%;
-    --warm-beige: 26 10% 70%;
-    --olive: 140 30% 30%;
+    --warm-cream: 30 14% 96%;
+    --warm-sand: 28 10% 90%;
+    --warm-beige: 26 8% 80%;
+    --olive: 140 30% 28%;
     --olive-light: 140 25% 42%;
     --terracotta: 25 50% 35%;
     --terracotta-light: 25 40% 48%;
@@ -49,15 +49,15 @@
     --charcoal: 20 15% 10%;
     --charcoal-light: 20 10% 30%;
     --overlay: 20 15% 6%;
-    --forest: 140 30% 26%;
+    --forest: 140 30% 24%;
     --forest-light: 140 25% 38%;
 
     --font-serif: 'Playfair Display', Georgia, serif;
     --font-sans: 'DM Sans', 'Inter', system-ui, sans-serif;
 
-    --shadow-soft: 0 2px 20px -4px hsl(20 15% 10% / 0.06);
-    --shadow-card: 0 4px 30px -8px hsl(20 15% 10% / 0.10);
-    --shadow-elevated: 0 12px 40px -12px hsl(20 15% 10% / 0.18);
+    --shadow-soft: 0 2px 20px -4px hsl(20 15% 10% / 0.05);
+    --shadow-card: 0 4px 30px -8px hsl(20 15% 10% / 0.08);
+    --shadow-elevated: 0 12px 40px -12px hsl(20 15% 10% / 0.15);
 
     --sidebar-background: 25 30% 12%;
     --sidebar-foreground: 30 12% 92%;
@@ -66,7 +66,7 @@
     --sidebar-accent: 25 20% 22%;
     --sidebar-accent-foreground: 30 12% 92%;
     --sidebar-border: 25 18% 24%;
-    --sidebar-ring: 140 30% 30%;
+    --sidebar-ring: 140 30% 28%;
   }
 
   .dark {
