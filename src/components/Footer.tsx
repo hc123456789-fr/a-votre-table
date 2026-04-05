@@ -12,7 +12,7 @@ const Footer = () => {
               <span className="font-serif text-lg font-bold">À Votre Table</span>
             </div>
             <p className="text-sm text-primary-foreground/60 font-light leading-relaxed">
-              Un chef, chez vous.<br />Profitez pleinement.
+              La maison sait recevoir.
             </p>
           </div>
 
