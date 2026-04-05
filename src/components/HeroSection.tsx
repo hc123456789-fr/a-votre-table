@@ -41,14 +41,17 @@ const HeroSection = () => {
             className="w-full h-full object-cover"
             loading="eager"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[hsl(var(--overlay))]/60 via-[hsl(var(--overlay))]/40 to-[hsl(var(--overlay))]/70" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60" />
         </div>
 
         <div className="relative z-10 container mx-auto px-6 lg:px-12 text-center py-24">
-          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-serif font-bold text-white tracking-tight leading-[0.95] opacity-0 animate-fade-in-up drop-shadow-lg">
-            La maison
-            <br />
-            <span className="italic font-medium">sait recevoir.</span>
+          <h1 className="opacity-0 animate-fade-in-up">
+            <span className="block text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-serif font-bold text-white tracking-tight leading-[0.9] drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
+              La maison
+            </span>
+            <span className="block text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-serif italic font-medium text-white/95 tracking-tight leading-[0.9] mt-2 drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
+              sait recevoir.
+            </span>
           </h1>
           <p className="mt-6 text-lg sm:text-xl text-white/80 font-sans font-light max-w-lg mx-auto opacity-0 animate-fade-in-up animate-delay-200">
             Transformez votre dîner en expérience.
