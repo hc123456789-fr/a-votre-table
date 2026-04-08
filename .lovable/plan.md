@@ -1,115 +1,61 @@
 
 
-## Analysis
+## Plan: Notifications admin par email
 
-The current project has a well-designed homepage with premium B&W editorial styling (Playfair Display + Inter, warm grays, cinematic hero). Lovable Cloud is enabled but the database is completely empty -- no tables, no functions, no triggers. The project is purely a static landing page today.
+### Objectif
 
-The request is enormous -- essentially a full production marketplace with 4 role dashboards, Stripe Connect, real-time messaging, job board, booking system, admin panel, GDPR compliance, notifications, etc. This cannot be built in a single prompt. It needs to be broken into sequential phases.
+Recevoir un email à `avotretable.chefadomicile@gmail.com` à chaque fois que :
+1. Un **client fait une demande de prestation** (booking)
+2. Un **chef s'inscrit**
+3. Un **extra s'inscrit**
+4. Un **chef publie un menu**
+5. Un **chef poste une mission d'extra** (job posting)
 
-## Phased Implementation Plan
+### Architecture
 
-### Phase 1: Database Foundation & Authentication
+Une seule Edge Function `admin-notify` qui reçoit un type d'événement + des données, et envoie un email formaté via l'API Lovable AI (modèle pour générer le contenu) ou plus simplement un email HTML brut envoyé via l'infrastructure email Lovable.
 
-**Database tables** (via migrations):
-- `profiles` -- user profiles linked to `auth.users`, with fields: full_name, avatar_url, phone, bio, location, verified (boolean), created_at
-- `user_roles` -- role enum (`client`, `chef`, `extra`, `admin`) with user_id FK, using the security definer pattern from the instructions
-- `chef_profiles` -- extended chef data: specialty, tagline, location, price_from, travel_radius_km, years_experience, training, verified_at, stripe_account_id
-- `extra_profiles` -- extended extra data: skills (array), experience_level, hourly_rate, verified_at
-- `addresses` -- client saved addresses: label, street, city, postal_code, lat, lng
-- `documents` -- uploaded verification docs: user_id, type (id, siret, food_safety, cv), file_url, status (pending/approved/rejected), admin_notes
-- `chef_menus` -- sample menus: chef_id, name, category (entree/plat/dessert), description, photo_url
-- `chef_availability` -- chef_id, date, available (boolean)
+Cependant, comme il n'y a pas encore de domaine email configuré sur le projet, il faudra d'abord mettre en place l'infrastructure email (domaine + envoi).
 
-**Auth setup:**
-- Email/password signup with email verification (no auto-confirm)
-- Role selection during signup (client/chef/extra)
-- Auth pages: `/auth/login`, `/auth/signup`, `/auth/forgot-password`, `/reset-password`
-- Auth context provider with role-based routing
-- Protected route wrapper component
+### Étapes
 
-**RLS policies:**
-- Profiles: users read own, update own; public read for chefs/extras
-- User roles: read own only; managed via security definer function
-- Documents: users manage own; admins read all via `has_role()`
+**1. Configurer le domaine email**
+- Ouvrir le dialog de configuration du domaine email pour que vos emails partent de votre propre domaine (ou un sous-domaine).
 
-### Phase 2: Chef Discovery & Profiles
+**2. Mettre en place l'infrastructure email**
+- Créer les tables de queue, les fonctions de traitement, et le cron job nécessaires à l'envoi fiable d'emails.
 
-- `/chefs` page with filters (location, cuisine type, budget, date, rating)
-- Chef cards grid with pagination
-- `/chefs/:id` profile page with bio, menus (accordion), reviews, availability calendar, "Demander un devis" CTA
-- Favorite chefs functionality (favorites table)
+**3. Scaffolder les emails transactionnels**
+- Mettre en place la Edge Function `send-transactional-email` + les templates React Email.
 
-### Phase 3: Booking System
+**4. Créer 5 templates d'email de notification admin**
+- `admin-new-booking` — Nouvelle demande de prestation (date, nb convives, occasion, chef, client)
+- `admin-chef-signup` — Inscription chef (nom, email)
+- `admin-extra-signup` — Inscription extra (nom, email)
+- `admin-menu-published` — Menu publié (titre, prix, chef)
+- `admin-job-posted` — Mission extra publiée (titre, rôle, date, lieu, chef)
 
-**Database tables:**
-- `bookings` -- client_id, chef_id, date, time_slot, guest_count, occasion, cuisine_preferences, allergies, budget_per_person, address_id, status enum (pending/accepted/declined/paid/completed/cancelled/refunded), stripe_payment_intent_id, total_amount, platform_fee, cancellation_reason
-- `booking_messages` -- for booking-specific communication
+Chaque template sera en français, sobre et informatif, avec les couleurs de la marque.
 
-**Flow:**
-- Multi-step booking form (event details → preferences → contact → summary)
-- Chef receives notification, can accept/decline
-- Status management with appropriate transitions
+**5. Brancher les appels d'envoi dans le code existant**
 
-### Phase 4: Stripe Connect Integration
+Ajouter un appel `supabase.functions.invoke('send-transactional-email', ...)` après chaque action réussie :
 
-- Enable Stripe via Lovable's Stripe tool
-- Chef onboarding to Stripe Connect
-- Payment authorization on booking request, capture on acceptance
-- Platform commission deduction
-- Automated payouts
-- Refund handling
+| Fichier | Événement | Template |
+|---|---|---|
+| `src/pages/BookingFlow.tsx` | Après insert booking réussi | `admin-new-booking` |
+| `src/pages/auth/Signup.tsx` | Après signup + assign_role chef | `admin-chef-signup` |
+| `src/pages/auth/Signup.tsx` | Après signup + assign_role extra | `admin-extra-signup` |
+| `src/components/dashboard/ChefMenuManager.tsx` | Après insert/publish menu | `admin-menu-published` |
+| `src/pages/PostJob.tsx` | Après insert job_posting réussi | `admin-job-posted` |
 
-### Phase 5: Extras Job Board
+L'adresse destinataire sera toujours `avotretable.chefadomicile@gmail.com`.
 
-**Database tables:**
-- `job_postings` -- chef_id, date, start_time, duration, location, event_type, role_needed, extras_needed, pay_rate, pay_type (hourly/flat), experience_required, dress_code, description, status
-- `job_applications` -- job_id, extra_id, message, status enum (applied/shortlisted/accepted/rejected/completed)
+**6. Déployer et tester**
+- Déployer les Edge Functions
+- Vous pourrez ensuite tester chaque flux (inscription chef, inscription extra, demande de booking, publication menu, publication mission) et vérifier que l'email arrive bien dans la boîte Gmail
 
-**Pages:**
-- `/extras-jobs` -- browse/filter job listings
-- `/extras-jobs/post` -- chef creates job posting
-- Application flow with status tracking
+### Prérequis
 
-### Phase 6: Dashboards
-
-- `/dashboard/client` -- bookings, messages, favorites, profile settings
-- `/dashboard/chef` -- booking requests, job postings, extra applications, earnings, calendar, profile/menu editor, reviews
-- `/dashboard/extra` -- available jobs, applications, upcoming missions, earnings, profile/availability
-- `/admin` -- user verification queue, disputes, user management, booking oversight, transactions, content moderation, analytics KPIs
-
-### Phase 7: Messaging System
-
-**Database tables:**
-- `conversations` -- participants, type (booking/job), reference_id
-- `messages` -- conversation_id, sender_id, content, file_url, read_at, created_at
-
-- Real-time messaging using Lovable Cloud's realtime capabilities
-- Conversation inbox in each dashboard
-- Typing indicators, read receipts
-
-### Phase 8: Reviews & Notifications
-
-**Database tables:**
-- `reviews` -- reviewer_id, reviewee_id, booking_id or job_application_id, rating (1-5), comment, photos, created_at
-- `notifications` -- user_id, type, title, body, reference_type, reference_id, read, created_at
-
-- In-app notification center (bell icon)
-- Email notifications via edge functions
-- Review submission after completed bookings/missions
-
-### Phase 9: GDPR & Polish
-
-- Cookie consent banner
-- Data export endpoint (edge function)
-- Account deletion flow
-- Privacy policy & CGU pages (`/mentions-legales`, `/cgu`, `/confidentialite`)
-- FAQ page
-- Scroll animations (intersection observer)
-- SEO meta tags per page
-
-## Recommended Approach
-
-This is a large platform. I recommend building it phase by phase, starting with **Phase 1 (Database + Auth)** -- this is the foundation everything else depends on. Each phase should be a separate conversation prompt for best results.
-
-Shall I proceed with **Phase 1: Database Foundation & Authentication**?
+La première étape nécessite que vous configuriez un domaine email via le dialog intégré. Avez-vous un nom de domaine (ex: avotretable.fr) que vous souhaitez utiliser pour l'envoi ?
 
