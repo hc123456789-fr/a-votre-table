@@ -31,17 +31,25 @@ const spaces = [
 ];
 
 const HeroSection = () => {
+  const heroImgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    if (heroImgRef.current) {
+      heroImgRef.current.setAttribute("fetchpriority", "high");
+    }
+  }, []);
+
   return (
     <section className="relative">
       {/* Hero visual */}
       <div className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img
+            ref={heroImgRef}
             src={heroImage}
             alt="Chef préparant un plat gastronomique"
             className="w-full h-full object-cover"
             loading="eager"
-            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60" />
         </div>
