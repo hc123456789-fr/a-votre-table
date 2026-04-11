@@ -1,3 +1,4 @@
+import { useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ChefHat, Search, Briefcase, ArrowRight } from "lucide-react";
 import heroImage from "@/assets/hero-chef.jpg";
