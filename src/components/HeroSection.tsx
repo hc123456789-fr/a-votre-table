@@ -34,9 +34,21 @@ const HeroSection = () => {
   const heroImgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
+    // Inject preload link with the correct Vite-hashed image URL
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "image";
+    link.href = heroImage;
+    link.setAttribute("fetchpriority", "high");
+    document.head.appendChild(link);
+
     if (heroImgRef.current) {
       heroImgRef.current.setAttribute("fetchpriority", "high");
     }
+
+    return () => {
+      document.head.removeChild(link);
+    };
   }, []);
 
   return (
