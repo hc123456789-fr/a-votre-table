@@ -38,29 +38,31 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AuthProvider>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/auth/login" element={<Login />} />
-            <Route path="/auth/signup" element={<Signup />} />
-            <Route path="/auth/forgot-password" element={<ForgotPassword />} />
-            <Route path="/reset-password" element={<ResetPassword />} />
-            <Route path="/chefs" element={<ChefDiscovery />} />
-            <Route path="/chefs/:id" element={<ChefProfile />} />
-            <Route path="/extras-jobs" element={<ExtrasJobBoard />} />
-            <Route path="/extras-jobs/post" element={<ProtectedRoute requiredRole="chef"><PostJobPage /></ProtectedRoute>} />
-            <Route path="/booking/:chefId" element={<ProtectedRoute><BookingFlow /></ProtectedRoute>} />
-            <Route path="/dashboard/client" element={<ProtectedRoute requiredRole="client"><ClientDashboard /></ProtectedRoute>} />
-            <Route path="/dashboard/chef" element={<ProtectedRoute requiredRole="chef"><ChefDashboard /></ProtectedRoute>} />
-            <Route path="/dashboard/extra" element={<ProtectedRoute requiredRole="extra"><ExtraDashboard /></ProtectedRoute>} />
-            <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><AdminDashboard /></ProtectedRoute>} />
-            <Route path="/a-propos" element={<About />} />
-            <Route path="/faq" element={<FAQ />} />
-            <Route path="/comment-ca-marche" element={<HowItWorksPage />} />
-            <Route path="/mentions-legales" element={<Legal />} />
-            <Route path="/confidentialite" element={<Privacy />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <Suspense fallback={null}>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/auth/login" element={<Login />} />
+              <Route path="/auth/signup" element={<Signup />} />
+              <Route path="/auth/forgot-password" element={<ForgotPassword />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
+              <Route path="/chefs" element={<ChefDiscovery />} />
+              <Route path="/chefs/:id" element={<ChefProfile />} />
+              <Route path="/extras-jobs" element={<ExtrasJobBoard />} />
+              <Route path="/extras-jobs/post" element={<ProtectedRoute requiredRole="chef"><PostJobPage /></ProtectedRoute>} />
+              <Route path="/booking/:chefId" element={<ProtectedRoute><BookingFlow /></ProtectedRoute>} />
+              <Route path="/dashboard/client" element={<ProtectedRoute requiredRole="client"><ClientDashboard /></ProtectedRoute>} />
+              <Route path="/dashboard/chef" element={<ProtectedRoute requiredRole="chef"><ChefDashboard /></ProtectedRoute>} />
+              <Route path="/dashboard/extra" element={<ProtectedRoute requiredRole="extra"><ExtraDashboard /></ProtectedRoute>} />
+              <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><AdminDashboard /></ProtectedRoute>} />
+              <Route path="/a-propos" element={<About />} />
+              <Route path="/faq" element={<FAQ />} />
+              <Route path="/comment-ca-marche" element={<HowItWorksPage />} />
+              <Route path="/mentions-legales" element={<Legal />} />
+              <Route path="/confidentialite" element={<Privacy />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
