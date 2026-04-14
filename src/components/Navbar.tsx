@@ -27,8 +27,14 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-border/40 shadow-sm">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-16 lg:h-18">
-          <Link to="/" className="flex items-center gap-2.5">
-            <img src={logo} alt="À Votre Table" className="h-11 w-11" />
+          <Link to="/" className="group flex items-center gap-2.5">
+            <div className="relative flex items-center">
+              <img src={logo} alt="À Votre Table" className="h-11 w-11" />
+              <Home 
+                size={16} 
+                className="absolute -left-1 -top-1 opacity-0 -translate-x-2 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 text-accent" 
+              />
+            </div>
             <span className="font-serif text-lg font-bold tracking-tight text-foreground">
               À Votre Table
             </span>
