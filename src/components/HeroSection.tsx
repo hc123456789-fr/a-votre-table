@@ -1,104 +1,104 @@
 import { Link } from "react-router-dom";
-import { ChefHat, Search, Briefcase, ArrowRight } from "lucide-react";
-
-const heroImage = "/hero-chef.jpg";
-
-const spaces = [
-  {
-    icon: Search,
-    title: "Je cherche un chef",
-    desc: "Trouvez le chef parfait pour une soirée inoubliable chez vous.",
-    cta: "Voir les chefs",
-    to: "/chefs",
-    accent: true,
-  },
-  {
-    icon: ChefHat,
-    title: "Je suis chef",
-    desc: "Gérez vos prestations, publiez des offres d'extra et développez votre activité.",
-    cta: "Mon espace chef",
-    to: "/auth/login?role=chef",
-    accent: false,
-  },
-  {
-    icon: Briefcase,
-    title: "Je suis extra",
-    desc: "Trouvez des missions en cuisine près de chez vous, postulez en quelques clics.",
-    cta: "Voir les missions",
-    to: "/extras-jobs",
-    accent: false,
-  },
-];
+import { ArrowRight, Search, ChefHat, Briefcase } from "lucide-react";
+import heroParticulier from "@/assets/hero-chef.jpg";
+import heroPro from "@/assets/extras-kitchen.jpg";
 
 const HeroSection = () => {
   return (
     <section className="relative">
-      {/* Hero visual */}
-      <div className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
+      {/* Split-screen hero */}
+      <div className="relative w-full min-h-[88vh] grid grid-cols-1 md:grid-cols-2">
+        {/* LEFT — Particulier */}
+        <div className="group relative overflow-hidden min-h-[55vh] md:min-h-[88vh]">
           <img
-            src={heroImage}
-            alt="Chef préparant un plat gastronomique"
-            className="w-full h-full object-cover"
+            src={heroParticulier}
+            alt="Chef privé préparant un dîner gastronomique à domicile"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
             loading="eager"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60" />
-        </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/70 transition-opacity duration-500 group-hover:from-black/20 group-hover:via-black/30 group-hover:to-black/60" />
 
-        <div className="relative z-10 container mx-auto px-6 lg:px-12 text-center py-24">
-          <h1 className="opacity-0 animate-fade-in-up">
-            <span className="block text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-serif font-bold text-white tracking-tight leading-[0.9] drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
+          <div className="relative z-10 flex flex-col justify-end h-full p-8 sm:p-12 lg:p-16 text-white">
+            <span className="inline-flex items-center gap-2 text-xs font-sans font-medium uppercase tracking-[0.2em] text-white/80 mb-4">
+              <span className="h-px w-8 bg-white/60" />
+              Particulier
+            </span>
+            <h2 className="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
               La maison
-            </span>
-            <span className="block text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-serif italic font-medium text-white/95 tracking-tight leading-[0.9] mt-2 drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
-              sait recevoir.
-            </span>
-          </h1>
-          <p className="mt-6 text-lg sm:text-xl text-white/80 font-sans font-light max-w-lg mx-auto opacity-0 animate-fade-in-up animate-delay-200">
-            Transformez votre dîner en expérience.
-            <br className="hidden sm:block" />
-            Trouvez un chef, proposez vos services, ou décrochez une mission.
-          </p>
-        </div>
-      </div>
-
-      {/* 3 espaces — overlapping cards */}
-      <div className="container mx-auto px-6 lg:px-12 -mt-24 relative z-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {spaces.map((space, i) => (
-            <Link
-              key={i}
-              to={space.to}
-              className={`group relative p-8 rounded-2xl transition-all duration-300 hover:-translate-y-1 ${
-                space.accent
-                  ? "bg-accent text-accent-foreground shadow-elevated hover:shadow-elevated"
-                  : "bg-card text-card-foreground shadow-card hover:shadow-elevated border border-border"
-              }`}
-            >
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${
-                space.accent
-                  ? "bg-white/20"
-                  : "bg-accent/10"
-              }`}>
-                <space.icon size={24} className={space.accent ? "text-white" : "text-accent"} />
-              </div>
-              <h3 className="text-xl font-serif font-bold mb-2">
-                {space.title}
-              </h3>
-              <p className={`text-sm leading-relaxed mb-6 ${
-                space.accent ? "text-white/80" : "text-muted-foreground"
-              }`}>
-                {space.desc}
-              </p>
-              <span className={`inline-flex items-center gap-2 text-sm font-semibold group-hover:gap-3 transition-all ${
-                space.accent ? "text-white" : "text-accent"
-              }`}>
-                {space.cta}
+              <br />
+              <span className="italic font-medium text-white/95">sait recevoir.</span>
+            </h2>
+            <p className="mt-5 text-base sm:text-lg text-white/85 font-sans font-light max-w-md">
+              Un chef privé chez vous. Transformez votre dîner en expérience inoubliable.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                to="/chefs"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-accent text-accent-foreground text-sm font-semibold shadow-elevated hover:opacity-90 transition-all hover:gap-3"
+              >
+                <Search size={16} />
+                Trouver un chef
                 <ArrowRight size={16} />
-              </span>
-            </Link>
-          ))}
+              </Link>
+              <Link
+                to="/comment-ca-marche"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-white/40 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+              >
+                Comment ça marche
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* RIGHT — Professionnel */}
+        <div className="group relative overflow-hidden min-h-[55vh] md:min-h-[88vh] border-t md:border-t-0 md:border-l border-white/10">
+          <img
+            src={heroPro}
+            alt="Cuisine professionnelle, chefs et extras en service"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+            loading="eager"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/80 transition-opacity duration-500 group-hover:from-black/30 group-hover:via-black/40 group-hover:to-black/70" />
+
+          <div className="relative z-10 flex flex-col justify-end h-full p-8 sm:p-12 lg:p-16 text-white">
+            <span className="inline-flex items-center gap-2 text-xs font-sans font-medium uppercase tracking-[0.2em] text-white/80 mb-4">
+              <span className="h-px w-8 bg-white/60" />
+              Professionnel
+            </span>
+            <h2 className="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
+              Le métier
+              <br />
+              <span className="italic font-medium text-white/95">à votre table.</span>
+            </h2>
+            <p className="mt-5 text-base sm:text-lg text-white/85 font-sans font-light max-w-md">
+              Chefs et extras : développez votre activité, trouvez des missions, gérez vos prestations.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                to="/auth/login?role=chef"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-foreground text-sm font-semibold shadow-elevated hover:bg-white/90 transition-all hover:gap-3"
+              >
+                <ChefHat size={16} />
+                Espace chef
+                <ArrowRight size={16} />
+              </Link>
+              <Link
+                to="/extras-jobs"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-white/40 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+              >
+                <Briefcase size={16} />
+                Espace extra
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Center divider badge (desktop only) */}
+        <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
+          <div className="w-14 h-14 rounded-full bg-white/95 backdrop-blur-sm shadow-elevated flex items-center justify-center">
+            <span className="font-serif italic text-foreground text-lg">ou</span>
+          </div>
         </div>
       </div>
     </section>
