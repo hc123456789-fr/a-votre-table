@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Search, ChefHat, Briefcase } from "lucide-react";
-import heroParticulier from "@/assets/hero-chef.jpg";
+import heroParticulier from "@/assets/hero-particulier-dressage.jpg";
 import heroPro from "@/assets/hero-pro-brigade.jpg";
 
 const HeroSection = () => {
@@ -12,7 +12,7 @@ const HeroSection = () => {
         <div className="group relative overflow-hidden min-h-[55vh] md:min-h-[88vh]">
           <img
             src={heroParticulier}
-            alt="Chef privé préparant un dîner gastronomique à domicile"
+            alt="Chef dressant une assiette gastronomique avec précision"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
             loading="eager"
             fetchPriority="high"
