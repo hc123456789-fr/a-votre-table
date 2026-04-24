@@ -74,7 +74,7 @@ const HeroSection = () => {
               <span className="italic font-medium text-white/95">à votre table.</span>
             </h2>
             <p className="mt-5 text-base sm:text-lg text-white/85 font-sans font-light max-w-md">
-              Chefs et extras : développez votre activité, trouvez des missions, gérez vos prestations.
+              Chefs et extras, développez votre activité, trouvez des missions, et gérez vos prestations.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
