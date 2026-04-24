@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Search, ChefHat, Briefcase } from "lucide-react";
 import heroParticulier from "@/assets/hero-chef.jpg";
-import heroPro from "@/assets/extras-kitchen.jpg";
+import heroPro from "@/assets/hero-pro-brigade.jpg";
 
 const HeroSection = () => {
   return (
