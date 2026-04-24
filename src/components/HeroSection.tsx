@@ -13,11 +13,11 @@ const HeroSection = () => {
           <img
             src={heroParticulier}
             alt="Chef dressant une assiette gastronomique avec précision"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+            className="absolute inset-0 w-full h-full object-cover object-[35%_center] transition-transform duration-[1200ms] ease-out group-hover:scale-105"
             loading="eager"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/70 transition-opacity duration-500 group-hover:from-black/20 group-hover:via-black/30 group-hover:to-black/60" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10 transition-opacity duration-500 group-hover:from-black/70 group-hover:via-black/30 group-hover:to-black/5" />
 
           <div className="relative z-10 flex flex-col justify-end h-full p-8 sm:p-12 lg:p-16 text-white">
             <span className="inline-flex items-center gap-2 text-xs font-sans font-medium uppercase tracking-[0.2em] text-white/80 mb-4">
