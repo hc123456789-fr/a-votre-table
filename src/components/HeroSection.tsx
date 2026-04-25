@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Search, ChefHat, Briefcase } from "lucide-react";
 import heroParticulier from "@/assets/hero-particulier-dressage.jpg";
-import heroPro from "@/assets/hero-pro-brigade.jpg";
+import heroPro from "@/assets/hero-pro-brigade-service.jpg";
 
 const HeroSection = () => {
   return (
@@ -56,12 +56,10 @@ const HeroSection = () => {
           <img
             src={heroPro}
             alt="Brigade en plein service, chefs en action dans une cuisine professionnelle"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
-            width={1024}
-            height={1024}
+            className="absolute inset-0 w-full h-full object-cover object-[60%_center] transition-transform duration-[1200ms] ease-out group-hover:scale-105"
             loading="eager"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/80 transition-opacity duration-500 group-hover:from-black/30 group-hover:via-black/40 group-hover:to-black/70" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10 transition-opacity duration-500 group-hover:from-black/70 group-hover:via-black/30 group-hover:to-black/5" />
 
           <div className="relative z-10 flex flex-col justify-end h-full p-8 sm:p-12 lg:p-16 text-white">
             <span className="inline-flex items-center gap-2 text-xs font-sans font-medium uppercase tracking-[0.2em] text-white/80 mb-4">
