@@ -55,23 +55,27 @@ const HeroSection = () => {
         <div className="group relative overflow-hidden min-h-[55vh] md:min-h-[88vh] border-t md:border-t-0 md:border-l border-white/10">
           <img
             src={heroPro}
-            alt="Brigade en plein service, chefs en action dans une cuisine professionnelle"
-            className="absolute inset-0 w-full h-full object-cover object-[60%_center] transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+            alt="Brigade de chefs professionnels en plein service dans une cuisine de restaurant"
+            className="absolute inset-0 w-full h-full object-cover object-[50%_30%] sm:object-[55%_center] md:object-[60%_center] transition-transform duration-[1200ms] ease-out group-hover:scale-105"
             loading="eager"
+            decoding="async"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10 transition-opacity duration-500 group-hover:from-black/70 group-hover:via-black/30 group-hover:to-black/5" />
+          {/* Dégradé renforcé : couvre toute la hauteur pour garantir lisibilité quelle que soit la luminosité de l'image */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/60 to-black/35 transition-opacity duration-500 group-hover:from-black/80 group-hover:via-black/55 group-hover:to-black/30" />
+          {/* Voile latéral pour renforcer la zone de lecture du texte */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-transparent md:from-black/30" aria-hidden="true" />
 
           <div className="relative z-10 flex flex-col justify-end h-full p-8 sm:p-12 lg:p-16 text-white">
-            <span className="inline-flex items-center gap-2 text-xs font-sans font-medium uppercase tracking-[0.2em] text-white/80 mb-4">
-              <span className="h-px w-8 bg-white/60" />
+            <span className="inline-flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-[0.2em] text-white mb-4">
+              <span className="h-px w-8 bg-white/80" />
               Professionnel
             </span>
-            <h2 className="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
+            <h2 className="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
               Le métier
               <br />
-              <span className="italic font-medium text-white/95">à votre table.</span>
+              <span className="italic font-medium text-white">à votre table.</span>
             </h2>
-            <p className="mt-5 text-base sm:text-lg text-white/85 font-sans font-light max-w-md">
+            <p className="mt-5 text-base sm:text-lg text-white font-sans font-normal max-w-md drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
               Chefs et extras, développez votre activité, trouvez des missions, et gérez vos prestations.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
