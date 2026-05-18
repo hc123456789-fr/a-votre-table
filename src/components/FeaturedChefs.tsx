@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import chef1 from "@/assets/chef-tatoue.jpg";
 import chef2 from "@/assets/chef-burrata.jpg";
-import chef3 from "@/assets/chef-3.jpg";
+import chef3 from "@/assets/chef-oignons.jpg";
 
 const chefs = [
   {
