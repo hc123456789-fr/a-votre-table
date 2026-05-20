@@ -17,7 +17,7 @@ const chefs = [
     objectPosition: "center 25%",
   },
   {
-    name: "Camille Dubois",
+    name: "Julien Dubois",
     tagline: "Gastronomie française revisitée",
     location: "Lyon 6ᵉ",
     price: "55",
