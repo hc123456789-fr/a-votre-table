@@ -14,6 +14,7 @@ const chefs = [
     rating: 4.9,
     reviews: 47,
     image: chef1,
+    objectPosition: "center 25%",
   },
   {
     name: "Camille Dubois",
@@ -23,6 +24,7 @@ const chefs = [
     rating: 4.8,
     reviews: 32,
     image: chef2,
+    objectPosition: "center 30%",
   },
   {
     name: "Lucas Petit",
@@ -32,6 +34,7 @@ const chefs = [
     rating: 5.0,
     reviews: 28,
     image: chef3,
+    objectPosition: "center 20%",
   },
 ];
 
@@ -61,7 +64,8 @@ const FeaturedChefs = () => {
                 <img
                   src={chef.image}
                   alt={chef.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-700`}
+                  style={{ objectPosition: chef.objectPosition }}
                   loading="lazy"
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[hsl(var(--overlay))]/60 to-transparent p-5">
