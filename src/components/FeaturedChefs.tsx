@@ -14,6 +14,7 @@ const chefs = [
     rating: 4.9,
     reviews: 47,
     image: chef1,
+    objectPosition: "center 25%",
   },
   {
     name: "Camille Dubois",
@@ -23,6 +24,7 @@ const chefs = [
     rating: 4.8,
     reviews: 32,
     image: chef2,
+    objectPosition: "center 30%",
   },
   {
     name: "Lucas Petit",
@@ -32,6 +34,7 @@ const chefs = [
     rating: 5.0,
     reviews: 28,
     image: chef3,
+    objectPosition: "center 20%",
   },
 ];
 
