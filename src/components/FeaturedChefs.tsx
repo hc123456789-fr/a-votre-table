@@ -64,7 +64,8 @@ const FeaturedChefs = () => {
                 <img
                   src={chef.image}
                   alt={chef.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-700`}
+                  style={{ objectPosition: chef.objectPosition }}
                   loading="lazy"
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[hsl(var(--overlay))]/60 to-transparent p-5">
