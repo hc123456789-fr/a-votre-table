@@ -19,6 +19,7 @@ interface MenuItem {
   description: string | null;
   photo_url: string | null;
   position: number;
+  photos?: { id: string; photo_url: string; position: number }[];
 }
 
 interface Menu {
@@ -56,9 +57,23 @@ const MenuDisplay = ({ chefId }: MenuDisplayProps) => {
           .in("menu_id", menuIds)
           .order("position", { ascending: true });
 
+        const items = itemData || [];
+        const itemIds = items.map((i: any) => i.id);
+        let photos: any[] = [];
+        if (itemIds.length > 0) {
+          const { data: photoData } = await sb
+            .from("menu_item_photos")
+            .select("*")
+            .in("item_id", itemIds)
+            .order("position", { ascending: true });
+          photos = photoData || [];
+        }
+
         const enriched = menuData.map((m: any) => ({
           ...m,
-          items: (itemData || []).filter((i: any) => i.menu_id === m.id),
+          items: items
+            .filter((i: any) => i.menu_id === m.id)
+            .map((i: any) => ({ ...i, photos: photos.filter((p: any) => p.item_id === i.id) })),
         }));
         setMenus(enriched);
         setSelectedMenu(enriched[0]?.id || null);
@@ -131,22 +146,40 @@ const MenuDisplay = ({ chefId }: MenuDisplayProps) => {
                     <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3 flex items-center gap-2">
                       <UtensilsCrossed size={12} /> {cat.label}
                     </h4>
-                    <div className="space-y-3">
-                      {items.map(item => (
-                        <div key={item.id} className="flex gap-4 items-start">
-                          {item.photo_url && (
-                            <div className="w-16 h-16 rounded-lg overflow-hidden bg-muted shrink-0">
-                              <img src={item.photo_url} alt={item.name} className="w-full h-full object-cover" />
-                            </div>
-                          )}
-                          <div className="flex-1 min-w-0">
-                            <p className="font-medium text-foreground">{item.name}</p>
-                            {item.description && (
-                              <p className="text-sm text-muted-foreground mt-0.5">{item.description}</p>
+                    <div className="space-y-4">
+                      {items.map(item => {
+                        const gallery = [
+                          ...(item.photo_url ? [item.photo_url] : []),
+                          ...((item.photos || []).map(p => p.photo_url)),
+                        ];
+                        return (
+                          <div key={item.id} className="flex gap-4 items-start">
+                            {gallery.length > 0 && (
+                              <div className="w-16 h-16 rounded-lg overflow-hidden bg-muted shrink-0">
+                                <img src={gallery[0]} alt={item.name} className="w-full h-full object-cover" />
+                              </div>
                             )}
+                            <div className="flex-1 min-w-0">
+                              <p className="font-medium text-foreground">{item.name}</p>
+                              {item.description && (
+                                <p className="text-sm text-muted-foreground mt-0.5">{item.description}</p>
+                              )}
+                              {gallery.length > 1 && (
+                                <div className="flex gap-2 mt-2 overflow-x-auto">
+                                  {gallery.slice(1).map((url, i) => (
+                                    <img
+                                      key={i}
+                                      src={url}
+                                      alt={`${item.name} ${i + 2}`}
+                                      className="w-14 h-14 rounded-md object-cover shrink-0"
+                                    />
+                                  ))}
+                                </div>
+                              )}
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
                 );

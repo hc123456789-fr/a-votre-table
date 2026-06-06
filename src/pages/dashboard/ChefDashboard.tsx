@@ -11,6 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
 import ChatPanel from "@/components/ChatPanel";
 import ChefMenuManager from "@/components/dashboard/ChefMenuManager";
+import ImageUploadButton from "@/components/upload/ImageUploadButton";
 
 const sb = supabase as any;
 
@@ -62,11 +63,25 @@ const ChefDashboard = () => {
     setBookings(bookingRes.data || []);
     setJobPostings(jobRes.data || []);
 
-    // Fetch applications for chef's jobs
+    // Fetch applications for chef's jobs + enrich with extra info
     const jobIds = (jobRes.data || []).map((j: any) => j.id);
     if (jobIds.length > 0) {
       const { data: appData } = await sb.from("applications").select("*").in("job_id", jobIds).order("created_at", { ascending: false });
-      setApplications(appData || []);
+      const apps = appData || [];
+      const extraIds = [...new Set(apps.map((a: any) => a.extra_id as string))] as string[];
+      if (extraIds.length > 0) {
+        const [{ data: profs }, { data: extras }] = await Promise.all([
+          supabase.from("profiles").select("user_id, full_name, avatar_url").in("user_id", extraIds),
+          sb.from("extra_profiles").select("user_id, cv_url, experience_level, hourly_rate").in("user_id", extraIds),
+        ]);
+        const pMap = new Map((profs || []).map((p: any) => [p.user_id, p]));
+        const eMap = new Map((extras || []).map((e: any) => [e.user_id, e]));
+        apps.forEach((a: any) => {
+          a._profile = pMap.get(a.extra_id);
+          a._extra = eMap.get(a.extra_id);
+        });
+      }
+      setApplications(apps);
     }
 
     if (chefRes.data) {
@@ -241,21 +256,42 @@ const ChefDashboard = () => {
                   <div className="space-y-3">
                     {pendingApps.map(a => {
                       const job = jobPostings.find(j => j.id === a.job_id);
+                      const extraProf = (a as any)._profile;
+                      const extraData = (a as any)._extra;
                       return (
                         <div key={a.id} className="bg-card rounded-xl border border-border p-5">
                           <div className="flex items-center justify-between mb-3">
-                            <div>
-                              <p className="font-semibold text-foreground">{job?.title || "Mission"}</p>
+                            <div className="flex-1 min-w-0">
+                              <p className="font-semibold text-foreground">
+                                {extraProf?.full_name || "Extra"} · <span className="text-muted-foreground font-normal text-sm">{job?.title || "Mission"}</span>
+                              </p>
+                              {extraData?.experience_level && (
+                                <p className="text-xs text-muted-foreground mt-0.5 capitalize">
+                                  {extraData.experience_level}{extraData.hourly_rate ? ` · ${Number(extraData.hourly_rate)}€/h souhaité` : ""}
+                                </p>
+                              )}
                               {a.cover_note && <p className="text-sm text-muted-foreground mt-1 italic">"{a.cover_note}"</p>}
                             </div>
                           </div>
-                          <div className="flex gap-3">
+                          <div className="flex flex-wrap gap-2">
                             <Button size="sm" onClick={() => handleApplicationAction(a.id, "accepted")} className="bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg">
                               <Check size={14} className="mr-1" /> Accepter
                             </Button>
                             <Button size="sm" variant="outline" onClick={() => handleApplicationAction(a.id, "declined")} className="rounded-lg">
                               <X size={14} className="mr-1" /> Refuser
                             </Button>
+                            {extraData?.cv_url && (
+                              <Button
+                                size="sm" variant="outline" className="rounded-lg"
+                                onClick={async () => {
+                                  const { data } = await supabase.storage.from("extra-cvs").createSignedUrl(extraData.cv_url, 600);
+                                  if (data?.signedUrl) window.open(data.signedUrl, "_blank");
+                                  else toast({ title: "CV inaccessible", variant: "destructive" });
+                                }}
+                              >
+                                Voir le CV
+                              </Button>
+                            )}
                           </div>
                         </div>
                       );
@@ -324,6 +360,30 @@ const ChefDashboard = () => {
             <div className="space-y-6 max-w-2xl">
               <h1 className="font-serif text-3xl font-bold text-foreground">Mon profil chef</h1>
               <div className="bg-card rounded-xl border border-border p-6 space-y-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-20 h-20 rounded-full overflow-hidden bg-muted shrink-0">
+                    {profile?.avatar_url ? (
+                      <img src={profile.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center font-serif text-2xl text-muted-foreground">
+                        {profile?.full_name?.charAt(0) || "?"}
+                      </div>
+                    )}
+                  </div>
+                  <div className="space-y-1">
+                    <Label>Photo de profil</Label>
+                    <p className="text-xs text-muted-foreground">JPG, PNG ou WEBP · max 5 Mo</p>
+                    <ImageUploadButton
+                      bucket="menu-photos" prefix="avatar" withPreview
+                      label={profile?.avatar_url ? "Changer la photo" : "Ajouter une photo"}
+                      onUploaded={async ({ publicUrl }) => {
+                        if (!publicUrl) return;
+                        await supabase.from("profiles").update({ avatar_url: publicUrl }).eq("user_id", user!.id);
+                        window.location.reload();
+                      }}
+                    />
+                  </div>
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2"><Label>Tagline</Label><Input value={editProfile.tagline} onChange={e => setEditProfile(p => ({ ...p, tagline: e.target.value }))} placeholder="Votre accroche" /></div>
                   <div className="space-y-2"><Label>Spécialité</Label><Input value={editProfile.specialty} onChange={e => setEditProfile(p => ({ ...p, specialty: e.target.value }))} /></div>

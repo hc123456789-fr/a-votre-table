@@ -358,9 +358,40 @@ export type Database = {
         }
         Relationships: []
       }
+      extra_gallery: {
+        Row: {
+          caption: string | null
+          created_at: string
+          id: string
+          photo_url: string
+          position: number
+          storage_path: string | null
+          user_id: string
+        }
+        Insert: {
+          caption?: string | null
+          created_at?: string
+          id?: string
+          photo_url: string
+          position?: number
+          storage_path?: string | null
+          user_id: string
+        }
+        Update: {
+          caption?: string | null
+          created_at?: string
+          id?: string
+          photo_url?: string
+          position?: number
+          storage_path?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       extra_profiles: {
         Row: {
           created_at: string
+          cv_url: string | null
           experience_level: string | null
           hourly_rate: number | null
           id: string
@@ -371,6 +402,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          cv_url?: string | null
           experience_level?: string | null
           hourly_rate?: number | null
           id?: string
@@ -381,6 +413,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          cv_url?: string | null
           experience_level?: string | null
           hourly_rate?: number | null
           id?: string
@@ -447,6 +480,41 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      menu_item_photos: {
+        Row: {
+          created_at: string
+          id: string
+          item_id: string
+          photo_url: string
+          position: number
+          storage_path: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          item_id: string
+          photo_url: string
+          position?: number
+          storage_path?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          item_id?: string
+          photo_url?: string
+          position?: number
+          storage_path?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "menu_item_photos_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "menu_items"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       menu_items: {
         Row: {

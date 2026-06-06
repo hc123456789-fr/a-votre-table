@@ -2,14 +2,15 @@ import { useState, useEffect, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Trash2, GripVertical, Image, Eye, EyeOff, Pencil, ChevronDown, ChevronUp, X } from "lucide-react";
+import { Plus, Trash2, Image, Eye, EyeOff, Pencil, ChevronDown, ChevronUp, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import ImageUploadButton from "@/components/upload/ImageUploadButton";
 
 const sb = supabase as any;
+const BUCKET = "menu-photos";
 
 const CATEGORIES = [
   { key: "amuse_bouche", label: "Amuse-bouches" },
@@ -19,26 +20,16 @@ const CATEGORIES = [
   { key: "dessert", label: "Desserts" },
 ];
 
-interface Menu {
-  id: string;
-  chef_id: string;
-  title: string;
-  description: string | null;
-  price_per_person: number | null;
-  cover_photo_url: string | null;
-  is_published: boolean;
-  created_at: string;
-  items?: MenuItem[];
-}
-
+interface MenuItemPhoto { id: string; item_id: string; photo_url: string; storage_path: string | null; position: number; }
 interface MenuItem {
-  id: string;
-  menu_id: string;
-  category: string;
-  name: string;
-  description: string | null;
-  photo_url: string | null;
-  position: number;
+  id: string; menu_id: string; category: string; name: string;
+  description: string | null; photo_url: string | null; position: number;
+  photos?: MenuItemPhoto[];
+}
+interface Menu {
+  id: string; chef_id: string; title: string; description: string | null;
+  price_per_person: number | null; cover_photo_url: string | null;
+  is_published: boolean; created_at: string; items?: MenuItem[];
 }
 
 const ChefMenuManager = () => {
@@ -50,10 +41,8 @@ const ChefMenuManager = () => {
   const [expandedMenu, setExpandedMenu] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ title: "", description: "", price_per_person: "" });
-  const [uploadingCover, setUploadingCover] = useState(false);
   const [addingItem, setAddingItem] = useState<string | null>(null);
   const [itemForm, setItemForm] = useState({ name: "", description: "", category: "plat" });
-  const [uploadingItemPhoto, setUploadingItemPhoto] = useState(false);
 
   const fetchMenus = useCallback(async () => {
     if (!user) return;
@@ -61,11 +50,17 @@ const ChefMenuManager = () => {
     if (menuData) {
       const menuIds = menuData.map((m: any) => m.id);
       let items: MenuItem[] = [];
+      let photos: MenuItemPhoto[] = [];
       if (menuIds.length > 0) {
-        const { data: itemData } = await sb.from("menu_items").select("*").in("menu_id", menuIds).order("position", { ascending: true });
+        const [{ data: itemData }, { data: photoData }] = await Promise.all([
+          sb.from("menu_items").select("*").in("menu_id", menuIds).order("position", { ascending: true }),
+          sb.from("menu_item_photos").select("*").order("position", { ascending: true }),
+        ]);
         items = itemData || [];
+        photos = photoData || [];
       }
-      setMenus(menuData.map((m: any) => ({ ...m, items: items.filter((i: any) => i.menu_id === m.id) })));
+      const itemsWithPhotos = items.map(it => ({ ...it, photos: photos.filter(p => p.item_id === it.id) }));
+      setMenus(menuData.map((m: any) => ({ ...m, items: itemsWithPhotos.filter(i => i.menu_id === m.id) })));
     }
     setLoading(false);
   }, [user]);
@@ -112,23 +107,9 @@ const ChefMenuManager = () => {
     fetchMenus();
   };
 
-  const uploadPhoto = async (file: File, path: string): Promise<string | null> => {
-    const ext = file.name.split(".").pop();
-    const filePath = `${user!.id}/${path}-${Date.now()}.${ext}`;
-    const { error } = await supabase.storage.from("menu-photos").upload(filePath, file);
-    if (error) { toast({ title: "Erreur upload", description: error.message, variant: "destructive" }); return null; }
-    const { data } = supabase.storage.from("menu-photos").getPublicUrl(filePath);
-    return data.publicUrl;
-  };
-
-  const handleCoverUpload = async (menuId: string, file: File) => {
-    setUploadingCover(true);
-    const url = await uploadPhoto(file, `cover-${menuId}`);
-    if (url) {
-      await sb.from("menus").update({ cover_photo_url: url }).eq("id", menuId);
-      fetchMenus();
-    }
-    setUploadingCover(false);
+  const handleCoverUploaded = async (menuId: string, publicUrl: string, path: string) => {
+    await sb.from("menus").update({ cover_photo_url: publicUrl }).eq("id", menuId);
+    fetchMenus();
   };
 
   const handleAddItem = async (menuId: string) => {
@@ -154,14 +135,34 @@ const ChefMenuManager = () => {
     fetchMenus();
   };
 
-  const handleItemPhotoUpload = async (itemId: string, file: File) => {
-    setUploadingItemPhoto(true);
-    const url = await uploadPhoto(file, `item-${itemId}`);
-    if (url) {
-      await sb.from("menu_items").update({ photo_url: url }).eq("id", itemId);
-      fetchMenus();
+  const handleAddItemPhoto = async (item: MenuItem, publicUrl: string, path: string) => {
+    // First photo also sets the cover (photo_url on the item) for backwards compat
+    if (!item.photo_url) {
+      await sb.from("menu_items").update({ photo_url: publicUrl }).eq("id", item.id);
+    } else {
+      const nextPos = (item.photos?.length || 0) + 1;
+      await sb.from("menu_item_photos").insert({
+        item_id: item.id, photo_url: publicUrl, storage_path: path, position: nextPos,
+      });
     }
-    setUploadingItemPhoto(false);
+    fetchMenus();
+  };
+
+  const handleDeleteItemPhoto = async (item: MenuItem, photo: { id?: string; url: string; isCover: boolean }) => {
+    if (photo.isCover) {
+      // Promote first additional photo to cover, or clear
+      const additional = item.photos || [];
+      if (additional.length > 0) {
+        const promoted = additional[0];
+        await sb.from("menu_items").update({ photo_url: promoted.photo_url }).eq("id", item.id);
+        await sb.from("menu_item_photos").delete().eq("id", promoted.id);
+      } else {
+        await sb.from("menu_items").update({ photo_url: null }).eq("id", item.id);
+      }
+    } else if (photo.id) {
+      await sb.from("menu_item_photos").delete().eq("id", photo.id);
+    }
+    fetchMenus();
   };
 
   const startEdit = (menu: Menu) => {
@@ -181,7 +182,6 @@ const ChefMenuManager = () => {
         </Button>
       </div>
 
-      {/* Create/Edit form */}
       {showForm && (
         <div className="bg-card rounded-xl border border-border p-6 space-y-4">
           <div className="flex items-center justify-between">
@@ -189,26 +189,19 @@ const ChefMenuManager = () => {
             <button onClick={() => { setShowForm(false); setEditingMenu(null); }} className="text-muted-foreground hover:text-foreground"><X size={18} /></button>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label>Titre du menu *</Label>
-              <Input value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} placeholder="Menu Terre & Mer" />
-            </div>
-            <div className="space-y-2">
-              <Label>Prix par personne (€)</Label>
-              <Input type="number" value={form.price_per_person} onChange={e => setForm(f => ({ ...f, price_per_person: e.target.value }))} placeholder="65" />
-            </div>
+            <div className="space-y-2"><Label>Titre du menu *</Label>
+              <Input value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} placeholder="Menu Terre & Mer" /></div>
+            <div className="space-y-2"><Label>Prix par personne (€)</Label>
+              <Input type="number" value={form.price_per_person} onChange={e => setForm(f => ({ ...f, price_per_person: e.target.value }))} placeholder="65" /></div>
           </div>
-          <div className="space-y-2">
-            <Label>Description</Label>
-            <Textarea value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} placeholder="Décrivez votre menu..." rows={3} />
-          </div>
+          <div className="space-y-2"><Label>Description</Label>
+            <Textarea value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} placeholder="Décrivez votre menu..." rows={3} /></div>
           <Button onClick={editingMenu ? handleUpdateMenu : handleCreateMenu} className="bg-accent text-accent-foreground hover:bg-accent/90 rounded-lg">
             {editingMenu ? "Enregistrer" : "Créer le menu"}
           </Button>
         </div>
       )}
 
-      {/* Menu list */}
       {menus.length === 0 && !showForm ? (
         <div className="bg-card rounded-xl border border-border p-12 text-center">
           <p className="text-muted-foreground">Aucun menu créé. Commencez par en créer un !</p>
@@ -217,10 +210,8 @@ const ChefMenuManager = () => {
         <div className="space-y-4">
           {menus.map(menu => (
             <div key={menu.id} className="bg-card rounded-xl border border-border overflow-hidden">
-              {/* Menu header */}
               <div className="p-5 flex items-center gap-4">
-                {/* Cover thumbnail */}
-                <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-muted shrink-0 group">
+                <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-muted shrink-0">
                   {menu.cover_photo_url ? (
                     <img src={menu.cover_photo_url} alt={menu.title} className="w-full h-full object-cover" />
                   ) : (
@@ -228,10 +219,6 @@ const ChefMenuManager = () => {
                       <Image size={20} className="text-muted-foreground/30" />
                     </div>
                   )}
-                  <label className="absolute inset-0 flex items-center justify-center bg-foreground/40 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
-                    <Image size={14} className="text-white" />
-                    <input type="file" accept="image/*" className="hidden" onChange={e => e.target.files?.[0] && handleCoverUpload(menu.id, e.target.files[0])} />
-                  </label>
                 </div>
 
                 <div className="flex-1 min-w-0">
@@ -248,6 +235,11 @@ const ChefMenuManager = () => {
                 </div>
 
                 <div className="flex items-center gap-1 shrink-0">
+                  <ImageUploadButton
+                    bucket={BUCKET} prefix={`cover-${menu.id}`} variant="ghost" size="icon"
+                    label=""
+                    onUploaded={({ publicUrl, path }) => publicUrl && handleCoverUploaded(menu.id, publicUrl, path)}
+                  />
                   <Button size="icon" variant="ghost" onClick={() => togglePublish(menu)} title={menu.is_published ? "Dépublier" : "Publier"}>
                     {menu.is_published ? <EyeOff size={16} /> : <Eye size={16} />}
                   </Button>
@@ -259,7 +251,6 @@ const ChefMenuManager = () => {
                 </div>
               </div>
 
-              {/* Expanded: items */}
               {expandedMenu === menu.id && (
                 <div className="border-t border-border p-5 space-y-4">
                   {CATEGORIES.map(cat => {
@@ -268,28 +259,45 @@ const ChefMenuManager = () => {
                     return (
                       <div key={cat.key}>
                         <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-2">{cat.label}</h4>
-                        <div className="space-y-2">
-                          {catItems.map(item => (
-                            <div key={item.id} className="flex items-center gap-3 p-3 bg-background rounded-lg">
-                              {/* Item photo */}
-                              <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-muted shrink-0 group">
-                                {item.photo_url ? (
-                                  <img src={item.photo_url} alt={item.name} className="w-full h-full object-cover" />
-                                ) : (
-                                  <div className="w-full h-full flex items-center justify-center"><Image size={14} className="text-muted-foreground/30" /></div>
-                                )}
-                                <label className="absolute inset-0 flex items-center justify-center bg-foreground/40 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
-                                  <Image size={10} className="text-white" />
-                                  <input type="file" accept="image/*" className="hidden" onChange={e => e.target.files?.[0] && handleItemPhotoUpload(item.id, e.target.files[0])} />
-                                </label>
+                        <div className="space-y-3">
+                          {catItems.map(item => {
+                            const allPhotos: { id?: string; url: string; isCover: boolean }[] = [
+                              ...(item.photo_url ? [{ url: item.photo_url, isCover: true }] : []),
+                              ...((item.photos || []).map(p => ({ id: p.id, url: p.photo_url, isCover: false }))),
+                            ];
+                            return (
+                              <div key={item.id} className="p-3 bg-background rounded-lg space-y-3">
+                                <div className="flex items-start gap-3">
+                                  <div className="flex-1 min-w-0">
+                                    <p className="font-medium text-foreground text-sm">{item.name}</p>
+                                    {item.description && <p className="text-xs text-muted-foreground">{item.description}</p>}
+                                  </div>
+                                  <Button size="icon" variant="ghost" onClick={() => handleDeleteItem(item.id)} className="text-destructive hover:text-destructive shrink-0"><Trash2 size={14} /></Button>
+                                </div>
+                                <div className="flex flex-wrap gap-2 items-center">
+                                  {allPhotos.map((p, idx) => (
+                                    <div key={p.id || `cover-${idx}`} className="relative w-16 h-16 rounded-lg overflow-hidden bg-muted group">
+                                      <img src={p.url} alt={`${item.name} ${idx + 1}`} className="w-full h-full object-cover" />
+                                      <button
+                                        type="button"
+                                        onClick={() => handleDeleteItemPhoto(item, p)}
+                                        className="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-foreground/70 text-background opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                                        aria-label="Supprimer la photo"
+                                      >
+                                        <X size={10} />
+                                      </button>
+                                    </div>
+                                  ))}
+                                  <ImageUploadButton
+                                    bucket={BUCKET} prefix={`item-${item.id}`}
+                                    label={allPhotos.length === 0 ? "Ajouter une photo" : "Ajouter"}
+                                    withPreview
+                                    onUploaded={({ publicUrl, path }) => publicUrl && handleAddItemPhoto(item, publicUrl, path)}
+                                  />
+                                </div>
                               </div>
-                              <div className="flex-1 min-w-0">
-                                <p className="font-medium text-foreground text-sm">{item.name}</p>
-                                {item.description && <p className="text-xs text-muted-foreground truncate">{item.description}</p>}
-                              </div>
-                              <Button size="icon" variant="ghost" onClick={() => handleDeleteItem(item.id)} className="text-destructive hover:text-destructive shrink-0"><Trash2 size={14} /></Button>
-                            </div>
-                          ))}
+                            );
+                          })}
                           {addingItem === `${menu.id}-${cat.key}` && (
                             <div className="p-3 bg-background rounded-lg space-y-3">
                               <Input value={itemForm.name} onChange={e => setItemForm(f => ({ ...f, name: e.target.value }))} placeholder="Nom du plat" className="text-sm" />
@@ -305,14 +313,10 @@ const ChefMenuManager = () => {
                     );
                   })}
 
-                  {/* Add item buttons */}
                   <div className="flex flex-wrap gap-2 pt-2">
                     {CATEGORIES.map(cat => (
                       <Button
-                        key={cat.key}
-                        size="sm"
-                        variant="outline"
-                        className="rounded-lg text-xs"
+                        key={cat.key} size="sm" variant="outline" className="rounded-lg text-xs"
                         onClick={() => { setItemForm({ name: "", description: "", category: cat.key }); setAddingItem(`${menu.id}-${cat.key}`); }}
                       >
                         <Plus size={12} className="mr-1" /> {cat.label}
