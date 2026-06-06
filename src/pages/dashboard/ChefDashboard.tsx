@@ -68,7 +68,7 @@ const ChefDashboard = () => {
     if (jobIds.length > 0) {
       const { data: appData } = await sb.from("applications").select("*").in("job_id", jobIds).order("created_at", { ascending: false });
       const apps = appData || [];
-      const extraIds = [...new Set(apps.map((a: any) => a.extra_id))];
+      const extraIds = [...new Set(apps.map((a: any) => a.extra_id as string))] as string[];
       if (extraIds.length > 0) {
         const [{ data: profs }, { data: extras }] = await Promise.all([
           supabase.from("profiles").select("user_id, full_name, avatar_url").in("user_id", extraIds),
