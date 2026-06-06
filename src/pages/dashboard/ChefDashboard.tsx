@@ -11,6 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
 import ChatPanel from "@/components/ChatPanel";
 import ChefMenuManager from "@/components/dashboard/ChefMenuManager";
+import ImageUploadButton from "@/components/upload/ImageUploadButton";
 
 const sb = supabase as any;
 
@@ -324,6 +325,30 @@ const ChefDashboard = () => {
             <div className="space-y-6 max-w-2xl">
               <h1 className="font-serif text-3xl font-bold text-foreground">Mon profil chef</h1>
               <div className="bg-card rounded-xl border border-border p-6 space-y-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-20 h-20 rounded-full overflow-hidden bg-muted shrink-0">
+                    {profile?.avatar_url ? (
+                      <img src={profile.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center font-serif text-2xl text-muted-foreground">
+                        {profile?.full_name?.charAt(0) || "?"}
+                      </div>
+                    )}
+                  </div>
+                  <div className="space-y-1">
+                    <Label>Photo de profil</Label>
+                    <p className="text-xs text-muted-foreground">JPG, PNG ou WEBP · max 5 Mo</p>
+                    <ImageUploadButton
+                      bucket="menu-photos" prefix="avatar" withPreview
+                      label={profile?.avatar_url ? "Changer la photo" : "Ajouter une photo"}
+                      onUploaded={async ({ publicUrl }) => {
+                        if (!publicUrl) return;
+                        await supabase.from("profiles").update({ avatar_url: publicUrl }).eq("user_id", user!.id);
+                        window.location.reload();
+                      }}
+                    />
+                  </div>
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2"><Label>Tagline</Label><Input value={editProfile.tagline} onChange={e => setEditProfile(p => ({ ...p, tagline: e.target.value }))} placeholder="Votre accroche" /></div>
                   <div className="space-y-2"><Label>Spécialité</Label><Input value={editProfile.specialty} onChange={e => setEditProfile(p => ({ ...p, specialty: e.target.value }))} /></div>
