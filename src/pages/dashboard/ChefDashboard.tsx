@@ -256,21 +256,42 @@ const ChefDashboard = () => {
                   <div className="space-y-3">
                     {pendingApps.map(a => {
                       const job = jobPostings.find(j => j.id === a.job_id);
+                      const extraProf = (a as any)._profile;
+                      const extraData = (a as any)._extra;
                       return (
                         <div key={a.id} className="bg-card rounded-xl border border-border p-5">
                           <div className="flex items-center justify-between mb-3">
-                            <div>
-                              <p className="font-semibold text-foreground">{job?.title || "Mission"}</p>
+                            <div className="flex-1 min-w-0">
+                              <p className="font-semibold text-foreground">
+                                {extraProf?.full_name || "Extra"} · <span className="text-muted-foreground font-normal text-sm">{job?.title || "Mission"}</span>
+                              </p>
+                              {extraData?.experience_level && (
+                                <p className="text-xs text-muted-foreground mt-0.5 capitalize">
+                                  {extraData.experience_level}{extraData.hourly_rate ? ` · ${Number(extraData.hourly_rate)}€/h souhaité` : ""}
+                                </p>
+                              )}
                               {a.cover_note && <p className="text-sm text-muted-foreground mt-1 italic">"{a.cover_note}"</p>}
                             </div>
                           </div>
-                          <div className="flex gap-3">
+                          <div className="flex flex-wrap gap-2">
                             <Button size="sm" onClick={() => handleApplicationAction(a.id, "accepted")} className="bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg">
                               <Check size={14} className="mr-1" /> Accepter
                             </Button>
                             <Button size="sm" variant="outline" onClick={() => handleApplicationAction(a.id, "declined")} className="rounded-lg">
                               <X size={14} className="mr-1" /> Refuser
                             </Button>
+                            {extraData?.cv_url && (
+                              <Button
+                                size="sm" variant="outline" className="rounded-lg"
+                                onClick={async () => {
+                                  const { data } = await supabase.storage.from("extra-cvs").createSignedUrl(extraData.cv_url, 600);
+                                  if (data?.signedUrl) window.open(data.signedUrl, "_blank");
+                                  else toast({ title: "CV inaccessible", variant: "destructive" });
+                                }}
+                              >
+                                Voir le CV
+                              </Button>
+                            )}
                           </div>
                         </div>
                       );
