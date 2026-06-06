@@ -63,11 +63,25 @@ const ChefDashboard = () => {
     setBookings(bookingRes.data || []);
     setJobPostings(jobRes.data || []);
 
-    // Fetch applications for chef's jobs
+    // Fetch applications for chef's jobs + enrich with extra info
     const jobIds = (jobRes.data || []).map((j: any) => j.id);
     if (jobIds.length > 0) {
       const { data: appData } = await sb.from("applications").select("*").in("job_id", jobIds).order("created_at", { ascending: false });
-      setApplications(appData || []);
+      const apps = appData || [];
+      const extraIds = [...new Set(apps.map((a: any) => a.extra_id))];
+      if (extraIds.length > 0) {
+        const [{ data: profs }, { data: extras }] = await Promise.all([
+          supabase.from("profiles").select("user_id, full_name, avatar_url").in("user_id", extraIds),
+          sb.from("extra_profiles").select("user_id, cv_url, experience_level, hourly_rate").in("user_id", extraIds),
+        ]);
+        const pMap = new Map((profs || []).map((p: any) => [p.user_id, p]));
+        const eMap = new Map((extras || []).map((e: any) => [e.user_id, e]));
+        apps.forEach((a: any) => {
+          a._profile = pMap.get(a.extra_id);
+          a._extra = eMap.get(a.extra_id);
+        });
+      }
+      setApplications(apps);
     }
 
     if (chefRes.data) {
