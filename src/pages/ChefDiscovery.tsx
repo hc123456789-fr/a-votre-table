@@ -54,7 +54,7 @@ const ChefDiscovery = () => {
     setLoading(true);
     let query = supabase
       .from("chef_profiles")
-      .select("*");
+      .select("id, user_id, location, tagline, travel_radius_km, years_experience, training, cuisine_types, verified_at, created_at, updated_at, price_from, specialty");
 
     if (locationFilter) {
       query = query.ilike("location", `%${locationFilter}%`);

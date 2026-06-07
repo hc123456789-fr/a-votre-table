@@ -50,12 +50,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const fetchProfile = async (userId: string) => {
-    const { data } = await supabase
-      .from("profiles")
-      .select("full_name, avatar_url, phone, bio, location")
-      .eq("user_id", userId)
-      .single();
-    setProfile(data);
+    const [{ data }, { data: phone }] = await Promise.all([
+      supabase
+        .from("profiles")
+        .select("full_name, avatar_url, bio, location")
+        .eq("user_id", userId)
+        .single(),
+      (supabase as any).rpc("get_my_phone"),
+    ]);
+    setProfile(data ? { ...data, phone: (phone as string) ?? null } : null);
   };
 
   const refreshRoles = async () => {
