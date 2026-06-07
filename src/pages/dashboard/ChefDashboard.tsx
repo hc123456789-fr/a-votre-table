@@ -57,7 +57,7 @@ const ChefDashboard = () => {
   const fetchAll = async () => {
     const [bookingRes, chefRes, jobRes] = await Promise.all([
       sb.from("bookings").select("*").eq("chef_id", user!.id).order("event_date", { ascending: false }),
-      supabase.from("chef_profiles").select("*").eq("user_id", user!.id).single(),
+      supabase.from("chef_profiles").select("id, user_id, location, tagline, travel_radius_km, years_experience, training, cuisine_types, verified_at, created_at, updated_at, price_from, specialty").eq("user_id", user!.id).single(),
       sb.from("job_postings").select("*").eq("chef_id", user!.id).order("event_date", { ascending: false }),
     ]);
     setBookings(bookingRes.data || []);

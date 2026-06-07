@@ -60,7 +60,7 @@ const AdminDashboard = () => {
     setLoading(true);
     const [docRes, profileRes, roleRes, bookingRes, jobRes, appRes, txRes, notifRes, logRes] = await Promise.all([
       supabase.from("documents").select("*").order("created_at", { ascending: false }),
-      supabase.from("profiles").select("*").order("created_at", { ascending: false }).limit(500),
+      supabase.from("profiles").select("id, user_id, full_name, avatar_url, bio, location, created_at, updated_at").order("created_at", { ascending: false }).limit(500),
       supabase.from("user_roles").select("*"),
       sb.from("bookings").select("*").order("created_at", { ascending: false }).limit(200),
       sb.from("job_postings").select("*").order("created_at", { ascending: false }).limit(200),
