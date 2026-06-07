@@ -1,0 +1,1 @@
+ALTER TABLE public.menus ADD COLUMN IF NOT EXISTS min_guests integer;
