@@ -565,6 +565,7 @@ export type Database = {
           description: string | null
           id: string
           is_published: boolean
+          min_guests: number | null
           price_per_person: number | null
           title: string
           updated_at: string
@@ -576,6 +577,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_published?: boolean
+          min_guests?: number | null
           price_per_person?: number | null
           title: string
           updated_at?: string
@@ -587,6 +589,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_published?: boolean
+          min_guests?: number | null
           price_per_person?: number | null
           title?: string
           updated_at?: string
