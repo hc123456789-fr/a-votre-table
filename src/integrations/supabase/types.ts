@@ -859,6 +859,8 @@ export type Database = {
         }
         Returns: undefined
       }
+      get_my_phone: { Args: never; Returns: string }
+      get_my_stripe_account_id: { Args: never; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
