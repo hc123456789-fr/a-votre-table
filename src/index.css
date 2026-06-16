@@ -6,68 +6,69 @@
 
 @layer base {
   :root {
-    /* Clean White base with woody accents */
-    --background: 0 0% 100%;
-    --foreground: 20 15% 10%;
+    /* Brand palette: Beige #fffbed, Vert #315949, Marron #2e2219, Noir #000000, Rouge accent #da0c1a */
+    --background: 48 100% 97%;
+    --foreground: 27 33% 14%;
 
-    --card: 30 10% 97%;
-    --card-foreground: 20 15% 10%;
+    --card: 48 100% 97%;
+    --card-foreground: 27 33% 14%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 20 15% 10%;
+    --popover: 48 100% 97%;
+    --popover-foreground: 27 33% 14%;
 
-    --primary: 25 30% 14%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 27 33% 14%;
+    --primary-foreground: 48 100% 97%;
 
-    --secondary: 30 8% 93%;
-    --secondary-foreground: 20 15% 10%;
+    --secondary: 48 60% 92%;
+    --secondary-foreground: 27 33% 14%;
 
-    --muted: 30 6% 94%;
-    --muted-foreground: 20 10% 40%;
+    --muted: 48 50% 94%;
+    --muted-foreground: 27 20% 30%;
 
-    --accent: 140 30% 28%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 156 30% 27%;
+    --accent-foreground: 48 100% 97%;
 
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 355 89% 45%;
+    --destructive-foreground: 48 100% 97%;
 
-    --border: 28 10% 85%;
-    --input: 28 10% 85%;
-    --ring: 140 30% 28%;
+    --border: 48 30% 85%;
+    --input: 48 30% 85%;
+    --ring: 156 30% 27%;
 
     --radius: 0.75rem;
 
-    /* Custom natural tokens */
-    --warm-cream: 30 14% 96%;
-    --warm-sand: 28 10% 90%;
-    --warm-beige: 26 8% 80%;
-    --olive: 140 30% 28%;
-    --olive-light: 140 25% 42%;
-    --terracotta: 25 50% 35%;
-    --terracotta-light: 25 40% 48%;
-    --terracotta-dark: 25 55% 25%;
-    --charcoal: 20 15% 10%;
-    --charcoal-light: 20 10% 30%;
-    --overlay: 20 15% 6%;
-    --forest: 140 30% 24%;
-    --forest-light: 140 25% 38%;
+    /* Custom brand tokens */
+    --warm-cream: 48 100% 97%;
+    --warm-sand: 48 60% 92%;
+    --warm-beige: 48 40% 85%;
+    --olive: 156 30% 27%;
+    --olive-light: 156 25% 38%;
+    --terracotta: 355 89% 45%;
+    --terracotta-light: 355 80% 55%;
+    --terracotta-dark: 355 89% 38%;
+    --charcoal: 27 33% 14%;
+    --charcoal-light: 27 20% 30%;
+    --overlay: 27 33% 8%;
+    --forest: 156 30% 27%;
+    --forest-light: 156 25% 38%;
 
     --font-serif: 'Playfair Display', Georgia, serif;
     --font-sans: 'DM Sans', 'Inter', system-ui, sans-serif;
 
-    --shadow-soft: 0 2px 20px -4px hsl(20 15% 10% / 0.05);
-    --shadow-card: 0 4px 30px -8px hsl(20 15% 10% / 0.08);
-    --shadow-elevated: 0 12px 40px -12px hsl(20 15% 10% / 0.15);
+    --shadow-soft: 0 2px 20px -4px hsl(27 33% 14% / 0.05);
+    --shadow-card: 0 4px 30px -8px hsl(27 33% 14% / 0.08);
+    --shadow-elevated: 0 12px 40px -12px hsl(27 33% 14% / 0.15);
 
-    --sidebar-background: 25 30% 12%;
-    --sidebar-foreground: 30 12% 92%;
-    --sidebar-primary: 30 12% 94%;
-    --sidebar-primary-foreground: 25 30% 12%;
-    --sidebar-accent: 25 20% 22%;
-    --sidebar-accent-foreground: 30 12% 92%;
-    --sidebar-border: 25 18% 24%;
-    --sidebar-ring: 140 30% 28%;
+    --sidebar-background: 156 30% 27%;
+    --sidebar-foreground: 48 100% 97%;
+    --sidebar-primary: 48 100% 97%;
+    --sidebar-primary-foreground: 156 30% 27%;
+    --sidebar-accent: 156 30% 20%;
+    --sidebar-accent-foreground: 48 100% 97%;
+    --sidebar-border: 156 25% 22%;
+    --sidebar-ring: 355 89% 45%;
   }
+
 
   .dark {
     --background: 20 12% 7%;
