@@ -6,51 +6,51 @@
 
 @layer base {
   :root {
-    /* Clean White base with woody accents */
+    /* Brand palette: Vert #315949, Marron #2e2219, Noir #000, Rouge #da0c1a */
     --background: 0 0% 100%;
-    --foreground: 20 15% 10%;
+    --foreground: 26 29% 14%;
 
     --card: 30 10% 97%;
-    --card-foreground: 20 15% 10%;
+    --card-foreground: 26 29% 14%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 20 15% 10%;
+    --popover-foreground: 26 29% 14%;
 
-    --primary: 25 30% 14%;
+    --primary: 26 29% 14%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 30 8% 93%;
-    --secondary-foreground: 20 15% 10%;
+    --secondary-foreground: 26 29% 14%;
 
     --muted: 30 6% 94%;
-    --muted-foreground: 20 10% 40%;
+    --muted-foreground: 26 15% 35%;
 
-    --accent: 140 30% 28%;
+    --accent: 156 29% 27%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 356 90% 45%;
+    --destructive-foreground: 0 0% 100%;
 
     --border: 28 10% 85%;
     --input: 28 10% 85%;
-    --ring: 140 30% 28%;
+    --ring: 156 29% 27%;
 
     --radius: 0.75rem;
 
-    /* Custom natural tokens */
+    /* Brand-aligned tokens */
     --warm-cream: 30 14% 96%;
     --warm-sand: 28 10% 90%;
     --warm-beige: 26 8% 80%;
-    --olive: 140 30% 28%;
-    --olive-light: 140 25% 42%;
-    --terracotta: 25 50% 35%;
-    --terracotta-light: 25 40% 48%;
-    --terracotta-dark: 25 55% 25%;
-    --charcoal: 20 15% 10%;
-    --charcoal-light: 20 10% 30%;
-    --overlay: 20 15% 6%;
-    --forest: 140 30% 24%;
-    --forest-light: 140 25% 38%;
+    --olive: 156 29% 27%;
+    --olive-light: 156 25% 40%;
+    --terracotta: 356 75% 42%;
+    --terracotta-light: 356 80% 50%;
+    --terracotta-dark: 356 90% 35%;
+    --charcoal: 26 29% 14%;
+    --charcoal-light: 26 18% 28%;
+    --overlay: 0 0% 0%;
+    --forest: 156 29% 24%;
+    --forest-light: 156 25% 38%;
 
     --font-serif: 'Playfair Display', Georgia, serif;
     --font-sans: 'DM Sans', 'Inter', system-ui, sans-serif;
