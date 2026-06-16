@@ -7,17 +7,17 @@
 @layer base {
   :root {
     /* Brand palette: Beige #fffbed, Vert #315949, Marron #2e2219, Noir #000000, Rouge accent #da0c1a */
-    --background: 48 100% 97%;
+    --background: 0 0% 100%;
     --foreground: 27 33% 14%;
 
-    --card: 48 100% 97%;
+    --card: 0 0% 100%;
     --card-foreground: 27 33% 14%;
 
-    --popover: 48 100% 97%;
+    --popover: 0 0% 100%;
     --popover-foreground: 27 33% 14%;
 
     --primary: 27 33% 14%;
-    --primary-foreground: 48 100% 97%;
+    --primary-foreground: 0 0% 100%;
 
     --secondary: 48 60% 92%;
     --secondary-foreground: 27 33% 14%;
@@ -26,10 +26,10 @@
     --muted-foreground: 27 20% 30%;
 
     --accent: 156 30% 27%;
-    --accent-foreground: 48 100% 97%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 355 89% 45%;
-    --destructive-foreground: 48 100% 97%;
+    --destructive-foreground: 0 0% 100%;
 
     --border: 48 30% 85%;
     --input: 48 30% 85%;
@@ -60,11 +60,11 @@
     --shadow-elevated: 0 12px 40px -12px hsl(27 33% 14% / 0.15);
 
     --sidebar-background: 156 30% 27%;
-    --sidebar-foreground: 48 100% 97%;
-    --sidebar-primary: 48 100% 97%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
     --sidebar-primary-foreground: 156 30% 27%;
     --sidebar-accent: 156 30% 20%;
-    --sidebar-accent-foreground: 48 100% 97%;
+    --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border: 156 25% 22%;
     --sidebar-ring: 355 89% 45%;
   }
