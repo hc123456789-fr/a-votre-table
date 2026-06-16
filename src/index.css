@@ -59,14 +59,14 @@
     --shadow-card: 0 4px 30px -8px hsl(20 15% 10% / 0.08);
     --shadow-elevated: 0 12px 40px -12px hsl(20 15% 10% / 0.15);
 
-    --sidebar-background: 25 30% 12%;
+    --sidebar-background: 26 29% 12%;
     --sidebar-foreground: 30 12% 92%;
     --sidebar-primary: 30 12% 94%;
-    --sidebar-primary-foreground: 25 30% 12%;
-    --sidebar-accent: 25 20% 22%;
+    --sidebar-primary-foreground: 26 29% 12%;
+    --sidebar-accent: 156 29% 22%;
     --sidebar-accent-foreground: 30 12% 92%;
-    --sidebar-border: 25 18% 24%;
-    --sidebar-ring: 140 30% 28%;
+    --sidebar-border: 26 18% 22%;
+    --sidebar-ring: 156 29% 27%;
   }
 
   .dark {
