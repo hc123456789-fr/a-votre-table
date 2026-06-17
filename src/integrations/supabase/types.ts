@@ -862,6 +862,8 @@ export type Database = {
         }
         Returns: undefined
       }
+      get_extra_cv_url: { Args: { _extra_user_id: string }; Returns: string }
+      get_my_extra_cv_url: { Args: never; Returns: string }
       get_my_phone: { Args: never; Returns: string }
       get_my_stripe_account_id: { Args: never; Returns: string }
       has_role: {
@@ -869,6 +871,10 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      users_have_relationship: {
+        Args: { _a: string; _b: string }
         Returns: boolean
       }
     }
