@@ -290,7 +290,7 @@ const ChefDiscovery = () => {
                         ) : (
                           <p className="text-sm text-muted-foreground">Sur devis</p>
                         )}
-                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent group-hover:gap-2 transition-all">
+                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-transition-olive-red group-hover:gap-2 transition-all">
                           Découvrir <ArrowRight size={14} />
                         </span>
                       </div>

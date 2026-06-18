@@ -48,7 +48,7 @@ const HowItWorksPage = () => {
             <div className="text-center mt-8">
               <Link
                 to="/chefs"
-                className="inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-xl transition-colors"
+                className="inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold btn-brand-olive rounded-xl"
               >
                 Trouver un chef
               </Link>

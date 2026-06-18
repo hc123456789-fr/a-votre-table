@@ -195,7 +195,7 @@ const BookingFlow = () => {
                 </Select>
               </div>
             </div>
-            <Button onClick={() => setStep(2)} disabled={!formData.date} className="bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg w-full">
+            <Button onClick={() => setStep(2)} disabled={!formData.date} className="btn-brand-olive rounded-lg w-full">
               Continuer <ArrowRight size={14} className="ml-2" />
             </Button>
           </div>
@@ -264,7 +264,7 @@ const BookingFlow = () => {
             )}
             <div className="flex gap-3">
               <Button variant="outline" onClick={() => setStep(1)} className="flex-1 rounded-lg">Retour</Button>
-              <Button onClick={() => setStep(3)} className="flex-1 bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg">
+              <Button onClick={() => setStep(3)} className="flex-1 btn-brand-olive rounded-lg">
                 Continuer <ArrowRight size={14} className="ml-2" />
               </Button>
             </div>
@@ -309,7 +309,7 @@ const BookingFlow = () => {
             </div>
             <div className="flex gap-3">
               <Button variant="outline" onClick={() => setStep(2)} className="flex-1 rounded-lg">Retour</Button>
-              <Button onClick={() => setStep(4)} disabled={!formData.street || !formData.city || !formData.postalCode} className="flex-1 bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg">
+              <Button onClick={() => setStep(4)} disabled={!formData.street || !formData.city || !formData.postalCode} className="flex-1 btn-brand-olive rounded-lg">
                 Récapitulatif <ArrowRight size={14} className="ml-2" />
               </Button>
             </div>
@@ -350,7 +350,7 @@ const BookingFlow = () => {
             </div>
             <div className="flex gap-3">
               <Button variant="outline" onClick={() => setStep(3)} className="flex-1 rounded-lg">Retour</Button>
-              <Button onClick={handleSubmit} disabled={loading} className="flex-1 bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg">
+              <Button onClick={handleSubmit} disabled={loading} className="flex-1 btn-brand-olive rounded-lg">
                 {loading ? "Envoi..." : "Envoyer la demande"}
               </Button>
             </div>

@@ -87,7 +87,7 @@ const Navbar = () => {
                 </Link>
                 <Link
                   to="/auth/signup"
-                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold bg-accent text-accent-foreground hover:opacity-90 rounded-xl transition-colors"
+                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold btn-brand-olive rounded-xl"
                 >
                   Créer un compte
                 </Link>
@@ -120,7 +120,7 @@ const Navbar = () => {
               ) : (
                 <>
                   <Link to="/auth/login" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground">Connexion</Link>
-                  <Link to="/auth/signup" onClick={() => setIsOpen(false)} className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold bg-accent text-accent-foreground rounded-xl mt-2">
+                  <Link to="/auth/signup" onClick={() => setIsOpen(false)} className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold btn-brand-olive rounded-xl mt-2">
                     Créer un compte
                   </Link>
                 </>

@@ -180,3 +180,163 @@ html {
 .animate-delay-200 { animation-delay: 0.2s; }
 .animate-delay-300 { animation-delay: 0.3s; }
 .animate-delay-400 { animation-delay: 0.4s; }
+
+/* ─── Brand interactive transitions: green base → red accent ─── */
+
+/* Button: olive green base → terracotta red on hover/active */
+.btn-brand-olive {
+  background-color: hsl(var(--olive));
+  color: hsl(0 0% 100%);
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-brand-olive:hover {
+  background-color: hsl(var(--terracotta));
+  box-shadow: 0 6px 24px -6px hsl(356 75% 42% / 0.40);
+  transform: translateY(-2px);
+}
+
+.btn-brand-olive:active {
+  background-color: hsl(var(--terracotta-dark));
+  transform: translateY(0);
+  box-shadow: 0 2px 8px -2px hsl(356 75% 42% / 0.30);
+}
+
+.btn-brand-olive:focus-visible {
+  outline: 2px solid hsl(var(--terracotta));
+  outline-offset: 3px;
+}
+
+/* Outline button: white bg + olive border → red fill on hover */
+.btn-outline-olive {
+  background-color: transparent;
+  color: hsl(var(--olive));
+  border: 1.5px solid hsl(var(--olive));
+  transition: all 0.3s ease;
+}
+
+.btn-outline-olive:hover {
+  background-color: hsl(var(--terracotta));
+  border-color: hsl(var(--terracotta));
+  color: hsl(0 0% 100%);
+  box-shadow: 0 6px 24px -6px hsl(356 75% 42% / 0.35);
+  transform: translateY(-2px);
+}
+
+.btn-outline-olive:active {
+  background-color: hsl(var(--terracotta-dark));
+  border-color: hsl(var(--terracotta-dark));
+  transform: translateY(0);
+}
+
+.btn-outline-olive:focus-visible {
+  outline: 2px solid hsl(var(--terracotta));
+  outline-offset: 3px;
+}
+
+/* Icon: olive green → terracotta red on hover */
+.icon-brand-olive {
+  color: hsl(var(--olive));
+  transition: color 0.25s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.icon-brand-olive:hover {
+  color: hsl(var(--terracotta));
+  transform: scale(1.15);
+}
+
+.icon-brand-olive:active {
+  color: hsl(var(--terracotta-dark));
+  transform: scale(0.92);
+}
+
+/* Link with animated underline in red accent */
+.link-brand-olive {
+  position: relative;
+  color: hsl(var(--olive));
+  transition: color 0.25s ease;
+}
+
+.link-brand-olive::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: hsl(var(--terracotta));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link-brand-olive:hover {
+  color: hsl(var(--terracotta));
+}
+
+.link-brand-olive:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Red accent pulse animation for badges / notifications */
+@keyframes pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 0 0 hsl(356 75% 42% / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px hsl(356 75% 42% / 0);
+  }
+}
+
+.animate-pulse-red {
+  animation: pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Red glow for critical action buttons */
+@keyframes glow-red {
+  0%, 100% {
+    box-shadow: 0 0 12px -4px hsl(356 75% 42% / 0.30);
+  }
+  50% {
+    box-shadow: 0 0 20px 0px hsl(356 75% 42% / 0.50);
+  }
+}
+
+.animate-glow-red {
+  animation: glow-red 2.5s ease-in-out infinite;
+}
+
+/* Background transition green → red (utility for any element) */
+.bg-transition-olive-red {
+  background-color: hsl(var(--olive));
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.bg-transition-olive-red:hover {
+  background-color: hsl(var(--terracotta));
+  box-shadow: 0 6px 24px -6px hsl(356 75% 42% / 0.40);
+  transform: translateY(-2px);
+}
+
+/* Text transition green → red */
+.text-transition-olive-red {
+  color: hsl(var(--olive));
+  transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.text-transition-olive-red:hover {
+  color: hsl(var(--terracotta));
+  transform: scale(1.08);
+}
+
+/* Border transition green → red */
+.border-transition-olive-red {
+  border-color: hsl(var(--olive));
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.border-transition-olive-red:hover {
+  border-color: hsl(var(--terracotta));
+  color: hsl(var(--terracotta));
+}

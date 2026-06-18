@@ -156,7 +156,7 @@ const ChefProfile = () => {
                 <div className="mt-6">
                   <Link
                     to={`/booking/${id}`}
-                    className="inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg transition-colors"
+                    className="inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold btn-brand-olive rounded-lg"
                   >
                     Demander un devis
                   </Link>
@@ -276,7 +276,7 @@ const ChefProfile = () => {
                 <p className="text-sm text-muted-foreground">Prix final selon menu et nombre d'invités.</p>
                 <Link
                   to={`/booking/${id}`}
-                  className="inline-flex items-center justify-center w-full px-6 py-3.5 text-sm font-semibold bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg transition-colors"
+                  className="inline-flex items-center justify-center w-full px-6 py-3.5 text-sm font-semibold btn-brand-olive rounded-lg"
                 >
                   Demander un devis
                 </Link>

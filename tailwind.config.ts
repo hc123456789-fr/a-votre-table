@@ -93,10 +93,20 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "pulse-red": {
+          "0%, 100%": { boxShadow: "0 0 0 0 hsl(356 75% 42% / 0.45)" },
+          "50%": { boxShadow: "0 0 0 10px hsl(356 75% 42% / 0)" },
+        },
+        "glow-red": {
+          "0%, 100%": { boxShadow: "0 0 12px -4px hsl(356 75% 42% / 0.30)" },
+          "50%": { boxShadow: "0 0 20px 0px hsl(356 75% 42% / 0.50)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "pulse-red": "pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        "glow-red": "glow-red 2.5s ease-in-out infinite",
       },
     },
   },
