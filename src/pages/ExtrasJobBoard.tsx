@@ -114,12 +114,12 @@ const ExtrasJobBoard = () => {
                   <SlidersHorizontal size={16} className="mr-2" /> Filtrer les missions
                 </Button>
                 {roles.includes("chef") && (
-                  <Link
-                    to="/extras-jobs/post"
-                    className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold bg-accent text-accent-foreground hover:opacity-90 rounded-xl transition-all shadow-soft"
-                  >
-                    Publier une annonce
-                  </Link>
+                <Link
+                  to="/extras-jobs/post"
+                  className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold btn-brand-olive rounded-xl shadow-soft"
+                >
+                  Publier une annonce
+                </Link>
                 )}
               </div>
 
@@ -262,7 +262,7 @@ const ExtrasJobBoard = () => {
                         ) : (
                           <Button
                             onClick={() => handleApply(job.id)}
-                            className="bg-accent text-accent-foreground hover:opacity-90 rounded-xl shadow-soft px-6"
+                            className="btn-brand-olive rounded-xl shadow-soft px-6"
                           >
                             Postuler <ArrowRight size={14} className="ml-1.5" />
                           </Button>
