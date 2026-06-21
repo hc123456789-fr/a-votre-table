@@ -24,7 +24,7 @@ const steps = [
 ];
 
 const HowItWorks = () => {
-  const { ref, style } = useScrollFadeIn();
+  const { ref, style, isVisible } = useScrollFadeIn();
   return (
     <section id="comment-ca-marche" className="py-20 lg:py-28 bg-secondary">
       <div ref={ref} style={style} className="container mx-auto px-6 lg:px-12">
@@ -39,7 +39,8 @@ const HowItWorks = () => {
           {steps.map((item, index) => (
             <div
               key={index}
-              className="relative bg-background p-7 lg:p-8 rounded-2xl shadow-soft group hover:shadow-card transition-all duration-300 hover:-translate-y-1"
+              className={`relative bg-background p-7 lg:p-8 rounded-2xl shadow-soft hover:shadow-card transition-all duration-500 hover:-translate-y-2 ${isVisible ? 'animate-fade-in-up' : 'opacity-0 translate-y-8'}`}
+              style={{ animationDelay: `${index * 120}ms`, animationFillMode: 'both' }}
             >
               <span className="text-5xl font-serif font-black text-accent/12 group-hover:text-accent/20 transition-colors absolute top-4 right-5">
                 {item.step}
@@ -57,12 +58,13 @@ const HowItWorks = () => {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className={`mt-12 text-center ${isVisible ? 'animate-fade-in-up' : 'opacity-0 translate-y-8'}`} style={{ animationDelay: '500ms', animationFillMode: 'both' }}>
           <Link
             to="/chefs"
-            className="btn-brand-olive inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold tracking-wide rounded-xl"
+            className="btn-brand-olive inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold tracking-wide rounded-xl hover:gap-3 btn-icon-slide"
           >
             Trouver un chef
+            <ArrowRight size={16} className="slide-icon" />
           </Link>
         </div>
       </div>
