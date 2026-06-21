@@ -36,7 +36,7 @@ const HeroSection = () => {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/chefs"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-accent text-accent-foreground text-sm font-semibold shadow-elevated hover:opacity-90 transition-all hover:gap-3"
+                className="btn-brand-olive inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold shadow-elevated hover:gap-3"
               >
                 <Search size={16} />
                 Trouver un chef
