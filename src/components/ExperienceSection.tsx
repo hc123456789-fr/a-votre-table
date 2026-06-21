@@ -26,7 +26,7 @@ const ExperienceSection = () => {
         </p>
         <Link
           to="/chefs"
-          className="inline-flex items-center justify-center mt-8 px-8 py-3.5 text-sm font-semibold bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-xl transition-all shadow-elevated"
+          className="btn-brand-olive inline-flex items-center justify-center mt-8 px-8 py-3.5 text-sm font-semibold rounded-xl shadow-elevated"
         >
           Découvrir nos chefs
         </Link>
