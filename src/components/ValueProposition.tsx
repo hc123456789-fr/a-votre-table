@@ -20,7 +20,7 @@ const values = [
 ];
 
 const ValueProposition = () => {
-  const { ref, style } = useScrollFadeIn();
+  const { ref, style, isVisible } = useScrollFadeIn();
   return (
     <section className="py-20 lg:py-28 bg-background">
       <div ref={ref} style={style} className="container mx-auto px-6 lg:px-12">
@@ -33,8 +33,8 @@ const ValueProposition = () => {
 
         <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
           {values.map((item, index) => (
-            <div key={index} className="text-center group">
-              <div className="inline-flex items-center justify-center w-14 h-14 bg-accent/10 rounded-2xl mb-5 group-hover:bg-accent group-hover:text-accent-foreground text-accent transition-all duration-300">
+            <div key={index} className={`text-center group ${isVisible ? 'animate-fade-in-up' : 'opacity-0 translate-y-8'}`} style={{ animationDelay: `${index * 120}ms`, animationFillMode: 'both' }}>
+              <div className="inline-flex items-center justify-center w-14 h-14 bg-accent/10 rounded-2xl mb-5 group-hover:bg-accent group-hover:text-accent-foreground text-accent transition-all duration-300 rotate-on-hover">
                 <item.icon size={26} strokeWidth={1.5} />
               </div>
               <h3 className="text-lg font-serif font-bold text-foreground mb-2">
