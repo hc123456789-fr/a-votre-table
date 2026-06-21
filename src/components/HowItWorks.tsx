@@ -45,7 +45,7 @@ const HowItWorks = () => {
                 {item.step}
               </span>
               <div className="mb-4">
-                <item.icon size={26} strokeWidth={1.5} className="text-accent" />
+                <item.icon size={26} strokeWidth={1.5} className="icon-brand-olive" />
               </div>
               <h3 className="text-lg font-serif font-bold text-foreground mb-2">
                 {item.title}
