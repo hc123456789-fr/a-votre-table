@@ -8,7 +8,7 @@ const images = [
 ];
 
 const PrestationsGallery = () => {
-  const { ref, style } = useScrollFadeIn();
+  const { ref, style, isVisible } = useScrollFadeIn();
 
   return (
     <section id="prestations" className="py-20 lg:py-28 bg-secondary">
@@ -27,7 +27,8 @@ const PrestationsGallery = () => {
           {images.map((img, index) => (
             <div
               key={index}
-              className="rounded-2xl overflow-hidden shadow-card hover:shadow-elevated transition-all duration-300"
+              className={`rounded-2xl overflow-hidden shadow-card hover:shadow-elevated transition-all duration-500 hover:-translate-y-2 img-zoom ${isVisible ? 'animate-fade-in-up' : 'opacity-0 translate-y-8'}`}
+              style={{ animationDelay: `${index * 180}ms`, animationFillMode: 'both' }}
             >
               <img
                 src={img.src}
