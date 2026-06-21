@@ -29,7 +29,7 @@ const stats = [
 ];
 
 const Testimonials = () => {
-  const { ref, style } = useScrollFadeIn();
+  const { ref, style, isVisible } = useScrollFadeIn();
   return (
     <section id="temoignages" className="py-20 lg:py-28 bg-background">
       <div ref={ref} style={style} className="container mx-auto px-6 lg:px-12">
@@ -43,7 +43,7 @@ const Testimonials = () => {
         {/* Stats */}
         <div className="mt-10 flex justify-center gap-10 lg:gap-14">
           {stats.map((stat, index) => (
-            <div key={index} className="text-center">
+            <div key={index} className={`text-center ${isVisible ? 'animate-fade-in-up' : 'opacity-0 translate-y-8'}`} style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'both' }}>
               <p className="text-3xl lg:text-4xl font-serif font-black text-accent">
                 {stat.value}
               </p>
@@ -58,7 +58,8 @@ const Testimonials = () => {
           {testimonials.map((item, index) => (
             <div
               key={index}
-              className="p-7 bg-card rounded-2xl shadow-soft hover:shadow-card transition-all duration-300"
+              className={`p-7 bg-card rounded-2xl shadow-soft hover:shadow-card transition-all duration-500 hover:-translate-y-2 ${isVisible ? 'animate-fade-in-up' : 'opacity-0 translate-y-8'}`}
+              style={{ animationDelay: `${300 + index * 120}ms`, animationFillMode: 'both' }}
             >
               <div className="flex gap-0.5 mb-4">
                 {Array.from({ length: item.rating }).map((_, i) => (
