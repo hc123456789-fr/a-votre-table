@@ -7,8 +7,8 @@ const Footer = () => {
       <div className="container mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
-            <div className="flex items-center gap-2.5 mb-3">
-              <img src={logo} alt="À Votre Table" className="h-10 w-10" />
+            <div className="flex items-center gap-2.5 mb-3 group">
+              <img src={logo} alt="À Votre Table" className="h-10 w-10 transition-transform duration-300 group-hover:scale-105" />
               <span className="font-serif text-lg font-bold">À Votre Table</span>
             </div>
             <p className="text-sm text-primary-foreground/60 font-light leading-relaxed">
@@ -20,17 +20,17 @@ const Footer = () => {
             <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 text-accent">Particuliers</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/chefs" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors">
+                <Link to="/chefs" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-all duration-200 hover:translate-x-1 inline-block">
                   Trouver un chef
                 </Link>
               </li>
               <li>
-                <Link to="/comment-ca-marche" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors">
+                <Link to="/comment-ca-marche" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-all duration-200 hover:translate-x-1 inline-block">
                   Comment ça marche
                 </Link>
               </li>
               <li>
-                <Link to="/faq" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors">
+                <Link to="/faq" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-all duration-200 hover:translate-x-1 inline-block">
                   FAQ
                 </Link>
               </li>
@@ -41,12 +41,12 @@ const Footer = () => {
             <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 text-accent">Professionnels</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/auth/signup" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors">
+                <Link to="/auth/signup" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-all duration-200 hover:translate-x-1 inline-block">
                   Devenir chef partenaire
                 </Link>
               </li>
               <li>
-                <Link to="/extras-jobs" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors">
+                <Link to="/extras-jobs" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-all duration-200 hover:translate-x-1 inline-block">
                   Trouver des extras
                 </Link>
               </li>
@@ -57,22 +57,22 @@ const Footer = () => {
             <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 text-accent">Infos</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/a-propos" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors">
+                <Link to="/a-propos" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-all duration-200 hover:translate-x-1 inline-block">
                   À propos
                 </Link>
               </li>
               <li>
-                <Link to="/mentions-legales" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors">
+                <Link to="/mentions-legales" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-all duration-200 hover:translate-x-1 inline-block">
                   Mentions légales
                 </Link>
               </li>
               <li>
-                <Link to="/confidentialite" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors">
+                <Link to="/confidentialite" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-all duration-200 hover:translate-x-1 inline-block">
                   Confidentialité
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors">
+                <Link to="/contact" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-all duration-200 hover:translate-x-1 inline-block">
                   Contact
                 </Link>
               </li>
