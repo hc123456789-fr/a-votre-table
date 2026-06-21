@@ -33,7 +33,7 @@ const HeroSection = () => {
             <p className="mt-5 text-base sm:text-lg text-white font-sans font-normal max-w-md drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
               Un chef privé chez vous. Transformez votre dîner en expérience inoubliable.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3 animate-fade-in-up" style={{ animationDelay: '400ms', animationFillMode: 'both' }}>
               <Link
                 to="/chefs"
                 className="btn-brand-olive inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold shadow-elevated hover:gap-3"
@@ -44,7 +44,7 @@ const HeroSection = () => {
               </Link>
               <Link
                 to="/comment-ca-marche"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-white/40 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-white/40 text-white text-sm font-semibold hover:bg-white/10 hover:border-white/60 transition-all hover:-translate-y-0.5"
               >
                 Comment ça marche
               </Link>
