@@ -39,7 +39,7 @@ const chefs = [
 ];
 
 const FeaturedChefs = () => {
-  const { ref, style } = useScrollFadeIn();
+  const { ref, style, isVisible } = useScrollFadeIn();
   return (
     <section id="chefs" className="py-20 lg:py-28 bg-background">
       <div ref={ref} style={style} className="container mx-auto px-6 lg:px-12">
@@ -58,13 +58,14 @@ const FeaturedChefs = () => {
             <Link
               key={index}
               to="/chefs"
-              className="group bg-card rounded-2xl overflow-hidden shadow-soft hover:shadow-card transition-all duration-300 hover:-translate-y-1"
+              className={`group bg-card rounded-2xl overflow-hidden shadow-soft hover:shadow-card transition-all duration-500 hover:-translate-y-2 ${isVisible ? 'animate-fade-in-up' : 'opacity-0 translate-y-8'}`}
+              style={{ animationDelay: `${index * 150}ms`, animationFillMode: 'both' }}
             >
-              <div className="relative overflow-hidden aspect-[3/4]">
+              <div className="relative overflow-hidden aspect-[3/4] img-zoom">
                 <img
                   src={chef.image}
                   alt={chef.name}
-                  className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-700`}
+                  className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110`}
                   style={{ objectPosition: chef.objectPosition }}
                   loading="lazy"
                 />
@@ -77,7 +78,7 @@ const FeaturedChefs = () => {
                 </div>
               </div>
               <div className="p-5">
-                <h3 className="text-lg font-serif font-bold text-foreground">
+                <h3 className="text-lg font-serif font-bold text-foreground group-hover:text-accent transition-colors">
                   {chef.name}
                 </h3>
                 <p className="text-sm text-muted-foreground mt-0.5">{chef.tagline}</p>
@@ -90,7 +91,7 @@ const FeaturedChefs = () => {
                     Dès {chef.price}€<span className="font-normal text-muted-foreground">/pers.</span>
                   </p>
                   <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent group-hover:gap-2 transition-all">
-                    Découvrir <ArrowRight size={14} />
+                    Découvrir <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
               </div>
@@ -98,13 +99,13 @@ const FeaturedChefs = () => {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className={`mt-12 text-center ${isVisible ? 'animate-fade-in-up' : 'opacity-0 translate-y-8'}`} style={{ animationDelay: '600ms', animationFillMode: 'both' }}>
           <Link
             to="/chefs"
-            className="btn-brand-olive inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-semibold rounded-xl hover:gap-3"
+            className="btn-brand-olive inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-semibold rounded-xl hover:gap-3 btn-icon-slide"
           >
             Tous nos chefs
-            <ArrowRight size={16} />
+            <ArrowRight size={16} className="slide-icon" />
           </Link>
         </div>
       </div>
