@@ -101,7 +101,7 @@ const FeaturedChefs = () => {
         <div className="mt-12 text-center">
           <Link
             to="/chefs"
-            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-semibold border-2 border-foreground text-foreground hover:bg-foreground hover:text-background rounded-xl transition-all"
+            className="btn-brand-olive inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-semibold rounded-xl hover:gap-3"
           >
             Tous nos chefs
             <ArrowRight size={16} />
