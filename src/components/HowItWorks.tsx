@@ -60,7 +60,7 @@ const HowItWorks = () => {
         <div className="mt-12 text-center">
           <Link
             to="/chefs"
-            className="inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold tracking-wide bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-xl transition-colors"
+            className="btn-brand-olive inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold tracking-wide rounded-xl"
           >
             Trouver un chef
           </Link>
