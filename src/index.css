@@ -250,6 +250,12 @@ html {
   transform: scale(0.92);
 }
 
+/* Trigger red transition when a parent .group is hovered */
+.group:hover .icon-brand-olive {
+  color: hsl(var(--terracotta));
+  transform: scale(1.15);
+}
+
 /* Link with animated underline in red accent */
 .link-brand-olive {
   position: relative;
