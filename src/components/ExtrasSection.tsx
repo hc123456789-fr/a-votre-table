@@ -1,4 +1,4 @@
-import { Users, Briefcase, Clock, Search, Award, CalendarCheck } from "lucide-react";
+import { Users, Briefcase, Clock, Search, Award, CalendarCheck, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import extrasImage from "@/assets/extras-kitchen.jpg";
