@@ -45,19 +45,19 @@ const Navbar = () => {
           </Link>
 
           <div className="hidden lg:flex items-center gap-7">
-            <Link to="/chefs" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <Link to="/chefs" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors nav-link-underline py-1">
               Nos Chefs
             </Link>
-            <Link to="/extras-jobs" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <Link to="/extras-jobs" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors nav-link-underline py-1">
               Missions Extra
             </Link>
-            <Link to="/comment-ca-marche" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <Link to="/comment-ca-marche" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors nav-link-underline py-1">
               Comment ça marche
             </Link>
-            <Link to="/faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <Link to="/faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors nav-link-underline py-1">
               FAQ
             </Link>
-            <Link to="/contact" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <Link to="/contact" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors nav-link-underline py-1">
               Contact
             </Link>
           </div>
