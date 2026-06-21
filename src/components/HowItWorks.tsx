@@ -1,4 +1,4 @@
-import { CalendarDays, UserSearch, Wine } from "lucide-react";
+import { CalendarDays, UserSearch, Wine, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 
