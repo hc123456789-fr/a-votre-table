@@ -29,9 +29,9 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-border/40 shadow-sm">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-16 lg:h-18">
-          <Link to="/" className={`group flex items-center gap-2.5 ${isAuthPage ? "" : ""}`}>
+          <Link to="/" className="group flex items-center gap-2.5 hover:opacity-90 transition-opacity">
             <div className="relative flex items-center">
-              <img src={logo} alt="À Votre Table" className="h-11 w-11" />
+              <img src={logo} alt="À Votre Table" className="h-11 w-11 transition-transform duration-300 group-hover:scale-105" />
               {isAuthPage && (
                 <Home 
                   size={16} 
