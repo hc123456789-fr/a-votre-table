@@ -21,16 +21,16 @@ const HeroSection = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-transparent md:from-black/30" aria-hidden="true" />
 
           <div className="relative z-10 flex flex-col justify-end h-full p-8 sm:p-12 lg:p-16 text-white">
-            <span className="inline-flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-[0.2em] text-white mb-4">
+            <span className="inline-flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-[0.2em] text-white mb-4 animate-fade-in-up" style={{ animationDelay: '100ms', animationFillMode: 'both' }}>
               <span className="h-px w-8 bg-white/80" />
               Particulier
             </span>
-            <h2 className="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
+            <h2 className="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)] animate-fade-in-up" style={{ animationDelay: '200ms', animationFillMode: 'both' }}>
               La maison
               <br />
               <span className="italic font-medium text-white">sait recevoir.</span>
             </h2>
-            <p className="mt-5 text-base sm:text-lg text-white font-sans font-normal max-w-md drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
+            <p className="mt-5 text-base sm:text-lg text-white font-sans font-normal max-w-md drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)] animate-fade-in-up" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
               Un chef privé chez vous. Transformez votre dîner en expérience inoubliable.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 animate-fade-in-up" style={{ animationDelay: '400ms', animationFillMode: 'both' }}>
