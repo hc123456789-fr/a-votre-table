@@ -82,10 +82,11 @@ const HeroSection = () => {
             <div className="mt-8 flex flex-wrap gap-3 animate-fade-in-up" style={{ animationDelay: '800ms', animationFillMode: 'both' }}>
               <Link
                 to="/auth/login?role=chef"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-elevated hover:bg-charcoal-light transition-all hover:-translate-y-0.5 hover:shadow-elevated"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-foreground text-sm font-semibold shadow-elevated hover:bg-white/95 hover:gap-3 transition-all duration-300"
               >
                 <ChefHat size={16} />
                 Espace chef
+                <ArrowRight size={16} />
               </Link>
               <Link
                 to="/extras-jobs"
