@@ -862,10 +862,15 @@ export type Database = {
         }
         Returns: undefined
       }
+      get_document_admin_notes: {
+        Args: { _document_id: string }
+        Returns: string
+      }
       get_extra_cv_url: { Args: { _extra_user_id: string }; Returns: string }
       get_my_extra_cv_url: { Args: never; Returns: string }
       get_my_phone: { Args: never; Returns: string }
       get_my_stripe_account_id: { Args: never; Returns: string }
+      get_user_phone: { Args: { _user_id: string }; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
