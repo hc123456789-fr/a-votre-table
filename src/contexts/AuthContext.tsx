@@ -66,12 +66,26 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   useEffect(() => {
+    const assignPendingRole = async (userId: string) => {
+      const pending = localStorage.getItem("pending_role");
+      if (!pending) return;
+      const { data: existing } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", userId);
+      if (!existing || existing.length === 0) {
+        await supabase.rpc("assign_role", { _user_id: userId, _role: pending as AppRole });
+      }
+      localStorage.removeItem("pending_role");
+    };
+
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
         setSession(session);
         setUser(session?.user ?? null);
         if (session?.user) {
-          setTimeout(() => {
+          setTimeout(async () => {
+            await assignPendingRole(session.user.id);
             fetchRoles(session.user.id);
             fetchProfile(session.user.id);
           }, 0);
