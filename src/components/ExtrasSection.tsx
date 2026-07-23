@@ -75,7 +75,7 @@ const ExtrasSection = () => {
             </ul>
             <Link
               to="/extras-jobs"
-              className="inline-flex items-center justify-center w-full mt-7 px-6 py-3 text-sm font-semibold border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-xl transition-all hover:-translate-y-0.5 btn-icon-slide"
+              className="inline-flex items-center justify-center w-full mt-7 px-6 py-3 text-sm font-semibold btn-brand-olive rounded-xl transition-all hover:-translate-y-0.5 btn-icon-slide"
             >
               Voir les missions disponibles
               <ArrowRight size={16} className="ml-1.5 slide-icon" />
