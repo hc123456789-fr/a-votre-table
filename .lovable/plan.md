@@ -1,139 +1,71 @@
+## LOT 2 — Découverte & Fiche chef (ajusté)
 
-# LOT 1 — Homepage & Navigation (plan ajusté, prêt à implémenter)
+### 1. Vérifications préalables (déjà réalisées)
+Schéma confirmé via `information_schema` :
+- `chef_profiles` : `price_from` (numeric), `years_experience` (int), `verified_at` (timestamptz), `travel_radius_km` (int), `cuisine_types` (array), `location` (text).
+- `reviews` : `reviewee_id`, `rating`, `comment`, `booking_id`, `created_at` (déjà utilisés).
+- `menus` (+`is_published`) → `menu_items` → `menu_item_photos.photo_url` : chaîne exploitable pour la galerie via un seul select imbriqué.
+- `bookings.status` est un enum USER-DEFINED. La lecture publique via RLS n'autorise pas un `count` cross-chef fiable → **le compteur « prestations réalisées » est retiré** du bloc réassurance (pas de contournement RLS, pas de nouvelle fonction SQL).
+- Pas de « score de recommandation » stocké → tri par défaut renommé **« Mieux notés »**.
 
-Périmètre strict, uniquement présentation. Zéro backend, zéro auth, zéro RLS, zéro Stripe, zéro nouvelle route, zéro suppression de fonctionnalité.
+Aucune migration, aucune nouvelle fonction, aucune modification RLS.
 
-## Fichiers touchés (7)
+### 2. Fichiers touchés (liste exhaustive)
 
-**Créés** :
-- `src/components/TrustStrip.tsx`
-- `src/components/HomeSearchBar.tsx`
-- `src/components/ProfileOrientation.tsx`
+**Créés**
+- `src/components/chef/ChefGallery.tsx`
+- `src/components/chef/StickyBookingBar.tsx`
+- `src/hooks/useMergedSearchParams.ts` (helper local pour setParams fusionnés + suppression des valeurs par défaut)
 
-**Modifiés** :
-- `src/components/HeroSection.tsx`
-- `src/components/Navbar.tsx`
-- `src/pages/Index.tsx`
-- `src/pages/ChefDiscovery.tsx` *(exception autorisée — lecture query params uniquement)*
+**Modifiés**
+- `src/pages/ChefDiscovery.tsx`
+- `src/pages/ChefProfile.tsx`
 
-Aucun autre fichier ne sera touché.
+Aucun autre fichier ne sera touché. Si une dépendance imprévue apparaît, je m'arrête et je signale.
 
----
+### 3. `ChefDiscovery.tsx`
+- Ajout des filtres : budget max (`price_from`), expérience min (`years_experience`), vérifié uniquement (`verified_at IS NOT NULL`), note minimum (post-fetch, aucune colonne stockée).
+- Tri par défaut **« Mieux notés »** appliqué côté client sur les résultats déjà enrichis :
+  1. `verified_at IS NOT NULL` en premier,
+  2. `review_count` décroissant,
+  3. `avg_rating` décroissant,
+  4. nulls (sans avis / sans prix) en dernier.
+- Options de tri visibles : Mieux notés (défaut) · Prix croissant · Expérience.
+- Query params : `ville`, `cuisine`, `budget_max`, `experience_min`, `verified`, `note_min`, `tri`. Le tri par défaut n'est jamais écrit dans l'URL ; un filtre revenu à sa valeur par défaut est supprimé.
+- Helper `useMergedSearchParams` : merge unique par action utilisateur, `replace: true`, comparaison stricte pour éviter les re-renders et les appels Supabase inutiles.
+- Chips actives supprimables + compteur de résultats + CTA « Réinitialiser » dans l'état vide.
+- Fallbacks : « Sur devis » si `price_from` null ; « Nouveau » si `review_count = 0` ; badge expérience masqué si null.
+- Restauration du scroll : **reportée**. Elle nécessiterait de toucher au router / à un store global (hors périmètre). Signalée dans le compte rendu.
 
-## 1. `HeroSection.tsx` — hero client plein écran
+### 4. `ChefProfile.tsx`
+- Fil d'ariane `Accueil › Chefs › Nom`.
+- Note synthétique renforcée dans le hero, **masquée si `reviews.length === 0`**.
+- Insertion de `<ChefGallery chefId={id} fallbackAvatarUrl={profile.avatar_url} />` en tête de contenu.
+- Onglets internes légers `À propos · Menus · Photos · Avis` (ancres + scroll-spy), tabs sticky mobile.
+- Bloc réassurance : vérifié, années d'expérience, rayon d'intervention. **Pas** de compteur de prestations (RLS).
+- Section Avis : chargement unique (déjà fait dans `fetchChefData`), limité à 6 avis affichés avec bouton « Voir plus » local (pas de refetch). Répartition 5→1 étoiles et note moyenne **uniquement si `reviews.length > 0`**. Sélection des colonnes réduite (`rating, comment, created_at`).
+- Aucun refetch au changement d'onglet (les onglets ne font que scroller/afficher).
 
-Remplace le split-screen 50/50 par un hero unique orienté client. Image `hero-particulier-dressage.jpg` conservée, `object-[35%_center]`, `loading="eager"`, `fetchPriority="high"`. Double dégradé pour lisibilité WCAG AA.
+### 5. `ChefGallery.tsx` (nouveau)
+- **Une seule requête** : `menus` (chef_id, is_published) → `menu_items(id)` → `menu_item_photos(photo_url, position)`, aplatie côté client, `slice(0, 12)`.
+- Layout Airbnb : 1 grande photo à gauche + 4 vignettes à droite + bouton « Voir toutes les photos » (n>5).
+- Lightbox = `Dialog` shadcn (déjà présent) + navigation flèches ← → et touches clavier. **Zéro nouvelle dépendance NPM.**
+- Fallback : si 0 photo de plat → affiche uniquement `fallbackAvatarUrl` en une seule tuile, sans duplication ; si aussi absente, composant entier masqué.
+- Accessibilité : `alt` par photo, `Dialog` focus-trap natif, boutons avec `aria-label`.
 
-- Hauteur `min-h-[70vh]` mobile / `min-h-[80vh]` desktop.
-- Kicker : `— À VOTRE TABLE`.
-- H1 (Playfair) : « Un chef à domicile pour transformer votre repas en *expérience*. »
-- Sous-titre (exact, validé) : « Découvrez des chefs sélectionnés pour vos dîners, anniversaires et événements. Comparez leurs univers, choisissez votre menu et organisez simplement une expérience à domicile. »
-- CTA principal : `btn-brand-olive` **« Trouver un chef »** → `/chefs`.
-- CTA secondaire : lien discret bordure `border-white/40` **« Je suis chef ou extra »** → ancre `#profils`.
-- Image `hero-pro-brigade-service.jpg` **conservée dans les assets** (plus utilisée ici, mais pas supprimée).
+### 6. `StickyBookingBar.tsx` (nouveau)
+- Confirmé via lecture de `BookingFlow.tsx` : le tunnel commence par **date + heure + convives + occasion** (step 1) puis sélection de menu (step 2). Le CTA final soumet une **demande** (bookings), pas un devis Stripe immédiat.
+- Wording retenu : **« Vérifier les disponibilités »** (correspond à la 1re étape date), cohérent avec la consigne.
+- Visible `lg:hidden`, apparaît après ~300 px de scroll, `pb-[env(safe-area-inset-bottom)]`, ombre haute légère.
+- Contenu : « Dès Xx€/pers. » (masqué si null) + bouton pleine largeur → `/booking/:id`.
+- Padding-bottom ajouté sur `<main>` mobile pour ne masquer aucun contenu.
 
-## 2. `TrustStrip.tsx` — bandeau réassurance (nouveau)
+### 7. Non-modifications
+- `HomeSearchBar.tsx` : **inchangé** (pas de `tri=` ajouté).
+- `Navbar.tsx`, `BookingFlow.tsx`, RLS, schéma, auth, routes, Stripe : **non touchés**.
 
-Grid `sm:grid-cols-2 lg:grid-cols-4`, fond `bg-warm-cream`, icônes Lucide en accent vert. Wording **exact validé par le brief** :
-
-| Titre | Texte |
-|---|---|
-| Profils examinés | Les informations des chefs sont examinées avant leur mise en avant. |
-| Paiement sécurisé | Les paiements sont traités par une solution sécurisée. |
-| Accompagnement personnalisé | À Votre Table vous accompagne dans l'organisation de votre prestation. |
-| Informations transparentes | Prix, prestations et conditions sont présentés avant validation. |
-
-Aucune promesse absolue (« zéro surprise », « aucun débit avant confirmation », « support 24/7 »).
-
-## 3. `HomeSearchBar.tsx` — barre de recherche honnête (nouveau)
-
-Décision clé après audit de `ChefDiscovery.tsx` : **seuls `ville` et `cuisine` mappent à des filtres réellement appliqués**. Pour respecter la contrainte « la barre ne doit pas donner l'impression que les critères sont appliqués s'ils sont ensuite ignorés », la barre expose **uniquement ces 2 champs** :
-
-- **Ville** (input texte libre, `autocomplete="address-level2"`) → `?ville=`
-- **Type de cuisine** (select : options identiques à `cuisineTypes` de ChefDiscovery) → `?cuisine=`
-- Bouton `btn-brand-olive` **« Voir les chefs »** → navigation `/chefs?ville=…&cuisine=…` (params vides omis).
-
-Les champs « date » / « convives » / « type d'événement » sont **volontairement absents** — ils réapparaîtront en LOT 2/3 quand les filtres correspondants seront ajoutés à `ChefDiscovery`.
-
-Positionnement : conteneur `container mx-auto -mt-10 md:-mt-14` pour chevaucher le bas du hero (desktop) tout en restant lisible mobile.
-
-Accessibilité : chaque champ a un `<label>` visible, focus visible `ring-accent`, hauteurs ≥ 48 px.
-
-## 4. `ProfileOrientation.tsx` — 3 cartes de parcours (nouveau)
-
-Section `id="profils"` avec `scroll-mt-24` pour l'ancre du hero.
-
-Titre (Playfair) : « Quel est votre projet ? » — sous-titre neutre.
-
-3 cartes symétriques :
-
-| Kicker | Titre | CTA | Route |
-|---|---|---|---|
-| Particulier | Organisez un repas qui vous ressemble | `btn-brand-olive` Trouver mon chef | `/chefs` |
-| Chef | Développez votre activité de chef à domicile | `btn-outline-olive` Rejoindre la plateforme | `/auth/signup?role=chef` (route existante, `AuthContext` gère déjà `pending_role`) |
-| Extra | Trouvez des missions adaptées à vos disponibilités | `btn-outline-olive` Voir les missions | `/extras-jobs` |
-
-Textes exacts du brief. Icônes Lucide (`Utensils`, `ChefHat`, `Briefcase`), pas d'images bitmap (évite d'ajouter des assets).
-
-## 5. `Index.tsx` — recomposition
-
-Ordre final :
-1. `Navbar`
-2. `HeroSection`
-3. `HomeSearchBar` *(nouveau, chevauche le hero)*
-4. `TrustStrip` *(nouveau)*
-5. `ProfileOrientation` *(nouveau, `#profils`)*
-6. `ValueProposition` *(inchangé)*
-7. `HowItWorks` *(inchangé)*
-8. `FeaturedChefs` *(inchangé)*
-9. `PrestationsGallery` *(inchangé)*
-10. `ExperienceSection` *(inchangé)*
-11. `Footer`
-
-## 6. `Navbar.tsx` — navigation par rôle + CTA header
-
-**Visiteur non connecté** :
-- Liens : Nos Chefs / Missions Extra / Comment ça marche / FAQ / Contact.
-- **Ajout CTA header** `btn-brand-olive` **« Trouver un chef »** → `/chefs` (visible desktop + en tête du menu mobile).
-
-**Connecté** — chaque rôle a une liste dédiée qui n'utilise **que des routes existantes et sans doublons pointant vers la même vue** :
-
-| Rôle | Nav header |
-|---|---|
-| Admin | Administration (`/admin`) · Nos Chefs (`/chefs`) · Missions Extra (`/extras-jobs`) |
-| Chef | Publier une mission (`/extras-jobs/post`) · Missions Extra (`/extras-jobs`) · Contact (`/contact`) |
-| Extra | Missions Extra (`/extras-jobs`) · Nos Chefs (`/chefs`) · Contact (`/contact`) |
-| Client | Nos Chefs (`/chefs`) · Comment ça marche (`/comment-ca-marche`) · Contact (`/contact`) |
-
-Le bloc utilisateur à droite (avatar/nom → **« Mon espace »** vers son dashboard via `getDashboardPath`, `NotificationBell`, `LogOut`) est **inchangé**. « Mon espace » est le seul point d'entrée vers le dashboard rôle — pas de doublon dans la nav principale.
-
-## 7. `ChefDiscovery.tsx` — lecture query params (minimal, non-régressif)
-
-Ajouts strictement limités :
-
-- Import `useSearchParams` de `react-router-dom`.
-- Nouveau `useEffect` (mount only) qui lit `ville` et `cuisine` et pré-remplit `locationFilter` / `cuisineFilter` s'ils sont présents, puis ouvre le panneau `showFilters` pour rendre les critères actifs visibles.
-- **Aucun autre paramètre n'est lu** (les futurs `date`, `guests`, `type` seront traités en LOT 2/3 avec leurs filtres associés).
-- Aucun changement dans `fetchChefs`, la logique de filtrage, les appels Supabase, la structure des cartes ou le UI existant.
-
-## Vérifications post-implémentation
-
-- Build TypeScript vert.
-- Route `/` : hero + search bar + trust + orientation + sections existantes rendues dans l'ordre, sans overflow horizontal.
-- Route `/chefs?ville=Paris&cuisine=Italienne` : filtres pré-remplis, panneau filtres ouvert, liste filtrée correspondante.
-- Route `/chefs?ville=Paris&date=2026-01-01` : `ville` pré-rempli, `date` ignoré silencieusement, aucune erreur console.
-- Screenshots Playwright 375 / 768 / 1440 sur `/` et `/chefs`.
-- Navigation : rendu visiteur vs rendu avec session de test disponible dans l'environnement (aucun identifiant personnel exposé dans le code ni les logs).
-- Ancre `#profils` : clic sur « Je suis chef ou extra » dans le hero scrolle correctement vers la section.
-- Aucun avis / stat inventé, aucune promesse absolue, aucun composant supprimé.
-
-## Compte rendu prévu à la fin de l'implémentation
-
-- Liste exacte des 7 fichiers touchés.
-- Résumé visuel avant/après (2 screenshots).
-- Vérifications Playwright effectuées.
-- Rappel des dépendances restantes pour LOT 2 (filtres date/convives/événement sur `ChefDiscovery`).
-
----
-
-**Prêt à implémenter dès le passage en build mode.**
+### 8. Vérifications post-implémentation
+- `tsgo` (typecheck).
+- Test manuel : filtres seuls, combinés, retour fiche → liste (URL préservée), profil sans prix / sans photo / sans avis, galerie clavier + mobile, sticky bar ne masque rien.
+- Compte rendu final : liste des requêtes Supabase ajoutées (1 pour la galerie ; sélection réduite pour reviews), limites RLS rencontrées (compteur prestations retiré, restauration scroll reportée).
+- Aucune tâche LOT 3 entamée.
