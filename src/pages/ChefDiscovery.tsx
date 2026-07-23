@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 const sb = supabase as any;
 import { Star, MapPin, ArrowRight, Search, SlidersHorizontal, X, ChefHat } from "lucide-react";
@@ -37,14 +37,24 @@ interface ChefData {
 }
 
 const ChefDiscovery = () => {
+  const [searchParams] = useSearchParams();
   const [chefs, setChefs] = useState<ChefData[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const [locationFilter, setLocationFilter] = useState<string>("");
-  const [cuisineFilter, setCuisineFilter] = useState<string>("");
-  const [showFilters, setShowFilters] = useState(false);
+  const [locationFilter, setLocationFilter] = useState<string>(
+    () => searchParams.get("ville") ?? ""
+  );
+  const [cuisineFilter, setCuisineFilter] = useState<string>(
+    () => searchParams.get("cuisine") ?? ""
+  );
+  const [showFilters, setShowFilters] = useState<boolean>(
+    () => Boolean(searchParams.get("ville") || searchParams.get("cuisine"))
+  );
   const heroFade = useScrollFadeIn(0.05);
   const gridFade = useScrollFadeIn();
+
+  // Other params (date, guests, type) are intentionally ignored here
+  // until matching filters exist on this page (LOT 2/3).
 
   useEffect(() => {
     fetchChefs();
