@@ -62,7 +62,7 @@ const PostJobPage = () => {
     if (error) {
       toast({ variant: "destructive", title: "Erreur", description: error.message });
     } else {
-      toast({ title: "Annonce publiée !" });
+      toast({ title: "Annonce publiée — les extras peuvent désormais candidater." });
       navigate("/dashboard/chef");
     }
   };
