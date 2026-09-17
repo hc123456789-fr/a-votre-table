@@ -247,7 +247,7 @@ const BookingFlow = () => {
                     );
                   })}
                 </div>
-                <p className="text-xs text-muted-foreground">Optionnel — vous pouvez aussi discuter du menu avec le chef après la réservation.</p>
+                <p className="text-xs text-muted-foreground">Le choix du menu détermine le montant de votre réservation.</p>
               </div>
             )}
 
@@ -263,7 +263,7 @@ const BookingFlow = () => {
             )}
             <div className="flex gap-3">
               <Button variant="outline" onClick={() => setStep(1)} className="flex-1 rounded-lg">Retour</Button>
-              <Button onClick={() => setStep(3)} className="flex-1 btn-brand-olive rounded-lg">
+              <Button onClick={() => setStep(3)} disabled={chefMenus.length > 0 && !formData.menuId} className="flex-1 btn-brand-olive rounded-lg">
                 Continuer <ArrowRight size={14} className="ml-2" />
               </Button>
             </div>
