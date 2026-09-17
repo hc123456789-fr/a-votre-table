@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { loadStripe } from "@stripe/stripe-js";
+import { loadStripe, type StripeEmbeddedCheckout } from "@stripe/stripe-js";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, ShieldCheck } from "lucide-react";
 
@@ -17,7 +17,7 @@ const BookingPaymentStep = ({ bookingId, amount, returnUrl }: BookingPaymentStep
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let checkout: { destroy: () => void } | null = null;
+    let checkout: StripeEmbeddedCheckout | null = null;
     let cancelled = false;
 
     const init = async () => {
@@ -34,7 +34,7 @@ const BookingPaymentStep = ({ bookingId, amount, returnUrl }: BookingPaymentStep
         if (!stripe) throw new Error("Paiement indisponible pour le moment.");
         if (cancelled) return;
 
-        checkout = await stripe.initEmbeddedCheckout({ clientSecret: data.clientSecret });
+        checkout = await stripe.createEmbeddedCheckoutPage({ clientSecret: data.clientSecret });
         if (cancelled) { checkout.destroy(); return; }
         if (containerRef.current) checkout.mount(containerRef.current);
         setLoading(false);
