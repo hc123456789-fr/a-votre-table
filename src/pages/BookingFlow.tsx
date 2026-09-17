@@ -83,7 +83,7 @@ const BookingFlow = () => {
 
     // Financial fields (amount, commission, chef_payout) are computed server-side
     // by a BEFORE INSERT trigger from the referenced menu's price_per_person.
-    const { error } = await (supabase as any).from("bookings").insert({
+    const { data: created, error } = await (supabase as any).from("bookings").insert({
       client_id: user.id,
       chef_id: chefId!,
       event_date: formData.date,
