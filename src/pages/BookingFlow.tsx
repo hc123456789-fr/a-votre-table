@@ -96,13 +96,15 @@ const BookingFlow = () => {
       menu_notes: formData.notes,
       menu_id: formData.menuId || null,
       client_notes: formData.notes,
-    });
+    }).select("id, amount").single();
 
     setLoading(false);
-    if (error) {
-      toast({ variant: "destructive", title: "Erreur", description: error.message });
+    if (error || !created) {
+      toast({ variant: "destructive", title: "Erreur", description: error?.message ?? "Erreur inconnue" });
     } else {
-      setSuccess(true);
+      setBookingId(created.id);
+      setBookingAmount(Number(created.amount ?? 0));
+      setStep(5);
     }
   };
 
