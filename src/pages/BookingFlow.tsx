@@ -8,8 +8,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, ArrowRight, Check, Calendar, Users, UtensilsCrossed, User } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Calendar, Users, UtensilsCrossed, User, CreditCard } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import BookingPaymentStep from "@/components/booking/BookingPaymentStep";
 
 type MenuWithItems = {
   id: string;
@@ -34,6 +35,8 @@ const BookingFlow = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [chefMenus, setChefMenus] = useState<MenuWithItems[]>([]);
+  const [bookingId, setBookingId] = useState<string | null>(null);
+  const [bookingAmount, setBookingAmount] = useState(0);
 
   const [formData, setFormData] = useState({
     date: "",
@@ -83,7 +86,7 @@ const BookingFlow = () => {
 
     // Financial fields (amount, commission, chef_payout) are computed server-side
     // by a BEFORE INSERT trigger from the referenced menu's price_per_person.
-    const { error } = await (supabase as any).from("bookings").insert({
+    const { data: created, error } = await (supabase as any).from("bookings").insert({
       client_id: user.id,
       chef_id: chefId!,
       event_date: formData.date,
@@ -96,13 +99,15 @@ const BookingFlow = () => {
       menu_notes: formData.notes,
       menu_id: formData.menuId || null,
       client_notes: formData.notes,
-    });
+    }).select("id, amount").single();
 
     setLoading(false);
-    if (error) {
-      toast({ variant: "destructive", title: "Erreur", description: error.message });
+    if (error || !created) {
+      toast({ variant: "destructive", title: "Erreur", description: error?.message ?? "Erreur inconnue" });
     } else {
-      setSuccess(true);
+      setBookingId(created.id);
+      setBookingAmount(Number(created.amount ?? 0));
+      setStep(5);
     }
   };
 
@@ -133,6 +138,7 @@ const BookingFlow = () => {
     { num: 2, label: "Préférences", icon: UtensilsCrossed },
     { num: 3, label: "Coordonnées", icon: User },
     { num: 4, label: "Récapitulatif", icon: Check },
+    { num: 5, label: "Paiement", icon: CreditCard },
   ];
 
   return (
@@ -241,7 +247,7 @@ const BookingFlow = () => {
                     );
                   })}
                 </div>
-                <p className="text-xs text-muted-foreground">Optionnel — vous pouvez aussi discuter du menu avec le chef après la réservation.</p>
+                <p className="text-xs text-muted-foreground">Le choix du menu détermine le montant de votre réservation.</p>
               </div>
             )}
 
@@ -257,7 +263,7 @@ const BookingFlow = () => {
             )}
             <div className="flex gap-3">
               <Button variant="outline" onClick={() => setStep(1)} className="flex-1 rounded-lg">Retour</Button>
-              <Button onClick={() => setStep(3)} className="flex-1 btn-brand-olive rounded-lg">
+              <Button onClick={() => setStep(3)} disabled={chefMenus.length > 0 && !formData.menuId} className="flex-1 btn-brand-olive rounded-lg">
                 Continuer <ArrowRight size={14} className="ml-2" />
               </Button>
             </div>
@@ -344,10 +350,19 @@ const BookingFlow = () => {
             <div className="flex gap-3">
               <Button variant="outline" onClick={() => setStep(3)} className="flex-1 rounded-lg">Retour</Button>
               <Button onClick={handleSubmit} disabled={loading} className="flex-1 btn-brand-olive rounded-lg">
-                {loading ? "Envoi..." : "Envoyer la demande"}
+                {loading ? "Envoi..." : "Continuer vers le paiement"}
               </Button>
             </div>
           </div>
+        )}
+
+        {/* Step 5 — paiement */}
+        {step === 5 && bookingId && (
+          <BookingPaymentStep
+            bookingId={bookingId}
+            amount={bookingAmount}
+            returnUrl={`${window.location.origin}/dashboard/client?payment=success`}
+          />
         )}
       </div>
     </div>

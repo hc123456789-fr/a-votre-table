@@ -150,7 +150,12 @@ export type Database = {
           menu_id: string | null
           menu_notes: string | null
           occasion: string | null
+          payment_authorized_at: string | null
+          payment_captured_at: string | null
+          payment_refunded_at: string | null
           status: Database["public"]["Enums"]["booking_status"]
+          stripe_payment_intent_id: string | null
+          stripe_session_id: string | null
           updated_at: string
         }
         Insert: {
@@ -175,7 +180,12 @@ export type Database = {
           menu_id?: string | null
           menu_notes?: string | null
           occasion?: string | null
+          payment_authorized_at?: string | null
+          payment_captured_at?: string | null
+          payment_refunded_at?: string | null
           status?: Database["public"]["Enums"]["booking_status"]
+          stripe_payment_intent_id?: string | null
+          stripe_session_id?: string | null
           updated_at?: string
         }
         Update: {
@@ -200,7 +210,12 @@ export type Database = {
           menu_id?: string | null
           menu_notes?: string | null
           occasion?: string | null
+          payment_authorized_at?: string | null
+          payment_captured_at?: string | null
+          payment_refunded_at?: string | null
           status?: Database["public"]["Enums"]["booking_status"]
+          stripe_payment_intent_id?: string | null
+          stripe_session_id?: string | null
           updated_at?: string
         }
         Relationships: [
