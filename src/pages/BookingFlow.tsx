@@ -350,10 +350,19 @@ const BookingFlow = () => {
             <div className="flex gap-3">
               <Button variant="outline" onClick={() => setStep(3)} className="flex-1 rounded-lg">Retour</Button>
               <Button onClick={handleSubmit} disabled={loading} className="flex-1 btn-brand-olive rounded-lg">
-                {loading ? "Envoi..." : "Envoyer la demande"}
+                {loading ? "Envoi..." : "Continuer vers le paiement"}
               </Button>
             </div>
           </div>
+        )}
+
+        {/* Step 5 — paiement */}
+        {step === 5 && bookingId && (
+          <BookingPaymentStep
+            bookingId={bookingId}
+            amount={bookingAmount}
+            returnUrl={`${window.location.origin}/dashboard/client?payment=success`}
+          />
         )}
       </div>
     </div>
