@@ -101,8 +101,23 @@ const ChefDashboard = () => {
   };
 
   const handleBookingAction = async (bookingId: string, action: "accepted" | "declined") => {
-    await sb.from("bookings").update({ status: action }).eq("id", bookingId);
-    toast({ title: action === "accepted" ? "Réservation acceptée !" : "Réservation refusée" });
+    const { data, error } = await supabase.functions.invoke("booking-payment-action", {
+      body: { bookingId, action: action === "accepted" ? "accept" : "decline" },
+    });
+    if (error || data?.error) {
+      toast({
+        variant: "destructive",
+        title: "Action impossible",
+        description: data?.error || "Le paiement n'a pas pu être traité. Réessayez.",
+      });
+      return;
+    }
+    toast({
+      title: action === "accepted" ? "Réservation acceptée !" : "Réservation refusée",
+      description: action === "accepted"
+        ? "Le paiement du client a été encaissé."
+        : "Le paiement du client a été libéré.",
+    });
     fetchAll();
   };
 
