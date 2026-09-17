@@ -34,6 +34,8 @@ const BookingFlow = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [chefMenus, setChefMenus] = useState<MenuWithItems[]>([]);
+  const [bookingId, setBookingId] = useState<string | null>(null);
+  const [bookingAmount, setBookingAmount] = useState(0);
 
   const [formData, setFormData] = useState({
     date: "",
