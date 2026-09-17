@@ -137,6 +137,7 @@ const BookingFlow = () => {
     { num: 2, label: "Préférences", icon: UtensilsCrossed },
     { num: 3, label: "Coordonnées", icon: User },
     { num: 4, label: "Récapitulatif", icon: Check },
+    { num: 5, label: "Paiement", icon: CreditCard },
   ];
 
   return (
