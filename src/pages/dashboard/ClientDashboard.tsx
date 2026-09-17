@@ -129,12 +129,21 @@ const ClientDashboard = () => {
   const handleCancel = async (booking: any) => {
     if (!canCancel(booking)) return;
     const reason = window.prompt("Motif de l'annulation (optionnel) :") || null;
-    await sb.from("bookings").update({
-      status: "cancelled",
-      cancelled_by: user!.id,
-      cancel_reason: reason,
-    }).eq("id", booking.id);
-    toast({ title: "Réservation annulée" });
+    const { data, error } = await supabase.functions.invoke("booking-payment-action", {
+      body: { bookingId: booking.id, action: "cancel", reason },
+    });
+    if (error || data?.error) {
+      toast({
+        variant: "destructive",
+        title: "Annulation impossible",
+        description: data?.error || "Réessayez dans un instant.",
+      });
+      return;
+    }
+    toast({
+      title: "Réservation annulée",
+      description: data?.refunded ? "Le paiement a été remboursé." : "Le paiement a été libéré.",
+    });
     setSelectedBooking(null);
     fetchAll();
   };
