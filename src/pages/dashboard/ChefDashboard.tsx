@@ -12,6 +12,8 @@ import Navbar from "@/components/Navbar";
 import ChatPanel from "@/components/ChatPanel";
 import ChefMenuManager from "@/components/dashboard/ChefMenuManager";
 import ImageUploadButton from "@/components/upload/ImageUploadButton";
+import ChefPayoutSetup from "@/components/dashboard/ChefPayoutSetup";
+
 
 const sb = supabase as any;
 
@@ -352,7 +354,9 @@ const ChefDashboard = () => {
           {tab === "earnings" && (
             <div className="space-y-6">
               <h1 className="font-serif text-3xl font-bold text-foreground">Revenus</h1>
+              <ChefPayoutSetup />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+
                 <div className="bg-card rounded-xl border border-border p-6 text-center">
                   <p className="text-3xl font-bold text-accent">{completedBookings.length}</p>
                   <p className="text-sm text-muted-foreground mt-1">Prestations terminées</p>

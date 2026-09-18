@@ -8,6 +8,9 @@ const json = (body: unknown, status = 200) =>
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   });
 
+const COMMISSION_RATE = 0.15;
+const DEPOSIT_RATE = 0.3; // caution retenue si le client annule moins de 24h avant
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
@@ -26,7 +29,7 @@ Deno.serve(async (req) => {
     const db = serviceClient();
     const { data: booking } = await db
       .from('bookings')
-      .select('id, client_id, chef_id, status, amount, commission, chef_payout, stripe_payment_intent_id, payment_captured_at, payment_refunded_at')
+      .select('id, client_id, chef_id, status, amount, commission, chef_payout, event_date, event_time, stripe_payment_intent_id, payment_captured_at, payment_refunded_at')
       .eq('id', bookingId)
       .maybeSingle();
 
@@ -58,27 +61,80 @@ Deno.serve(async (req) => {
       return json({ ok: true, status: 'paid' });
     }
 
-    // decline or cancel: release or refund the funds
+    // Annulation client tardive (< 24h avant la prestation) : la caution reste acquise.
+    const eventAt = new Date(`${booking.event_date}T${booking.event_time ?? '12:00:00'}`);
+    const hoursUntilEvent = (eventAt.getTime() - Date.now()) / 36e5;
+    const lateClientCancel = action === 'cancel' && isClient && hoursUntilEvent < 24;
+
+    const amountCents = Math.round(Number(booking.amount ?? 0) * 100);
+    const depositCents = Math.round(amountCents * DEPOSIT_RATE);
+
     let refunded = false;
+    let depositKept = 0;
+
     if (pi) {
       const intent = await stripe.paymentIntents.retrieve(pi);
-      if (intent.status === 'requires_capture') {
-        await stripe.paymentIntents.cancel(pi);
-      } else if (intent.status === 'succeeded') {
-        await stripe.refunds.create({ payment_intent: pi });
-        refunded = true;
+
+      if (lateClientCancel && depositCents > 0) {
+        if (intent.status === 'requires_capture') {
+          // On ne capture que la caution, le reste de l'autorisation est libéré.
+          await stripe.paymentIntents.capture(pi, {
+            amount_to_capture: depositCents,
+            application_fee_amount: Math.round(depositCents * COMMISSION_RATE),
+          });
+          depositKept = depositCents;
+        } else if (intent.status === 'succeeded') {
+          const refundCents = Math.max(0, amountCents - depositCents);
+          if (refundCents > 0) {
+            await stripe.refunds.create({
+              payment_intent: pi,
+              amount: refundCents,
+              refund_application_fee: true,
+            });
+          }
+          depositKept = depositCents;
+          refunded = refundCents > 0;
+        }
+        await db.from('transactions').update({
+          status: 'completed',
+          description: 'Annulation tardive — caution conservée',
+        }).eq('stripe_payment_id', pi);
+      } else {
+        if (intent.status === 'requires_capture') {
+          await stripe.paymentIntents.cancel(pi);
+        } else if (intent.status === 'succeeded') {
+          await stripe.refunds.create({ payment_intent: pi, refund_application_fee: true });
+          refunded = true;
+        }
+        await db.from('transactions')
+          .update({ status: refunded ? 'refunded' : 'failed' })
+          .eq('stripe_payment_id', pi);
       }
-      await db.from('transactions').update({ status: refunded ? 'refunded' : 'failed' }).eq('stripe_payment_id', pi);
     }
 
-    const status = action === 'decline' ? 'declined' : (refunded ? 'refunded' : 'cancelled');
+    const status = action === 'decline'
+      ? 'declined'
+      : (refunded && depositKept === 0 ? 'refunded' : 'cancelled');
+
     await db.from('bookings').update({
       status,
-      ...(action === 'cancel' ? { cancelled_by: user.id, cancel_reason: reason } : {}),
+      ...(action === 'cancel'
+        ? {
+            cancelled_by: user.id,
+            cancel_reason: depositKept > 0
+              ? `${reason ?? 'Annulation client'} — caution de ${(depositKept / 100).toFixed(2)}€ conservée`
+              : reason,
+          }
+        : {}),
       ...(refunded ? { payment_refunded_at: now } : {}),
     }).eq('id', booking.id);
 
-    return json({ ok: true, status, refunded });
+    return json({
+      ok: true,
+      status,
+      refunded,
+      depositKept: depositKept / 100,
+    });
   } catch (e) {
     console.error('booking-payment-action error', e);
     return json({ error: (e as Error).message }, 500);
