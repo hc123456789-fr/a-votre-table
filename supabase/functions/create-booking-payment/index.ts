@@ -35,6 +35,24 @@ Deno.serve(async (req) => {
 
     const stripe = createStripeClient(resolveStripeEnv());
     const amountCents = Math.round(Number(booking.amount) * 100);
+    const feeCents = Math.round(amountCents * 0.15);
+
+    // Stripe Connect: the chef must have an onboarded Express account to receive the payout.
+    const { data: chef } = await db
+      .from('chef_profiles')
+      .select('stripe_account_id')
+      .eq('user_id', booking.chef_id)
+      .maybeSingle();
+
+    const chefAccountId = chef?.stripe_account_id ?? null;
+    if (!chefAccountId) {
+      return json({ error: "Ce chef n'a pas encore finalisé son compte de paiement." }, 409);
+    }
+    const account = await stripe.accounts.retrieve(chefAccountId);
+    if (!account.charges_enabled || !account.payouts_enabled) {
+      return json({ error: "Ce chef doit finaliser la vérification de son compte de paiement." }, 409);
+    }
+
 
     // Release any previous uncaptured authorization for this booking.
     if (booking.stripe_payment_intent_id) {
