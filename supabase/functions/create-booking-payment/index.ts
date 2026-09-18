@@ -87,6 +87,8 @@ Deno.serve(async (req) => {
       }],
       payment_intent_data: {
         capture_method: 'manual',
+        application_fee_amount: feeCents,
+        transfer_data: { destination: chefAccountId },
         metadata: {
           booking_id: booking.id,
           client_id: booking.client_id,
@@ -95,6 +97,7 @@ Deno.serve(async (req) => {
           chef_payout: String(booking.chef_payout ?? ''),
         },
       },
+
       metadata: {
         booking_id: booking.id,
         client_id: booking.client_id,
