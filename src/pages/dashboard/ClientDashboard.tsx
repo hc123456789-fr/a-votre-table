@@ -128,6 +128,11 @@ const ClientDashboard = () => {
 
   const handleCancel = async (booking: any) => {
     if (!canCancel(booking)) return;
+    const eventAt = new Date(`${booking.event_date}T${booking.event_time ?? "12:00:00"}`);
+    const isLate = (eventAt.getTime() - Date.now()) / 36e5 < 24;
+    if (isLate && !window.confirm(
+      "Votre prestation a lieu dans moins de 24 h : une caution de 30 % du montant reste acquise au chef. Confirmer l'annulation ?"
+    )) return;
     const reason = window.prompt("Motif de l'annulation (optionnel) :") || null;
     const { data, error } = await supabase.functions.invoke("booking-payment-action", {
       body: { bookingId: booking.id, action: "cancel", reason },
@@ -142,11 +147,14 @@ const ClientDashboard = () => {
     }
     toast({
       title: "Réservation annulée",
-      description: data?.refunded ? "Le paiement a été remboursé." : "Le paiement a été libéré.",
+      description: data?.depositKept
+        ? `Une caution de ${data.depositKept}€ a été conservée, le reste vous est restitué.`
+        : data?.refunded ? "Le paiement a été remboursé." : "Le paiement a été libéré.",
     });
     setSelectedBooking(null);
     fetchAll();
   };
+
 
   const upcoming = bookings.filter(b => ["pending", "accepted", "paid"].includes(b.status));
   const past = bookings.filter(b => ["completed", "cancelled", "refunded", "declined"].includes(b.status));
