@@ -73,7 +73,7 @@ const ExtraDashboard = () => {
     setGallery(galleryRes.data || []);
 
     if (extraRes.data) {
-      setExtraProfile(extraRes.data);
+      setExtraProfile({ ...extraRes.data, cv_url: (cvRes as any)?.data ?? null });
       setEditForm({
         skills: (extraRes.data.skills || []).join(", "),
         experience_level: extraRes.data.experience_level || "beginner",
