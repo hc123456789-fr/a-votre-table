@@ -74,7 +74,7 @@ const ChefDashboard = () => {
       if (extraIds.length > 0) {
         const [{ data: profs }, { data: extras }] = await Promise.all([
           supabase.from("profiles").select("user_id, full_name, avatar_url").in("user_id", extraIds),
-          sb.from("extra_profiles").select("user_id, cv_url, experience_level, hourly_rate").in("user_id", extraIds),
+          sb.from("extra_profiles").select("user_id, experience_level, hourly_rate").in("user_id", extraIds),
         ]);
         const pMap = new Map((profs || []).map((p: any) => [p.user_id, p]));
         const eMap = new Map((extras || []).map((e: any) => [e.user_id, e]));
@@ -297,11 +297,16 @@ const ChefDashboard = () => {
                             <Button size="sm" variant="outline" onClick={() => handleApplicationAction(a.id, "declined")} className="rounded-lg">
                               <X size={14} className="mr-1" /> Refuser
                             </Button>
-                            {extraData?.cv_url && (
+                            {a.status === "accepted" && (
                               <Button
                                 size="sm" variant="outline" className="rounded-lg"
                                 onClick={async () => {
-                                  const { data } = await supabase.storage.from("extra-cvs").createSignedUrl(extraData.cv_url, 600);
+                                  const { data: cvPath } = await supabase.rpc("get_extra_cv_url", { _extra_user_id: a.extra_id });
+                                  if (!cvPath) {
+                                    toast({ title: "CV indisponible", description: "Cet extra n'a pas encore ajouté de CV.", variant: "destructive" });
+                                    return;
+                                  }
+                                  const { data } = await supabase.storage.from("extra-cvs").createSignedUrl(cvPath as string, 600);
                                   if (data?.signedUrl) window.open(data.signedUrl, "_blank");
                                   else toast({ title: "CV inaccessible", variant: "destructive" });
                                 }}
