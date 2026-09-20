@@ -74,7 +74,7 @@ const ChefDashboard = () => {
       if (extraIds.length > 0) {
         const [{ data: profs }, { data: extras }] = await Promise.all([
           supabase.from("profiles").select("user_id, full_name, avatar_url").in("user_id", extraIds),
-          sb.from("extra_profiles").select("user_id, cv_url, experience_level, hourly_rate").in("user_id", extraIds),
+          sb.from("extra_profiles").select("user_id, experience_level, hourly_rate").in("user_id", extraIds),
         ]);
         const pMap = new Map((profs || []).map((p: any) => [p.user_id, p]));
         const eMap = new Map((extras || []).map((e: any) => [e.user_id, e]));
