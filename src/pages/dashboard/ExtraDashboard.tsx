@@ -52,11 +52,12 @@ const ExtraDashboard = () => {
   useEffect(() => { if (user) fetchAll(); /* eslint-disable-next-line */ }, [user]);
 
   const fetchAll = async () => {
-    const [appRes, extraRes, jobRes, galleryRes] = await Promise.all([
+    const [appRes, extraRes, jobRes, galleryRes, cvRes] = await Promise.all([
       sb.from("applications").select("*").eq("extra_id", user!.id).order("created_at", { ascending: false }),
-      supabase.from("extra_profiles").select("*").eq("user_id", user!.id).single(),
+      supabase.from("extra_profiles").select("id, user_id, skills, experience_level, hourly_rate, verified_at, created_at, updated_at").eq("user_id", user!.id).single(),
       sb.from("job_postings").select("*").eq("status", "open").order("event_date", { ascending: true }).limit(20),
       sb.from("extra_gallery").select("*").eq("user_id", user!.id).order("position", { ascending: true }),
+      supabase.rpc("get_my_extra_cv_url"),
     ]);
 
     const appData = appRes.data || [];
