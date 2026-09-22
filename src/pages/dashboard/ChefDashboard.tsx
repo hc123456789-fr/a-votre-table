@@ -13,7 +13,7 @@ import ChatPanel from "@/components/ChatPanel";
 import ChefMenuManager from "@/components/dashboard/ChefMenuManager";
 import ImageUploadButton from "@/components/upload/ImageUploadButton";
 import ChefPayoutSetup from "@/components/dashboard/ChefPayoutSetup";
-import { SERVICE_TYPES } from "@/lib/services";
+import { SERVICE_TYPES, EVENT_TYPES, DIETARY_OPTIONS, EXTRA_SERVICES } from "@/lib/services";
 
 
 const sb = supabase as any;
@@ -50,6 +50,7 @@ const ChefDashboard = () => {
   const [editProfile, setEditProfile] = useState({
     tagline: "", specialty: "", location: "", price_from: "", training: "",
     travel_radius_km: 20, cuisine_types: "", service_types: [] as string[],
+    event_types: [] as string[], dietary_options: [] as string[], extra_services: [] as string[],
   });
   const [editBio, setEditBio] = useState("");
 
@@ -60,7 +61,7 @@ const ChefDashboard = () => {
   const fetchAll = async () => {
     const [bookingRes, chefRes, jobRes] = await Promise.all([
       sb.from("bookings").select("*").eq("chef_id", user!.id).order("event_date", { ascending: false }),
-      supabase.from("chef_profiles").select("id, user_id, location, tagline, travel_radius_km, years_experience, training, cuisine_types, service_types, verified_at, created_at, updated_at, price_from, specialty").eq("user_id", user!.id).single(),
+      supabase.from("chef_profiles").select("id, user_id, location, tagline, travel_radius_km, years_experience, training, cuisine_types, service_types, event_types, dietary_options, extra_services, verified_at, created_at, updated_at, price_from, specialty").eq("user_id", user!.id).single(),
       sb.from("job_postings").select("*").eq("chef_id", user!.id).order("event_date", { ascending: false }),
     ]);
     setBookings(bookingRes.data || []);
@@ -98,6 +99,9 @@ const ChefDashboard = () => {
         travel_radius_km: chefRes.data.travel_radius_km || 20,
         cuisine_types: (chefRes.data.cuisine_types || []).join(", "),
         service_types: (chefRes.data as any).service_types || [],
+        event_types: (chefRes.data as any).event_types || [],
+        dietary_options: (chefRes.data as any).dietary_options || [],
+        extra_services: (chefRes.data as any).extra_services || [],
       });
     }
     setEditBio(profile?.bio || "");
@@ -142,6 +146,9 @@ const ChefDashboard = () => {
         travel_radius_km: editProfile.travel_radius_km,
         cuisine_types: editProfile.cuisine_types.split(",").map(s => s.trim()).filter(Boolean),
         service_types: editProfile.service_types,
+        event_types: editProfile.event_types,
+        dietary_options: editProfile.dietary_options,
+        extra_services: editProfile.extra_services,
       }).eq("user_id", user!.id),
       supabase.from("profiles").update({ bio: editBio }).eq("user_id", user!.id),
     ]);
@@ -442,6 +449,38 @@ const ChefDashboard = () => {
                   </div>
                   <p className="text-xs text-muted-foreground">Ces prestations déterminent votre visibilité dans la recherche de la page d'accueil.</p>
                 </div>
+
+                {([
+                  { key: "event_types" as const, label: "Types d'événement", options: EVENT_TYPES, hint: "Les occasions pour lesquelles vous intervenez." },
+                  { key: "dietary_options" as const, label: "Régimes alimentaires pris en charge", options: DIETARY_OPTIONS, hint: "Les régimes que vous savez respecter." },
+                  { key: "extra_services" as const, label: "Services complémentaires", options: EXTRA_SERVICES, hint: "Ce que vous pouvez proposer en plus de la cuisine." },
+                ]).map(group => (
+                  <div key={group.key} className="space-y-2">
+                    <Label>{group.label}</Label>
+                    <div className="flex flex-wrap gap-2">
+                      {group.options.map(o => {
+                        const active = editProfile[group.key].includes(o.slug);
+                        return (
+                          <button
+                            key={o.slug}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => setEditProfile(p => ({
+                              ...p,
+                              [group.key]: active
+                                ? p[group.key].filter(v => v !== o.slug)
+                                : [...p[group.key], o.slug],
+                            }))}
+                            className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${active ? "bg-accent text-accent-foreground border-accent" : "bg-background text-muted-foreground border-border hover:text-foreground"}`}
+                          >
+                            {o.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="text-xs text-muted-foreground">{group.hint}</p>
+                  </div>
+                ))}
                 <div className="space-y-2"><Label>Types de cuisine (séparés par des virgules)</Label><Input value={editProfile.cuisine_types} onChange={e => setEditProfile(p => ({ ...p, cuisine_types: e.target.value }))} placeholder="Française, Italienne, Fusion..." /></div>
                 <div className="space-y-2"><Label>Formation</Label><Textarea value={editProfile.training} onChange={e => setEditProfile(p => ({ ...p, training: e.target.value }))} /></div>
                 <div className="space-y-2"><Label>Bio</Label><Textarea value={editBio} onChange={e => setEditBio(e.target.value)} placeholder="Parlez de vous..." rows={4} /></div>

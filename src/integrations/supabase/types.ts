@@ -293,6 +293,9 @@ export type Database = {
         Row: {
           created_at: string
           cuisine_types: string[] | null
+          dietary_options: string[]
+          event_types: string[]
+          extra_services: string[]
           id: string
           location: string | null
           price_from: number | null
@@ -310,6 +313,9 @@ export type Database = {
         Insert: {
           created_at?: string
           cuisine_types?: string[] | null
+          dietary_options?: string[]
+          event_types?: string[]
+          extra_services?: string[]
           id?: string
           location?: string | null
           price_from?: number | null
@@ -327,6 +333,9 @@ export type Database = {
         Update: {
           created_at?: string
           cuisine_types?: string[] | null
+          dietary_options?: string[]
+          event_types?: string[]
+          extra_services?: string[]
           id?: string
           location?: string | null
           price_from?: number | null
@@ -583,6 +592,7 @@ export type Database = {
           description: string | null
           id: string
           is_published: boolean
+          max_guests: number | null
           min_guests: number | null
           price_per_person: number | null
           title: string
@@ -595,6 +605,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_published?: boolean
+          max_guests?: number | null
           min_guests?: number | null
           price_per_person?: number | null
           title: string
@@ -607,6 +618,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_published?: boolean
+          max_guests?: number | null
           min_guests?: number | null
           price_per_person?: number | null
           title?: string
