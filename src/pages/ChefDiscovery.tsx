@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import { useMergedSearchParams } from "@/hooks/useMergedSearchParams";
+import { SERVICE_TYPES, getServiceLabel, isServiceSlug } from "@/lib/services";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -27,6 +28,7 @@ type SortKey = "best" | "price_asc" | "experience";
 const DEFAULTS = {
   ville: "",
   cuisine: "",
+  service: "",
   budget_max: "",
   experience_min: "",
   verified: "",
