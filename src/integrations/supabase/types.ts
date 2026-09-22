@@ -296,6 +296,7 @@ export type Database = {
           id: string
           location: string | null
           price_from: number | null
+          service_types: string[]
           specialty: string | null
           stripe_account_id: string | null
           tagline: string | null
@@ -312,6 +313,7 @@ export type Database = {
           id?: string
           location?: string | null
           price_from?: number | null
+          service_types?: string[]
           specialty?: string | null
           stripe_account_id?: string | null
           tagline?: string | null
@@ -328,6 +330,7 @@ export type Database = {
           id?: string
           location?: string | null
           price_from?: number | null
+          service_types?: string[]
           specialty?: string | null
           stripe_account_id?: string | null
           tagline?: string | null

@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import { useMergedSearchParams } from "@/hooks/useMergedSearchParams";
+import { SERVICE_TYPES, getServiceLabel, isServiceSlug } from "@/lib/services";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -27,6 +28,7 @@ type SortKey = "best" | "price_asc" | "experience";
 const DEFAULTS = {
   ville: "",
   cuisine: "",
+  service: "",
   budget_max: "",
   experience_min: "",
   verified: "",
@@ -41,6 +43,7 @@ interface ChefData {
   location: string | null;
   price_from: number | null;
   cuisine_types: string[] | null;
+  service_types?: string[] | null;
   years_experience: number | null;
   verified_at: string | null;
   profile?: {
@@ -59,6 +62,7 @@ const ChefDiscovery = () => {
 
   const locationFilter = searchParams.get("ville") ?? "";
   const cuisineFilter = searchParams.get("cuisine") ?? "";
+  const serviceFilter = searchParams.get("service") ?? "";
   const budgetMax = searchParams.get("budget_max") ?? "";
   const experienceMin = searchParams.get("experience_min") ?? "";
   const verifiedOnly = searchParams.get("verified") === "1";
@@ -66,7 +70,7 @@ const ChefDiscovery = () => {
   const sort = (searchParams.get("tri") as SortKey) || "best";
 
   const [showFilters, setShowFilters] = useState<boolean>(
-    () => Boolean(locationFilter || cuisineFilter || budgetMax || experienceMin || verifiedOnly || noteMin)
+    () => Boolean(locationFilter || cuisineFilter || serviceFilter || budgetMax || experienceMin || verifiedOnly || noteMin)
   );
 
   const heroFade = useScrollFadeIn(0.05);
@@ -78,10 +82,11 @@ const ChefDiscovery = () => {
       setLoading(true);
       let query = supabase
         .from("chef_profiles")
-        .select("id, user_id, location, tagline, travel_radius_km, years_experience, training, cuisine_types, verified_at, created_at, updated_at, price_from, specialty");
+        .select("id, user_id, location, tagline, travel_radius_km, years_experience, training, cuisine_types, service_types, verified_at, created_at, updated_at, price_from, specialty");
 
       if (locationFilter) query = query.ilike("location", `%${locationFilter}%`);
       if (cuisineFilter) query = query.contains("cuisine_types", [cuisineFilter]);
+      if (serviceFilter && isServiceSlug(serviceFilter)) query = query.contains("service_types", [serviceFilter]);
       if (budgetMax) query = query.lte("price_from", Number(budgetMax));
       if (experienceMin) query = query.gte("years_experience", Number(experienceMin));
       if (verifiedOnly) query = query.not("verified_at", "is", null);
@@ -120,7 +125,7 @@ const ChefDiscovery = () => {
       if (!cancelled) setLoading(false);
     })();
     return () => { cancelled = true; };
-  }, [locationFilter, cuisineFilter, budgetMax, experienceMin, verifiedOnly]);
+  }, [locationFilter, cuisineFilter, serviceFilter, budgetMax, experienceMin, verifiedOnly]);
 
   const processedChefs = useMemo(() => {
     let list = chefs;
@@ -169,11 +174,12 @@ const ChefDiscovery = () => {
   }, [chefs, noteMin, searchQuery, sort]);
 
   const hasActiveFilters = Boolean(
-    locationFilter || cuisineFilter || budgetMax || experienceMin || verifiedOnly || noteMin
+    locationFilter || cuisineFilter || serviceFilter || budgetMax || experienceMin || verifiedOnly || noteMin
   );
 
   const activeChips: { label: string; onRemove: () => void }[] = [];
   if (locationFilter) activeChips.push({ label: `Ville : ${locationFilter}`, onRemove: () => patch({ ville: "" }) });
+  if (serviceFilter) activeChips.push({ label: `Prestation : ${getServiceLabel(serviceFilter)}`, onRemove: () => patch({ service: "" }) });
   if (cuisineFilter) activeChips.push({ label: `Cuisine : ${cuisineFilter}`, onRemove: () => patch({ cuisine: "" }) });
   if (budgetMax) activeChips.push({ label: `Budget ≤ ${budgetMax}€/pers.`, onRemove: () => patch({ budget_max: "" }) });
   if (experienceMin) activeChips.push({ label: `Expérience ≥ ${experienceMin} ans`, onRemove: () => patch({ experience_min: "" }) });
@@ -181,7 +187,7 @@ const ChefDiscovery = () => {
   if (noteMin) activeChips.push({ label: `Note ≥ ${noteMin}★`, onRemove: () => patch({ note_min: "" }) });
 
   const resetAll = () => patch({
-    ville: "", cuisine: "", budget_max: "", experience_min: "", verified: "", note_min: "",
+    ville: "", cuisine: "", service: "", budget_max: "", experience_min: "", verified: "", note_min: "",
   });
 
   return (
@@ -239,8 +245,15 @@ const ChefDiscovery = () => {
                       {locations.map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}
                     </SelectContent>
                   </Select>
+                  <Select value={serviceFilter || "__all"} onValueChange={(v) => patch({ service: v === "__all" ? "" : v })}>
+                    <SelectTrigger className="bg-background border-border rounded-xl h-11"><SelectValue placeholder="🍽️ Type de prestation" /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="__all">Toutes les prestations</SelectItem>
+                      {SERVICE_TYPES.map(s => <SelectItem key={s.slug} value={s.slug}>{s.label}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
                   <Select value={cuisineFilter || "__all"} onValueChange={(v) => patch({ cuisine: v === "__all" ? "" : v })}>
-                    <SelectTrigger className="bg-background border-border rounded-xl h-11"><SelectValue placeholder="🍽️ Cuisine" /></SelectTrigger>
+                    <SelectTrigger className="bg-background border-border rounded-xl h-11"><SelectValue placeholder="🍳 Cuisine" /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="__all">Toutes les cuisines</SelectItem>
                       {cuisineTypes.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
