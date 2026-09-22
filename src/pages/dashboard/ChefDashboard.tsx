@@ -13,7 +13,7 @@ import ChatPanel from "@/components/ChatPanel";
 import ChefMenuManager from "@/components/dashboard/ChefMenuManager";
 import ImageUploadButton from "@/components/upload/ImageUploadButton";
 import ChefPayoutSetup from "@/components/dashboard/ChefPayoutSetup";
-import { SERVICE_TYPES } from "@/lib/services";
+import { SERVICE_TYPES, EVENT_TYPES, DIETARY_OPTIONS, EXTRA_SERVICES } from "@/lib/services";
 
 
 const sb = supabase as any;

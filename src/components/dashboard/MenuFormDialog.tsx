@@ -62,6 +62,7 @@ const emptyForm = () => ({
   title: "",
   price_per_person: "",
   min_guests: "",
+  max_guests: "",
   description: "",
   cover: null as PhotoState | null,
   status: "draft" as Status,
@@ -72,7 +73,7 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
   const { user } = useAuth();
   const { toast } = useToast();
   const [form, setForm] = useState(emptyForm());
-  const [errors, setErrors] = useState<{ title?: string; price?: string; min?: string }>({});
+  const [errors, setErrors] = useState<{ title?: string; price?: string; min?: string; max?: string }>({});
   const [expandedCats, setExpandedCats] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -116,6 +117,7 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
         title: menu?.title || "",
         price_per_person: menu?.price_per_person?.toString() || "",
         min_guests: menu?.min_guests?.toString() || "",
+        max_guests: menu?.max_guests?.toString() || "",
         description: menu?.description || "",
         cover: menu?.cover_photo_url ? { url: menu.cover_photo_url } : null,
         status: menu?.is_published ? "published" : "draft",
@@ -200,6 +202,12 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
     if (!form.title.trim()) e.title = "Le titre est obligatoire.";
     if (!form.price_per_person || isNaN(parseFloat(form.price_per_person)) || parseFloat(form.price_per_person) < 0) e.price = "Prix obligatoire.";
     if (!form.min_guests || isNaN(parseInt(form.min_guests)) || parseInt(form.min_guests) < 1) e.min = "Nombre minimum obligatoire.";
+    if (form.max_guests) {
+      const max = parseInt(form.max_guests);
+      const min = parseInt(form.min_guests);
+      if (isNaN(max) || max < 1) e.max = "Nombre maximum invalide.";
+      else if (!isNaN(min) && max < min) e.max = "Doit être supérieur ou égal au minimum.";
+    }
     setErrors(e);
 
     let itemsOk = true;
@@ -242,6 +250,7 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
         description: form.description.trim() || null,
         price_per_person: parseFloat(form.price_per_person),
         min_guests: parseInt(form.min_guests),
+        max_guests: form.max_guests ? parseInt(form.max_guests) : null,
         cover_photo_url: coverUrl,
         is_published: form.status === "published",
       };
@@ -347,6 +356,11 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
                     <Label>Nombre minimum de personnes *</Label>
                     <Input type="number" min="1" step="1" value={form.min_guests} onChange={e => setForm(f => ({ ...f, min_guests: e.target.value }))} placeholder="2" aria-invalid={!!errors.min} />
                     {errors.min && <p className="text-xs text-destructive">{errors.min}</p>}
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Nombre maximum de personnes</Label>
+                    <Input type="number" min="1" step="1" value={form.max_guests} onChange={e => setForm(f => ({ ...f, max_guests: e.target.value }))} placeholder="12" aria-invalid={!!errors.max} />
+                    {errors.max ? <p className="text-xs text-destructive">{errors.max}</p> : <p className="text-xs text-muted-foreground">Optionnel — laissez vide si aucune limite.</p>}
                   </div>
                   <div className="space-y-1.5 sm:col-span-2">
                     <Label>Description du menu</Label>
