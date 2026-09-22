@@ -15,6 +15,13 @@
       "when": 1790101569762,
       "tag": "0001_add_chef_service_types",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790106579219,
+      "tag": "0002_add_chef_profile_taxonomies_and_menu_max_guests",
+      "breakpoints": true
     }
   ]
 }
