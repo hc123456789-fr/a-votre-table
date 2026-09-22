@@ -62,7 +62,7 @@ const HomeSearchBar = () => {
               htmlFor="home-search-service"
               className="block text-xs font-semibold text-muted-foreground mb-1.5 uppercase tracking-wide"
             >
-              Type de prestation
+              PRESTATION
             </label>
             <div className="relative">
               <Utensils
