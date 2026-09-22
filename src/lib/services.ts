@@ -27,3 +27,53 @@ export const getServiceLabel = (slug: string): string =>
 
 export const isServiceSlug = (value: string): boolean =>
   SERVICE_TYPES.some((s) => s.slug === value);
+
+/**
+ * Taxonomies multi-valeurs du profil chef.
+ * Source unique : ajouter une entrée la rend disponible dans l'espace chef
+ * et (à terme) dans les filtres avancés /chefs.
+ * `slug` est la valeur stockée en base.
+ */
+export interface TaxonomyOption {
+  slug: string;
+  label: string;
+}
+
+export const EVENT_TYPES: TaxonomyOption[] = [
+  { slug: "diner-prive", label: "Dîner privé" },
+  { slug: "dejeuner", label: "Déjeuner" },
+  { slug: "anniversaire", label: "Anniversaire" },
+  { slug: "mariage", label: "Mariage" },
+  { slug: "evenement-entreprise", label: "Événement d'entreprise" },
+  { slug: "cocktail", label: "Cocktail" },
+  { slug: "evjf-evg", label: "EVJF / EVG" },
+  { slug: "team-building", label: "Team building" },
+  { slug: "reception", label: "Réception" },
+];
+
+export const DIETARY_OPTIONS: TaxonomyOption[] = [
+  { slug: "vegetarien", label: "Végétarien" },
+  { slug: "vegan", label: "Vegan" },
+  { slug: "sans-gluten", label: "Sans gluten" },
+  { slug: "casher", label: "Casher" },
+  { slug: "halal", label: "Halal" },
+  { slug: "sans-lactose", label: "Sans lactose" },
+];
+
+export const EXTRA_SERVICES: TaxonomyOption[] = [
+  { slug: "service-a-table", label: "Service à table" },
+  { slug: "maitre-hotel", label: "Maître d'hôtel" },
+  { slug: "sommelier", label: "Sommelier" },
+  { slug: "barman", label: "Barman" },
+  { slug: "cocktail", label: "Cocktail" },
+  { slug: "patisserie", label: "Pâtisserie" },
+  { slug: "location-vaisselle", label: "Location de vaisselle" },
+  { slug: "courses-incluses", label: "Courses incluses" },
+];
+
+const labelFrom = (list: TaxonomyOption[], slug: string) =>
+  list.find((o) => o.slug === slug)?.label ?? slug;
+
+export const getEventTypeLabel = (slug: string) => labelFrom(EVENT_TYPES, slug);
+export const getDietaryLabel = (slug: string) => labelFrom(DIETARY_OPTIONS, slug);
+export const getExtraServiceLabel = (slug: string) => labelFrom(EXTRA_SERVICES, slug);
