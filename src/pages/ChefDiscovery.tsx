@@ -241,8 +241,15 @@ const ChefDiscovery = () => {
                       {locations.map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}
                     </SelectContent>
                   </Select>
+                  <Select value={serviceFilter || "__all"} onValueChange={(v) => patch({ service: v === "__all" ? "" : v })}>
+                    <SelectTrigger className="bg-background border-border rounded-xl h-11"><SelectValue placeholder="🍽️ Type de prestation" /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="__all">Toutes les prestations</SelectItem>
+                      {SERVICE_TYPES.map(s => <SelectItem key={s.slug} value={s.slug}>{s.label}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
                   <Select value={cuisineFilter || "__all"} onValueChange={(v) => patch({ cuisine: v === "__all" ? "" : v })}>
-                    <SelectTrigger className="bg-background border-border rounded-xl h-11"><SelectValue placeholder="🍽️ Cuisine" /></SelectTrigger>
+                    <SelectTrigger className="bg-background border-border rounded-xl h-11"><SelectValue placeholder="🍳 Cuisine" /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="__all">Toutes les cuisines</SelectItem>
                       {cuisineTypes.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
