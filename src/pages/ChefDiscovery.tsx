@@ -122,7 +122,7 @@ const ChefDiscovery = () => {
       if (!cancelled) setLoading(false);
     })();
     return () => { cancelled = true; };
-  }, [locationFilter, cuisineFilter, budgetMax, experienceMin, verifiedOnly]);
+  }, [locationFilter, cuisineFilter, serviceFilter, budgetMax, experienceMin, verifiedOnly]);
 
   const processedChefs = useMemo(() => {
     let list = chefs;
