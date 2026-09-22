@@ -13,13 +13,13 @@ export const SERVICE_TYPES: ServiceType[] = [
   { slug: "chef-a-domicile", label: "Chef à domicile" },
   { slug: "chef-a-demeure", label: "Chef à demeure" },
   { slug: "traiteur", label: "Traiteur" },
-  { slug: "patissier", label: "Pâtissier" },
-  { slug: "batch-cooking", label: "Batch cooking" },
-  { slug: "cours-de-cuisine", label: "Cours de cuisine" },
-  { slug: "chef-evenementiel", label: "Chef événementiel" },
-  { slug: "hote-professionnel", label: "Hôte professionnel" },
-  { slug: "barman", label: "Barman" },
   { slug: "catering", label: "Catering" },
+  { slug: "chef-evenementiel", label: "Chef événementiel" },
+  { slug: "patissier", label: "Pâtissier" },
+  { slug: "barman", label: "Barman" },
+  { slug: "cours-de-cuisine", label: "Cours de cuisine" },
+  { slug: "batch-cooking", label: "Batch cooking" },
+  { slug: "hote-professionnel", label: "Maître d'hôtel" },
 ];
 
 export const getServiceLabel = (slug: string): string =>
