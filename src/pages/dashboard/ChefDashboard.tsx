@@ -48,7 +48,7 @@ const ChefDashboard = () => {
 
   const [editProfile, setEditProfile] = useState({
     tagline: "", specialty: "", location: "", price_from: "", training: "",
-    travel_radius_km: 20, cuisine_types: "",
+    travel_radius_km: 20, cuisine_types: "", service_types: [] as string[],
   });
   const [editBio, setEditBio] = useState("");
 
@@ -59,7 +59,7 @@ const ChefDashboard = () => {
   const fetchAll = async () => {
     const [bookingRes, chefRes, jobRes] = await Promise.all([
       sb.from("bookings").select("*").eq("chef_id", user!.id).order("event_date", { ascending: false }),
-      supabase.from("chef_profiles").select("id, user_id, location, tagline, travel_radius_km, years_experience, training, cuisine_types, verified_at, created_at, updated_at, price_from, specialty").eq("user_id", user!.id).single(),
+      supabase.from("chef_profiles").select("id, user_id, location, tagline, travel_radius_km, years_experience, training, cuisine_types, service_types, verified_at, created_at, updated_at, price_from, specialty").eq("user_id", user!.id).single(),
       sb.from("job_postings").select("*").eq("chef_id", user!.id).order("event_date", { ascending: false }),
     ]);
     setBookings(bookingRes.data || []);
@@ -96,6 +96,7 @@ const ChefDashboard = () => {
         training: chefRes.data.training || "",
         travel_radius_km: chefRes.data.travel_radius_km || 20,
         cuisine_types: (chefRes.data.cuisine_types || []).join(", "),
+        service_types: (chefRes.data as any).service_types || [],
       });
     }
     setEditBio(profile?.bio || "");
@@ -139,6 +140,7 @@ const ChefDashboard = () => {
         training: editProfile.training,
         travel_radius_km: editProfile.travel_radius_km,
         cuisine_types: editProfile.cuisine_types.split(",").map(s => s.trim()).filter(Boolean),
+        service_types: editProfile.service_types,
       }).eq("user_id", user!.id),
       supabase.from("profiles").update({ bio: editBio }).eq("user_id", user!.id),
     ]);
@@ -413,6 +415,31 @@ const ChefDashboard = () => {
                   <div className="space-y-2"><Label>Spécialité</Label><Input value={editProfile.specialty} onChange={e => setEditProfile(p => ({ ...p, specialty: e.target.value }))} /></div>
                   <div className="space-y-2"><Label>Ville</Label><Input value={editProfile.location} onChange={e => setEditProfile(p => ({ ...p, location: e.target.value }))} /></div>
                   <div className="space-y-2"><Label>Prix à partir de (€/pers.)</Label><Input type="number" value={editProfile.price_from} onChange={e => setEditProfile(p => ({ ...p, price_from: e.target.value }))} /></div>
+                </div>
+                <div className="space-y-2">
+                  <Label>Types de prestation proposés</Label>
+                  <div className="flex flex-wrap gap-2">
+                    {SERVICE_TYPES.map(s => {
+                      const active = editProfile.service_types.includes(s.slug);
+                      return (
+                        <button
+                          key={s.slug}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setEditProfile(p => ({
+                            ...p,
+                            service_types: active
+                              ? p.service_types.filter(v => v !== s.slug)
+                              : [...p.service_types, s.slug],
+                          }))}
+                          className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${active ? "bg-accent text-accent-foreground border-accent" : "bg-background text-muted-foreground border-border hover:text-foreground"}`}
+                        >
+                          {s.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="text-xs text-muted-foreground">Ces prestations déterminent votre visibilité dans la recherche de la page d'accueil.</p>
                 </div>
                 <div className="space-y-2"><Label>Types de cuisine (séparés par des virgules)</Label><Input value={editProfile.cuisine_types} onChange={e => setEditProfile(p => ({ ...p, cuisine_types: e.target.value }))} placeholder="Française, Italienne, Fusion..." /></div>
                 <div className="space-y-2"><Label>Formation</Label><Textarea value={editProfile.training} onChange={e => setEditProfile(p => ({ ...p, training: e.target.value }))} /></div>
