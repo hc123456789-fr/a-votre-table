@@ -8,6 +8,13 @@
       "when": 1789677710347,
       "tag": "0000_booking_payment_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790101569762,
+      "tag": "0001_add_chef_service_types",
+      "breakpoints": true
     }
   ]
 }
