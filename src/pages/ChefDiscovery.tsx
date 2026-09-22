@@ -43,6 +43,7 @@ interface ChefData {
   location: string | null;
   price_from: number | null;
   cuisine_types: string[] | null;
+  service_types?: string[] | null;
   years_experience: number | null;
   verified_at: string | null;
   profile?: {
@@ -61,6 +62,7 @@ const ChefDiscovery = () => {
 
   const locationFilter = searchParams.get("ville") ?? "";
   const cuisineFilter = searchParams.get("cuisine") ?? "";
+  const serviceFilter = searchParams.get("service") ?? "";
   const budgetMax = searchParams.get("budget_max") ?? "";
   const experienceMin = searchParams.get("experience_min") ?? "";
   const verifiedOnly = searchParams.get("verified") === "1";
@@ -68,7 +70,7 @@ const ChefDiscovery = () => {
   const sort = (searchParams.get("tri") as SortKey) || "best";
 
   const [showFilters, setShowFilters] = useState<boolean>(
-    () => Boolean(locationFilter || cuisineFilter || budgetMax || experienceMin || verifiedOnly || noteMin)
+    () => Boolean(locationFilter || cuisineFilter || serviceFilter || budgetMax || experienceMin || verifiedOnly || noteMin)
   );
 
   const heroFade = useScrollFadeIn(0.05);
@@ -80,10 +82,11 @@ const ChefDiscovery = () => {
       setLoading(true);
       let query = supabase
         .from("chef_profiles")
-        .select("id, user_id, location, tagline, travel_radius_km, years_experience, training, cuisine_types, verified_at, created_at, updated_at, price_from, specialty");
+        .select("id, user_id, location, tagline, travel_radius_km, years_experience, training, cuisine_types, service_types, verified_at, created_at, updated_at, price_from, specialty");
 
       if (locationFilter) query = query.ilike("location", `%${locationFilter}%`);
       if (cuisineFilter) query = query.contains("cuisine_types", [cuisineFilter]);
+      if (serviceFilter && isServiceSlug(serviceFilter)) query = query.contains("service_types", [serviceFilter]);
       if (budgetMax) query = query.lte("price_from", Number(budgetMax));
       if (experienceMin) query = query.gte("years_experience", Number(experienceMin));
       if (verifiedOnly) query = query.not("verified_at", "is", null);
