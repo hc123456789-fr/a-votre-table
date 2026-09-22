@@ -171,11 +171,12 @@ const ChefDiscovery = () => {
   }, [chefs, noteMin, searchQuery, sort]);
 
   const hasActiveFilters = Boolean(
-    locationFilter || cuisineFilter || budgetMax || experienceMin || verifiedOnly || noteMin
+    locationFilter || cuisineFilter || serviceFilter || budgetMax || experienceMin || verifiedOnly || noteMin
   );
 
   const activeChips: { label: string; onRemove: () => void }[] = [];
   if (locationFilter) activeChips.push({ label: `Ville : ${locationFilter}`, onRemove: () => patch({ ville: "" }) });
+  if (serviceFilter) activeChips.push({ label: `Prestation : ${getServiceLabel(serviceFilter)}`, onRemove: () => patch({ service: "" }) });
   if (cuisineFilter) activeChips.push({ label: `Cuisine : ${cuisineFilter}`, onRemove: () => patch({ cuisine: "" }) });
   if (budgetMax) activeChips.push({ label: `Budget ≤ ${budgetMax}€/pers.`, onRemove: () => patch({ budget_max: "" }) });
   if (experienceMin) activeChips.push({ label: `Expérience ≥ ${experienceMin} ans`, onRemove: () => patch({ experience_min: "" }) });
@@ -183,7 +184,7 @@ const ChefDiscovery = () => {
   if (noteMin) activeChips.push({ label: `Note ≥ ${noteMin}★`, onRemove: () => patch({ note_min: "" }) });
 
   const resetAll = () => patch({
-    ville: "", cuisine: "", budget_max: "", experience_min: "", verified: "", note_min: "",
+    ville: "", cuisine: "", service: "", budget_max: "", experience_min: "", verified: "", note_min: "",
   });
 
   return (
