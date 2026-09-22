@@ -1,35 +1,25 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { MapPin, Utensils, Search } from "lucide-react";
+import { SERVICE_TYPES } from "@/lib/services";
 
 /**
  * Home search bar.
  * Only exposes fields that ChefDiscovery actually applies as filters
- * (ville → locationFilter, cuisine → cuisineFilter) so users are never
+ * (ville → locationFilter, service → serviceFilter) so users are never
  * shown criteria that would be silently ignored.
  */
-const cuisineOptions = [
-  "Française",
-  "Italienne",
-  "Japonaise",
-  "Méditerranéenne",
-  "Fusion",
-  "Asiatique",
-  "Nordique",
-  "Végétarienne",
-  "Moyen-Orient",
-];
 
 const HomeSearchBar = () => {
   const navigate = useNavigate();
   const [ville, setVille] = useState("");
-  const [cuisine, setCuisine] = useState("");
+  const [service, setService] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const params = new URLSearchParams();
     if (ville.trim()) params.set("ville", ville.trim());
-    if (cuisine) params.set("cuisine", cuisine);
+    if (service) params.set("service", service);
     const qs = params.toString();
     navigate(qs ? `/chefs?${qs}` : "/chefs");
   };
@@ -69,10 +59,10 @@ const HomeSearchBar = () => {
 
           <div className="min-w-0">
             <label
-              htmlFor="home-search-cuisine"
+              htmlFor="home-search-service"
               className="block text-xs font-semibold text-muted-foreground mb-1.5 uppercase tracking-wide"
             >
-              Type de cuisine
+              Type de prestation
             </label>
             <div className="relative">
               <Utensils
@@ -81,15 +71,15 @@ const HomeSearchBar = () => {
                 aria-hidden="true"
               />
               <select
-                id="home-search-cuisine"
-                value={cuisine}
-                onChange={(e) => setCuisine(e.target.value)}
+                id="home-search-service"
+                value={service}
+                onChange={(e) => setService(e.target.value)}
                 className="w-full h-12 pl-9 pr-3 rounded-xl bg-background border border-border text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-accent appearance-none"
               >
-                <option value="">Toutes les cuisines</option>
-                {cuisineOptions.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
+                <option value="">Toutes les prestations</option>
+                {SERVICE_TYPES.map((s) => (
+                  <option key={s.slug} value={s.slug}>
+                    {s.label}
                   </option>
                 ))}
               </select>
