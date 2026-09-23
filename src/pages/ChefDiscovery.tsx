@@ -1,16 +1,26 @@
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
+import { format, parseISO } from "date-fns";
+import { fr } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 const sb = supabase as any;
-import { Star, MapPin, ArrowRight, Search, SlidersHorizontal, X, ChefHat, BadgeCheck } from "lucide-react";
+import { Star, MapPin, ArrowRight, Search, SlidersHorizontal, X, ChefHat, BadgeCheck, CalendarIcon, Users, CalendarCheck, CalendarClock } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from "@/components/ui/sheet";
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import { useMergedSearchParams } from "@/hooks/useMergedSearchParams";
-import { SERVICE_TYPES, getServiceLabel, isServiceSlug } from "@/lib/services";
+import { useIsMobile } from "@/hooks/use-mobile";
+import {
+  SERVICE_TYPES, getServiceLabel, isServiceSlug,
+  EVENT_TYPES, DIETARY_OPTIONS, EXTRA_SERVICES, TaxonomyOption,
+  getEventTypeLabel, getDietaryLabel, getExtraServiceLabel,
+} from "@/lib/services";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -33,8 +43,16 @@ const DEFAULTS = {
   experience_min: "",
   verified: "",
   note_min: "",
+  date: "",
+  convives: "",
+  evenement: "",
+  regimes: "",
+  services_sup: "",
   tri: "best",
 };
+
+const splitList = (v: string, allowed: TaxonomyOption[]) =>
+  v ? v.split(",").filter((s) => allowed.some((o) => o.slug === s)) : [];
 
 interface ChefData {
   user_id: string;
@@ -46,6 +64,7 @@ interface ChefData {
   service_types?: string[] | null;
   years_experience: number | null;
   verified_at: string | null;
+  availability?: "confirmed" | "unknown";
   profile?: {
     full_name: string | null;
     avatar_url: string | null;
@@ -56,9 +75,11 @@ interface ChefData {
 
 const ChefDiscovery = () => {
   const { searchParams, patch } = useMergedSearchParams(DEFAULTS);
+  const isMobile = useIsMobile();
   const [chefs, setChefs] = useState<ChefData[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
+  const [advancedOpen, setAdvancedOpen] = useState(false);
 
   const locationFilter = searchParams.get("ville") ?? "";
   const cuisineFilter = searchParams.get("cuisine") ?? "";
@@ -68,9 +89,25 @@ const ChefDiscovery = () => {
   const verifiedOnly = searchParams.get("verified") === "1";
   const noteMin = searchParams.get("note_min") ?? "";
   const sort = (searchParams.get("tri") as SortKey) || "best";
+  const rawDate = searchParams.get("date") ?? "";
+  const dateFilter = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : "";
+  const rawGuests = searchParams.get("convives") ?? "";
+  const guests = /^\d+$/.test(rawGuests) && Number(rawGuests) > 0 ? rawGuests : "";
+  const eventParam = searchParams.get("evenement") ?? "";
+  const dietParam = searchParams.get("regimes") ?? "";
+  const extrasParam = searchParams.get("services_sup") ?? "";
+  const eventFilter = useMemo(() => splitList(eventParam, EVENT_TYPES), [eventParam]);
+  const dietFilter = useMemo(() => splitList(dietParam, DIETARY_OPTIONS), [dietParam]);
+  const extrasFilter = useMemo(() => splitList(extrasParam, EXTRA_SERVICES), [extrasParam]);
+  const advancedCount = eventFilter.length + dietFilter.length + extrasFilter.length;
+
+  const toggleIn = (key: string, current: string[], slug: string) => {
+    const next = current.includes(slug) ? current.filter((s) => s !== slug) : [...current, slug];
+    patch({ [key]: next.join(",") });
+  };
 
   const [showFilters, setShowFilters] = useState<boolean>(
-    () => Boolean(locationFilter || cuisineFilter || serviceFilter || budgetMax || experienceMin || verifiedOnly || noteMin)
+    () => Boolean(locationFilter || cuisineFilter || serviceFilter || budgetMax || experienceMin || verifiedOnly || noteMin || dateFilter || guests)
   );
 
   const heroFade = useScrollFadeIn(0.05);
@@ -80,9 +117,9 @@ const ChefDiscovery = () => {
     let cancelled = false;
     (async () => {
       setLoading(true);
-      let query = supabase
+      let query = sb
         .from("chef_profiles")
-        .select("id, user_id, location, tagline, travel_radius_km, years_experience, training, cuisine_types, service_types, verified_at, created_at, updated_at, price_from, specialty");
+        .select("id, user_id, location, tagline, travel_radius_km, years_experience, training, cuisine_types, service_types, event_types, dietary_options, extra_services, verified_at, created_at, updated_at, price_from, specialty");
 
       if (locationFilter) query = query.ilike("location", `%${locationFilter}%`);
       if (cuisineFilter) query = query.contains("cuisine_types", [cuisineFilter]);
@@ -90,42 +127,70 @@ const ChefDiscovery = () => {
       if (budgetMax) query = query.lte("price_from", Number(budgetMax));
       if (experienceMin) query = query.gte("years_experience", Number(experienceMin));
       if (verifiedOnly) query = query.not("verified_at", "is", null);
+      // Filtres avancés : n'excluent que lorsqu'ils sont activés
+      if (eventFilter.length) query = query.contains("event_types", eventFilter);
+      if (dietFilter.length) query = query.contains("dietary_options", dietFilter);
+      if (extrasFilter.length) query = query.contains("extra_services", extrasFilter);
 
       const { data: chefProfiles } = await query;
       if (cancelled) return;
 
-      if (chefProfiles) {
-        const enriched = await Promise.all(
-          chefProfiles.map(async (chef) => {
-            const { data: profile } = await supabase
-              .from("profiles")
-              .select("full_name, avatar_url")
-              .eq("user_id", chef.user_id)
-              .single();
+      let list: ChefData[] = chefProfiles || [];
+      const ids = list.map((c) => c.user_id);
 
-            const { data: reviews } = await sb
-              .from("reviews")
-              .select("rating")
-              .eq("reviewee_id", chef.user_id);
-
-            const avg = reviews?.length
-              ? reviews.reduce((sum: number, r: any) => sum + r.rating, 0) / reviews.length
-              : 0;
-
-            return {
-              ...chef,
-              profile: profile || undefined,
-              avg_rating: avg,
-              review_count: reviews?.length || 0,
-            };
-          })
+      // Convives : au moins un menu publié compatible (max_guests NULL = non renseigné)
+      if (guests && ids.length) {
+        const n = Number(guests);
+        const { data: menus } = await sb
+          .from("menus")
+          .select("chef_id, min_guests, max_guests")
+          .eq("is_published", true)
+          .in("chef_id", ids);
+        const ok = new Set<string>(
+          (menus || [])
+            .filter((m: any) => (m.min_guests == null || m.min_guests <= n) && (m.max_guests == null || m.max_guests >= n))
+            .map((m: any) => m.chef_id)
         );
-        if (!cancelled) setChefs(enriched);
+        list = list.filter((c) => ok.has(c.user_id));
       }
-      if (!cancelled) setLoading(false);
+
+      // Date : indisponible explicite → exclu ; disponible → prioritaire ; sinon « à confirmer »
+      if (dateFilter && list.length) {
+        const { data: avail } = await sb
+          .from("chef_availability")
+          .select("chef_id, available")
+          .eq("date", dateFilter)
+          .in("chef_id", list.map((c) => c.user_id));
+        const map = new Map<string, boolean>((avail || []).map((a: any) => [a.chef_id, a.available]));
+        list = list
+          .filter((c) => map.get(c.user_id) !== false)
+          .map((c) => ({ ...c, availability: map.get(c.user_id) === true ? "confirmed" : "unknown" }));
+      }
+
+      const enriched = await Promise.all(
+        list.map(async (chef) => {
+          const { data: profile } = await supabase
+            .from("profiles")
+            .select("full_name, avatar_url")
+            .eq("user_id", chef.user_id)
+            .maybeSingle();
+          const { data: reviews } = await sb
+            .from("reviews")
+            .select("rating")
+            .eq("reviewee_id", chef.user_id);
+          const avg = reviews?.length
+            ? reviews.reduce((sum: number, r: any) => sum + r.rating, 0) / reviews.length
+            : 0;
+          return { ...chef, profile: profile || undefined, avg_rating: avg, review_count: reviews?.length || 0 };
+        })
+      );
+      if (!cancelled) {
+        setChefs(enriched);
+        setLoading(false);
+      }
     })();
     return () => { cancelled = true; };
-  }, [locationFilter, cuisineFilter, serviceFilter, budgetMax, experienceMin, verifiedOnly]);
+  }, [locationFilter, cuisineFilter, serviceFilter, budgetMax, experienceMin, verifiedOnly, dateFilter, guests, eventParam, dietParam, extrasParam]);
 
   const processedChefs = useMemo(() => {
     let list = chefs;
@@ -144,21 +209,25 @@ const ChefDiscovery = () => {
     }
 
     const sorted = [...list];
+    const availRank = (c: ChefData) => (c.availability === "confirmed" ? 1 : 0);
     if (sort === "price_asc") {
       sorted.sort((a, b) => {
         const ap = a.price_from == null ? Infinity : Number(a.price_from);
         const bp = b.price_from == null ? Infinity : Number(b.price_from);
+        if (dateFilter && availRank(a) !== availRank(b)) return availRank(b) - availRank(a);
         return ap - bp;
       });
     } else if (sort === "experience") {
       sorted.sort((a, b) => {
         const ae = a.years_experience == null ? -1 : a.years_experience;
         const be = b.years_experience == null ? -1 : b.years_experience;
+        if (dateFilter && availRank(a) !== availRank(b)) return availRank(b) - availRank(a);
         return be - ae;
       });
     } else {
       // best: verified first, review_count desc, avg_rating desc, nulls last
       sorted.sort((a, b) => {
+        if (dateFilter && availRank(a) !== availRank(b)) return availRank(b) - availRank(a);
         const av = a.verified_at ? 1 : 0;
         const bv = b.verified_at ? 1 : 0;
         if (av !== bv) return bv - av;
@@ -171,10 +240,11 @@ const ChefDiscovery = () => {
       });
     }
     return sorted;
-  }, [chefs, noteMin, searchQuery, sort]);
+  }, [chefs, noteMin, searchQuery, sort, dateFilter]);
 
   const hasActiveFilters = Boolean(
-    locationFilter || cuisineFilter || serviceFilter || budgetMax || experienceMin || verifiedOnly || noteMin
+    locationFilter || cuisineFilter || serviceFilter || budgetMax || experienceMin || verifiedOnly || noteMin ||
+    dateFilter || guests || advancedCount > 0
   );
 
   const activeChips: { label: string; onRemove: () => void }[] = [];
@@ -184,10 +254,16 @@ const ChefDiscovery = () => {
   if (budgetMax) activeChips.push({ label: `Budget ≤ ${budgetMax}€/pers.`, onRemove: () => patch({ budget_max: "" }) });
   if (experienceMin) activeChips.push({ label: `Expérience ≥ ${experienceMin} ans`, onRemove: () => patch({ experience_min: "" }) });
   if (verifiedOnly) activeChips.push({ label: "Vérifiés uniquement", onRemove: () => patch({ verified: "" }) });
+  if (dateFilter) activeChips.push({ label: `Date : ${format(parseISO(dateFilter), "d MMM yyyy", { locale: fr })}`, onRemove: () => patch({ date: "" }) });
+  if (guests) activeChips.push({ label: `${guests} convive${Number(guests) > 1 ? "s" : ""}`, onRemove: () => patch({ convives: "" }) });
+  eventFilter.forEach((s) => activeChips.push({ label: getEventTypeLabel(s), onRemove: () => toggleIn("evenement", eventFilter, s) }));
+  dietFilter.forEach((s) => activeChips.push({ label: getDietaryLabel(s), onRemove: () => toggleIn("regimes", dietFilter, s) }));
+  extrasFilter.forEach((s) => activeChips.push({ label: getExtraServiceLabel(s), onRemove: () => toggleIn("services_sup", extrasFilter, s) }));
   if (noteMin) activeChips.push({ label: `Note ≥ ${noteMin}★`, onRemove: () => patch({ note_min: "" }) });
 
   const resetAll = () => patch({
     ville: "", cuisine: "", service: "", budget_max: "", experience_min: "", verified: "", note_min: "",
+    date: "", convives: "", evenement: "", regimes: "", services_sup: "",
   });
 
   return (
@@ -230,7 +306,7 @@ const ChefDiscovery = () => {
                   size="icon"
                   className={`h-12 w-12 rounded-xl border-border transition-colors ${showFilters ? "bg-accent text-accent-foreground border-accent" : "bg-background"}`}
                   onClick={() => setShowFilters(!showFilters)}
-                  aria-label="Filtres avancés"
+                  aria-label="Afficher les filtres"
                 >
                   <SlidersHorizontal size={18} />
                 </Button>
@@ -238,6 +314,38 @@ const ChefDiscovery = () => {
 
               {showFilters && (
                 <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 animate-fade-in">
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button variant="outline" className={`h-11 justify-start rounded-xl border-border bg-background font-normal ${dateFilter ? "text-foreground" : "text-muted-foreground"}`}>
+                        <CalendarIcon size={16} className="mr-2" />
+                        {dateFilter ? format(parseISO(dateFilter), "d MMMM yyyy", { locale: fr }) : "Date de l'événement"}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        locale={fr}
+                        selected={dateFilter ? parseISO(dateFilter) : undefined}
+                        onSelect={(d) => patch({ date: d ? format(d, "yyyy-MM-dd") : "" })}
+                        disabled={(d) => d < new Date(new Date().setHours(0, 0, 0, 0))}
+                        initialFocus
+                        className="p-3 pointer-events-auto"
+                      />
+                    </PopoverContent>
+                  </Popover>
+                  <div className="relative">
+                    <Users size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                      type="number"
+                      min={1}
+                      inputMode="numeric"
+                      placeholder="Nombre de convives"
+                      aria-label="Nombre de convives"
+                      value={guests}
+                      onChange={(e) => patch({ convives: e.target.value.replace(/\D/g, "") })}
+                      className="pl-11 h-11 bg-background border-border rounded-xl"
+                    />
+                  </div>
                   <Select value={locationFilter || "__all"} onValueChange={(v) => patch({ ville: v === "__all" ? "" : v })}>
                     <SelectTrigger className="bg-background border-border rounded-xl h-11"><SelectValue placeholder="🏙️ Ville" /></SelectTrigger>
                     <SelectContent>
@@ -297,6 +405,16 @@ const ChefDiscovery = () => {
                       onCheckedChange={(v) => patch({ verified: v ? "1" : "" })}
                     />
                   </div>
+                  <Button
+                    variant="outline"
+                    onClick={() => setAdvancedOpen(true)}
+                    className="h-11 rounded-xl border-border bg-background justify-between font-normal"
+                  >
+                    <span className="flex items-center gap-2"><SlidersHorizontal size={16} /> Filtres avancés</span>
+                    {advancedCount > 0 && (
+                      <span className="px-2 py-0.5 rounded-full bg-accent text-accent-foreground text-xs font-semibold">{advancedCount}</span>
+                    )}
+                  </Button>
                 </div>
               )}
 
@@ -417,6 +535,17 @@ const ChefDiscovery = () => {
                       <p className="text-sm text-muted-foreground mt-0.5">
                         {chef.tagline || chef.specialty || "Chef à domicile"}
                       </p>
+                      {dateFilter && (
+                        chef.availability === "confirmed" ? (
+                          <div className="inline-flex items-center gap-1.5 mt-2.5 px-2.5 py-0.5 rounded-full bg-accent/10 text-accent text-xs font-medium">
+                            <CalendarCheck size={12} /> Disponible le {format(parseISO(dateFilter), "d MMM", { locale: fr })}
+                          </div>
+                        ) : (
+                          <div className="inline-flex items-center gap-1.5 mt-2.5 px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground text-xs font-medium">
+                            <CalendarClock size={12} /> Disponibilité à confirmer
+                          </div>
+                        )
+                      )}
                       {chef.location && (
                         <div className="flex items-center gap-1.5 mt-2.5 text-sm text-muted-foreground">
                           <MapPin size={13} strokeWidth={1.5} />
@@ -452,6 +581,55 @@ const ChefDiscovery = () => {
           </div>
         </div>
       </main>
+      <Sheet open={advancedOpen} onOpenChange={setAdvancedOpen}>
+        <SheetContent
+          side={isMobile ? "bottom" : "right"}
+          className={isMobile ? "h-[100dvh] overflow-y-auto" : "w-full sm:max-w-md overflow-y-auto"}
+        >
+          <SheetHeader>
+            <SheetTitle className="font-serif text-2xl">Filtres avancés</SheetTitle>
+          </SheetHeader>
+          <div className="mt-6 space-y-8">
+            {([
+              { key: "evenement", title: "Type d'événement", options: EVENT_TYPES, current: eventFilter },
+              { key: "regimes", title: "Régimes alimentaires", options: DIETARY_OPTIONS, current: dietFilter },
+              { key: "services_sup", title: "Services complémentaires", options: EXTRA_SERVICES, current: extrasFilter },
+            ] as const).map((group) => (
+              <section key={group.key}>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">{group.title}</h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.options.map((o) => {
+                    const active = group.current.includes(o.slug);
+                    return (
+                      <button
+                        key={o.slug}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => toggleIn(group.key, [...group.current], o.slug)}
+                        className={`px-3.5 py-1.5 rounded-full border text-sm transition-colors ${active ? "bg-accent text-accent-foreground border-accent" : "bg-background border-border text-foreground hover:border-accent"}`}
+                      >
+                        {o.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
+          </div>
+          <SheetFooter className="mt-8 flex-row gap-3 sm:justify-between">
+            <Button
+              variant="ghost"
+              onClick={() => patch({ evenement: "", regimes: "", services_sup: "" })}
+              disabled={advancedCount === 0}
+            >
+              Effacer
+            </Button>
+            <Button onClick={() => setAdvancedOpen(false)} className="flex-1 sm:flex-none">
+              {loading ? "Recherche…" : `Voir ${processedChefs.length} chef${processedChefs.length > 1 ? "s" : ""}`}
+            </Button>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
       <Footer />
     </div>
   );
