@@ -12,7 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from "@/components/ui/sheet";
+import AdvancedFiltersPanel, { ADVANCED_KEYS, EMPTY_ADVANCED, AdvancedValues } from "@/components/search/AdvancedFiltersPanel";
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import { useMergedSearchParams } from "@/hooks/useMergedSearchParams";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -106,9 +106,10 @@ const ChefDiscovery = () => {
     patch({ [key]: next.join(",") });
   };
 
-  const [showFilters, setShowFilters] = useState<boolean>(
-    () => Boolean(locationFilter || cuisineFilter || serviceFilter || budgetMax || experienceMin || verifiedOnly || noteMin || dateFilter || guests)
-  );
+  const [draftVille, setDraftVille] = useState(locationFilter);
+  const [draftService, setDraftService] = useState(serviceFilter);
+  useEffect(() => { setDraftVille(locationFilter); }, [locationFilter]);
+  useEffect(() => { setDraftService(serviceFilter); }, [serviceFilter]);
 
   const heroFade = useScrollFadeIn(0.05);
   const gridFade = useScrollFadeIn();
@@ -266,6 +267,16 @@ const ChefDiscovery = () => {
     date: "", convives: "", evenement: "", regimes: "", services_sup: "",
   });
 
+  const advancedValues = useMemo<AdvancedValues>(() => {
+    const v = { ...EMPTY_ADVANCED };
+    ADVANCED_KEYS.forEach((k) => { v[k] = searchParams.get(k) ?? ""; });
+    return v;
+  }, [searchParams]);
+  const advancedTotal = ADVANCED_KEYS.reduce(
+    (n, k) => n + (advancedValues[k] ? (["regimes", "evenement", "services_sup"].includes(k) ? advancedValues[k].split(",").length : 1) : 0), 0
+  );
+  const applyMain = () => patch({ ville: draftVille, service: draftService });
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -290,159 +301,64 @@ const ChefDiscovery = () => {
               </p>
             </div>
 
-            <div className="mt-10 max-w-2xl mx-auto">
-              <div className="flex gap-3">
-                <div className="relative flex-1">
-                  <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                  <Input
-                    placeholder="Un chef, une spécialité, une ville…"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-12 h-12 bg-background border-border rounded-xl text-foreground shadow-soft focus-visible:ring-accent"
-                  />
-                </div>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className={`h-12 w-12 rounded-xl border-border transition-colors ${showFilters ? "bg-accent text-accent-foreground border-accent" : "bg-background"}`}
-                  onClick={() => setShowFilters(!showFilters)}
-                  aria-label="Afficher les filtres"
-                >
-                  <SlidersHorizontal size={18} />
-                </Button>
-              </div>
-
-              {showFilters && (
-                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 animate-fade-in">
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <Button variant="outline" className={`h-11 justify-start rounded-xl border-border bg-background font-normal ${dateFilter ? "text-foreground" : "text-muted-foreground"}`}>
-                        <CalendarIcon size={16} className="mr-2" />
-                        {dateFilter ? format(parseISO(dateFilter), "d MMMM yyyy", { locale: fr }) : "Date de l'événement"}
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        locale={fr}
-                        selected={dateFilter ? parseISO(dateFilter) : undefined}
-                        onSelect={(d) => patch({ date: d ? format(d, "yyyy-MM-dd") : "" })}
-                        disabled={(d) => d < new Date(new Date().setHours(0, 0, 0, 0))}
-                        initialFocus
-                        className="p-3 pointer-events-auto"
-                      />
-                    </PopoverContent>
-                  </Popover>
-                  <div className="relative">
-                    <Users size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                    <Input
-                      type="number"
-                      min={1}
-                      inputMode="numeric"
-                      placeholder="Nombre de convives"
-                      aria-label="Nombre de convives"
-                      value={guests}
-                      onChange={(e) => patch({ convives: e.target.value.replace(/\D/g, "") })}
-                      className="pl-11 h-11 bg-background border-border rounded-xl"
-                    />
-                  </div>
-                  <Select value={locationFilter || "__all"} onValueChange={(v) => patch({ ville: v === "__all" ? "" : v })}>
-                    <SelectTrigger className="bg-background border-border rounded-xl h-11"><SelectValue placeholder="🏙️ Ville" /></SelectTrigger>
+            <div className="mt-10 max-w-3xl mx-auto">
+              <form
+                onSubmit={(e) => { e.preventDefault(); applyMain(); }}
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-0 p-2 bg-background rounded-3xl sm:rounded-full border border-border/60 shadow-soft transition-shadow hover:shadow-card"
+              >
+                <div className="flex-1 px-5 py-1.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-foreground">Ville</p>
+                  <Select value={draftVille || "__all"} onValueChange={(v) => setDraftVille(v === "__all" ? "" : v)}>
+                    <SelectTrigger aria-label="Ville" className="h-7 p-0 border-0 shadow-none focus:ring-0 bg-transparent text-sm text-muted-foreground data-[state=open]:text-foreground">
+                      <SelectValue placeholder="Toutes les villes" />
+                    </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="__all">Toutes les villes</SelectItem>
                       {locations.map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}
                     </SelectContent>
                   </Select>
-                  <Select value={serviceFilter || "__all"} onValueChange={(v) => patch({ service: v === "__all" ? "" : v })}>
-                    <SelectTrigger className="bg-background border-border rounded-xl h-11"><SelectValue placeholder="🍽️ Type de prestation" /></SelectTrigger>
+                </div>
+                <div className="hidden sm:block w-px h-9 bg-border/70" />
+                <div className="flex-1 px-5 py-1.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-foreground">Prestation</p>
+                  <Select value={draftService || "__all"} onValueChange={(v) => setDraftService(v === "__all" ? "" : v)}>
+                    <SelectTrigger aria-label="Prestation" className="h-7 p-0 border-0 shadow-none focus:ring-0 bg-transparent text-sm text-muted-foreground data-[state=open]:text-foreground">
+                      <SelectValue placeholder="Toutes les prestations" />
+                    </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="__all">Toutes les prestations</SelectItem>
                       {SERVICE_TYPES.map(s => <SelectItem key={s.slug} value={s.slug}>{s.label}</SelectItem>)}
                     </SelectContent>
                   </Select>
-                  <Select value={cuisineFilter || "__all"} onValueChange={(v) => patch({ cuisine: v === "__all" ? "" : v })}>
-                    <SelectTrigger className="bg-background border-border rounded-xl h-11"><SelectValue placeholder="🍳 Cuisine" /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="__all">Toutes les cuisines</SelectItem>
-                      {cuisineTypes.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                  <Select value={budgetMax || "__all"} onValueChange={(v) => patch({ budget_max: v === "__all" ? "" : v })}>
-                    <SelectTrigger className="bg-background border-border rounded-xl h-11"><SelectValue placeholder="💶 Budget max / pers." /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="__all">Tous les budgets</SelectItem>
-                      <SelectItem value="50">≤ 50€</SelectItem>
-                      <SelectItem value="80">≤ 80€</SelectItem>
-                      <SelectItem value="120">≤ 120€</SelectItem>
-                      <SelectItem value="200">≤ 200€</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <Select value={experienceMin || "__all"} onValueChange={(v) => patch({ experience_min: v === "__all" ? "" : v })}>
-                    <SelectTrigger className="bg-background border-border rounded-xl h-11"><SelectValue placeholder="⏱️ Expérience min." /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="__all">Toute expérience</SelectItem>
-                      <SelectItem value="3">≥ 3 ans</SelectItem>
-                      <SelectItem value="5">≥ 5 ans</SelectItem>
-                      <SelectItem value="10">≥ 10 ans</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <Select value={noteMin || "__all"} onValueChange={(v) => patch({ note_min: v === "__all" ? "" : v })}>
-                    <SelectTrigger className="bg-background border-border rounded-xl h-11"><SelectValue placeholder="⭐ Note min." /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="__all">Toutes les notes</SelectItem>
-                      <SelectItem value="3">≥ 3★</SelectItem>
-                      <SelectItem value="4">≥ 4★</SelectItem>
-                      <SelectItem value="4.5">≥ 4,5★</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <div className="flex items-center justify-between gap-3 h-11 px-4 rounded-xl border border-border bg-background">
-                    <Label htmlFor="verified-only" className="text-sm text-foreground flex items-center gap-2 cursor-pointer">
-                      <BadgeCheck size={16} className="text-accent" /> Vérifiés uniquement
-                    </Label>
-                    <Switch
-                      id="verified-only"
-                      checked={verifiedOnly}
-                      onCheckedChange={(v) => patch({ verified: v ? "1" : "" })}
-                    />
-                  </div>
+                </div>
+                <div className="flex items-center gap-2 sm:pl-2">
                   <Button
+                    type="button"
                     variant="outline"
+                    size="icon"
                     onClick={() => setAdvancedOpen(true)}
-                    className="h-11 rounded-xl border-border bg-background justify-between font-normal"
+                    aria-label="Filtres"
+                    className="relative h-12 w-12 shrink-0 rounded-full border-border/60 bg-background transition-colors hover:border-foreground/40"
                   >
-                    <span className="flex items-center gap-2"><SlidersHorizontal size={16} /> Filtres avancés</span>
-                    {advancedCount > 0 && (
-                      <span className="px-2 py-0.5 rounded-full bg-accent text-accent-foreground text-xs font-semibold">{advancedCount}</span>
+                    <SlidersHorizontal size={18} />
+                    {advancedTotal > 0 && (
+                      <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-accent text-accent-foreground text-[10px] font-semibold flex items-center justify-center">
+                        {advancedTotal}
+                      </span>
                     )}
                   </Button>
+                  <Button type="submit" className="btn-brand-olive flex-1 sm:flex-none h-12 px-6 rounded-full">
+                    <Search size={16} className="mr-2" /> Voir les chefs
+                  </Button>
                 </div>
-              )}
-
-              {(activeChips.length > 0 || hasActiveFilters) && (
-                <div className="mt-4 flex flex-wrap items-center gap-2">
-                  {activeChips.map((c, i) => (
-                    <button
-                      key={i}
-                      onClick={c.onRemove}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-medium hover:bg-accent/15 transition-colors"
-                    >
-                      {c.label} <X size={12} />
-                    </button>
-                  ))}
-                  {hasActiveFilters && (
-                    <Button variant="ghost" size="sm" onClick={resetAll} className="text-muted-foreground hover:text-foreground h-7">
-                      <X size={14} className="mr-1" /> Tout effacer
-                    </Button>
-                  )}
-                </div>
-              )}
+              </form>
             </div>
           </div>
         </div>
 
         <div className="container mx-auto px-6 lg:px-12 py-16 lg:py-20">
           <div ref={gridFade.ref} style={gridFade.style}>
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
               <p className="text-sm text-muted-foreground">
                 {loading ? "Recherche…" : `${processedChefs.length} chef${processedChefs.length > 1 ? "s" : ""} trouvé${processedChefs.length > 1 ? "s" : ""}`}
               </p>
@@ -460,6 +376,32 @@ const ChefDiscovery = () => {
                 </Select>
               </div>
             </div>
+            <div className="relative max-w-sm mb-4">
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                placeholder="Rechercher un nom, une spécialité…"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10 h-10 rounded-full border-border/60 bg-background shadow-none"
+              />
+            </div>
+            {activeChips.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 mb-8 animate-fade-in">
+                {activeChips.map((c, i) => (
+                  <button
+                    key={i}
+                    onClick={c.onRemove}
+                    className="inline-flex items-center gap-1.5 pl-3 pr-2 py-1 rounded-full border border-border/60 bg-background text-xs text-foreground transition-colors hover:border-foreground/40"
+                  >
+                    {c.label} <X size={12} className="text-muted-foreground" />
+                  </button>
+                ))}
+                <button onClick={resetAll} className="text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground ml-1">
+                  Tout effacer
+                </button>
+              </div>
+            )}
+            {activeChips.length === 0 && <div className="mb-4" />}
 
             {loading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
@@ -581,55 +523,14 @@ const ChefDiscovery = () => {
           </div>
         </div>
       </main>
-      <Sheet open={advancedOpen} onOpenChange={setAdvancedOpen}>
-        <SheetContent
-          side={isMobile ? "bottom" : "right"}
-          className={isMobile ? "h-[100dvh] overflow-y-auto" : "w-full sm:max-w-md overflow-y-auto"}
-        >
-          <SheetHeader>
-            <SheetTitle className="font-serif text-2xl">Filtres avancés</SheetTitle>
-          </SheetHeader>
-          <div className="mt-6 space-y-8">
-            {([
-              { key: "evenement", title: "Type d'événement", options: EVENT_TYPES, current: eventFilter },
-              { key: "regimes", title: "Régimes alimentaires", options: DIETARY_OPTIONS, current: dietFilter },
-              { key: "services_sup", title: "Services complémentaires", options: EXTRA_SERVICES, current: extrasFilter },
-            ] as const).map((group) => (
-              <section key={group.key}>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">{group.title}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {group.options.map((o) => {
-                    const active = group.current.includes(o.slug);
-                    return (
-                      <button
-                        key={o.slug}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => toggleIn(group.key, [...group.current], o.slug)}
-                        className={`px-3.5 py-1.5 rounded-full border text-sm transition-colors ${active ? "bg-accent text-accent-foreground border-accent" : "bg-background border-border text-foreground hover:border-accent"}`}
-                      >
-                        {o.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </section>
-            ))}
-          </div>
-          <SheetFooter className="mt-8 flex-row gap-3 sm:justify-between">
-            <Button
-              variant="ghost"
-              onClick={() => patch({ evenement: "", regimes: "", services_sup: "" })}
-              disabled={advancedCount === 0}
-            >
-              Effacer
-            </Button>
-            <Button onClick={() => setAdvancedOpen(false)} className="flex-1 sm:flex-none">
-              {loading ? "Recherche…" : `Voir ${processedChefs.length} chef${processedChefs.length > 1 ? "s" : ""}`}
-            </Button>
-          </SheetFooter>
-        </SheetContent>
-      </Sheet>
+      <AdvancedFiltersPanel
+        open={advancedOpen}
+        onOpenChange={setAdvancedOpen}
+        side={isMobile ? "bottom" : "right"}
+        values={advancedValues}
+        cuisineTypes={cuisineTypes}
+        onApply={(v) => patch(v)}
+      />
       <Footer />
     </div>
   );
