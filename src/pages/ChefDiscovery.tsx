@@ -353,6 +353,7 @@ const ChefDiscovery = () => {
                 </div>
               </form>
             </div>
+          </div>
         </div>
 
         <div className="container mx-auto px-6 lg:px-12 py-16 lg:py-20">
