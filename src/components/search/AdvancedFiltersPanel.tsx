@@ -52,7 +52,7 @@ const Pill = ({ active, onClick, children }: { active: boolean; onClick: () => v
     onClick={onClick}
     className={`px-4 py-2 rounded-full border text-sm transition-all duration-200 ${
       active
-        ? "bg-primary text-primary-foreground border-primary shadow-soft"
+        ? "bg-accent text-accent-foreground border-accent shadow-soft"
         : "bg-background border-border/70 text-foreground hover:border-foreground/40"
     }`}
   >
@@ -207,7 +207,7 @@ const AdvancedFiltersPanel = ({ open, onOpenChange, side, values, cuisineTypes, 
             Réinitialiser
           </Button>
           <Button
-            className="rounded-xl h-12 px-6"
+            className="btn-brand-olive rounded-xl h-12 px-6"
             onClick={() => { onApply(draft); onOpenChange(false); }}
           >
             Appliquer les filtres
