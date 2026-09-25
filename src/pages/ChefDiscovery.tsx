@@ -23,6 +23,7 @@ import {
 } from "@/lib/services";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { cn } from "@/lib/utils";
 
 const cuisineTypes = [
   "Française", "Italienne", "Japonaise", "Méditerranéenne", "Fusion",
@@ -309,7 +310,7 @@ const ChefDiscovery = () => {
                 <div className="flex-1 px-5 py-1.5">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-foreground">Ville</p>
                   <Select value={draftVille || "__all"} onValueChange={(v) => setDraftVille(v === "__all" ? "" : v)}>
-                    <SelectTrigger aria-label="Ville" className="h-7 p-0 border-0 shadow-none focus:ring-0 bg-transparent text-sm text-muted-foreground data-[state=open]:text-foreground">
+                    <SelectTrigger aria-label="Ville" className={cn("h-7 p-0 border-0 shadow-none focus:ring-0 bg-transparent text-sm data-[state=open]:text-foreground", draftVille ? "font-medium text-foreground" : "text-muted-foreground")}>
                       <SelectValue placeholder="Toutes les villes" />
                     </SelectTrigger>
                     <SelectContent>
@@ -322,7 +323,7 @@ const ChefDiscovery = () => {
                 <div className="flex-1 px-5 py-1.5">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-foreground">Prestation</p>
                   <Select value={draftService || "__all"} onValueChange={(v) => setDraftService(v === "__all" ? "" : v)}>
-                    <SelectTrigger aria-label="Prestation" className="h-7 p-0 border-0 shadow-none focus:ring-0 bg-transparent text-sm text-muted-foreground data-[state=open]:text-foreground">
+                    <SelectTrigger aria-label="Prestation" className={cn("h-7 p-0 border-0 shadow-none focus:ring-0 bg-transparent text-sm data-[state=open]:text-foreground", draftService ? "font-medium text-foreground" : "text-muted-foreground")}>
                       <SelectValue placeholder="Toutes les prestations" />
                     </SelectTrigger>
                     <SelectContent>
@@ -358,11 +359,22 @@ const ChefDiscovery = () => {
 
         <div className="container mx-auto px-6 lg:px-12 py-16 lg:py-20">
           <div ref={gridFade.ref} style={gridFade.style}>
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-              <p className="text-sm text-muted-foreground">
-                {loading ? "Recherche…" : `${processedChefs.length} chef${processedChefs.length > 1 ? "s" : ""} trouvé${processedChefs.length > 1 ? "s" : ""}`}
-              </p>
-              <div className="flex items-center gap-2">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-5">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                <p className="text-sm text-muted-foreground shrink-0">
+                  {loading ? "Recherche…" : `${processedChefs.length} chef${processedChefs.length > 1 ? "s" : ""} trouvé${processedChefs.length > 1 ? "s" : ""}`}
+                </p>
+                <div className="relative w-full sm:w-72">
+                  <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                  <Input
+                    placeholder="Rechercher un nom, une spécialité…"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-10 h-10 rounded-full border-border/60 bg-background shadow-none"
+                  />
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
                 <span className="text-sm text-muted-foreground">Trier par</span>
                 <Select value={sort} onValueChange={(v) => patch({ tri: v })}>
                   <SelectTrigger className="w-[180px] h-10 bg-background border-border rounded-lg">
@@ -375,15 +387,6 @@ const ChefDiscovery = () => {
                   </SelectContent>
                 </Select>
               </div>
-            </div>
-            <div className="relative max-w-sm mb-4">
-              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                placeholder="Rechercher un nom, une spécialité…"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 h-10 rounded-full border-border/60 bg-background shadow-none"
-              />
             </div>
             {activeChips.length > 0 && (
               <div className="flex flex-wrap items-center gap-2 mb-8 animate-fade-in">
@@ -401,7 +404,7 @@ const ChefDiscovery = () => {
                 </button>
               </div>
             )}
-            {activeChips.length === 0 && <div className="mb-4" />}
+            {activeChips.length === 0 && <div className="mb-6" />}
 
             {loading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
