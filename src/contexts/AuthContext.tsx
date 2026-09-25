@@ -84,7 +84,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setSession(session);
         setUser(session?.user ?? null);
         if (session?.user) {
-          setLoading(true);
+          const blocking = _event === "SIGNED_IN" || _event === "INITIAL_SESSION";
+          if (blocking) setLoading(true);
           setTimeout(async () => {
             try {
               await assignPendingRole(session.user.id);
