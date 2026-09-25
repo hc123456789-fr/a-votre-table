@@ -84,16 +84,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setSession(session);
         setUser(session?.user ?? null);
         if (session?.user) {
+          const blocking = _event === "SIGNED_IN" || _event === "INITIAL_SESSION";
+          if (blocking) setLoading(true);
           setTimeout(async () => {
-            await assignPendingRole(session.user.id);
-            fetchRoles(session.user.id);
+            try {
+              await assignPendingRole(session.user.id);
+              await fetchRoles(session.user.id);
+            } finally {
+              setLoading(false);
+            }
             fetchProfile(session.user.id);
           }, 0);
         } else {
           setRoles([]);
           setProfile(null);
+          setLoading(false);
         }
-        setLoading(false);
       }
     );
 
@@ -101,10 +107,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setSession(session);
       setUser(session?.user ?? null);
       if (session?.user) {
-        fetchRoles(session.user.id);
         fetchProfile(session.user.id);
+        fetchRoles(session.user.id).finally(() => setLoading(false));
+      } else {
+        setLoading(false);
       }
-      setLoading(false);
     });
 
     return () => subscription.unsubscribe();
