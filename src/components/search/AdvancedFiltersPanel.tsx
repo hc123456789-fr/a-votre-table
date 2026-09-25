@@ -1,13 +1,14 @@
 import { useEffect, useState, ReactNode } from "react";
 import { format, parseISO } from "date-fns";
 import { fr } from "date-fns/locale";
-import { CalendarIcon, Minus, Plus, BadgeCheck } from "lucide-react";
+import { CalendarIcon, Minus, Plus, BadgeCheck, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 import { EVENT_TYPES, DIETARY_OPTIONS, EXTRA_SERVICES, TaxonomyOption } from "@/lib/services";
 
 export const ADVANCED_KEYS = [
@@ -33,16 +34,17 @@ interface Props {
 const BUDGETS = ["50", "80", "120", "200"];
 const EXPERIENCES = ["3", "5", "10"];
 const RATINGS = [{ v: "3", l: "3★" }, { v: "4", l: "4★" }, { v: "4.5", l: "4,5★" }];
+const VISIBLE_OPTIONS = 6;
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="py-7 border-b border-border/60 last:border-0">
-    <h3 className="font-serif text-lg font-semibold text-foreground mb-4">{title}</h3>
-    <div className="space-y-5">{children}</div>
+  <section className="py-8 border-b border-border/50 last:border-0">
+    <h3 className="font-serif text-lg font-semibold text-foreground mb-5">{title}</h3>
+    <div className="space-y-6">{children}</div>
   </section>
 );
 
 const FieldLabel = ({ children }: { children: ReactNode }) => (
-  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground mb-2.5">{children}</p>
+  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground/80 mb-3">{children}</p>
 );
 
 const Pill = ({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) => (
@@ -50,15 +52,55 @@ const Pill = ({ active, onClick, children }: { active: boolean; onClick: () => v
     type="button"
     aria-pressed={active}
     onClick={onClick}
-    className={`px-4 py-2 rounded-full border text-sm transition-all duration-200 ${
+    className={cn(
+      "px-3.5 py-1.5 rounded-full border text-[13px] transition-all duration-200",
       active
         ? "bg-accent text-accent-foreground border-accent shadow-soft"
-        : "bg-background border-border/70 text-foreground hover:border-foreground/40"
-    }`}
+        : "bg-background border-border/60 text-foreground/90 hover:border-foreground/30 hover:bg-muted/40"
+    )}
   >
     {children}
   </button>
 );
+
+interface Choice { value: string; label: string }
+
+/** Rend une liste de chips ; au-delà de `limit` options, un lien discret « Voir plus » les révèle.
+ *  Les options déjà sélectionnées restent toujours visibles. */
+const OptionList = ({ choices, selected, onToggle, limit = VISIBLE_OPTIONS }: {
+  choices: Choice[];
+  selected: string[];
+  onToggle: (value: string) => void;
+  limit?: number;
+}) => {
+  const [expanded, setExpanded] = useState(false);
+  const hasMore = choices.length > limit;
+  const head = hasMore ? choices.slice(0, limit) : choices;
+  const tail = hasMore ? choices.slice(limit) : [];
+  const pinned = tail.filter((c) => selected.includes(c.value));
+  const visible = expanded ? choices : [...head, ...pinned];
+  const hiddenCount = tail.length - pinned.length;
+
+  return (
+    <>
+      <div className="flex flex-wrap gap-2">
+        {visible.map((c) => (
+          <Pill key={c.value} active={selected.includes(c.value)} onClick={() => onToggle(c.value)}>{c.label}</Pill>
+        ))}
+      </div>
+      {hasMore && (
+        <button
+          type="button"
+          onClick={() => setExpanded((e) => !e)}
+          className="inline-flex items-center gap-1 mt-3 text-xs text-muted-foreground/80 transition-colors hover:text-foreground"
+        >
+          {expanded ? "Voir moins" : hiddenCount > 0 ? `Voir plus (${hiddenCount})` : "Voir plus"}
+          <ChevronDown size={12} className={cn("transition-transform duration-200", expanded && "rotate-180")} />
+        </button>
+      )}
+    </>
+  );
+};
 
 const AdvancedFiltersPanel = ({ open, onOpenChange, side, values, cuisineTypes, onApply }: Props) => {
   const [draft, setDraft] = useState<AdvancedValues>(values);
@@ -73,11 +115,11 @@ const AdvancedFiltersPanel = ({ open, onOpenChange, side, values, cuisineTypes, 
     set(k, (cur.includes(slug) ? cur.filter((s) => s !== slug) : [...cur, slug]).join(","));
   };
   const multi = (k: AdvancedKey, options: TaxonomyOption[]) => (
-    <div className="flex flex-wrap gap-2">
-      {options.map((o) => (
-        <Pill key={o.slug} active={list(k).includes(o.slug)} onClick={() => toggle(k, o.slug)}>{o.label}</Pill>
-      ))}
-    </div>
+    <OptionList
+      choices={options.map((o) => ({ value: o.slug, label: o.label }))}
+      selected={list(k)}
+      onToggle={(slug) => toggle(k, slug)}
+    />
   );
   const guests = Number(draft.convives || 0);
 
@@ -87,12 +129,14 @@ const AdvancedFiltersPanel = ({ open, onOpenChange, side, values, cuisineTypes, 
         side={side}
         className={`flex flex-col p-0 gap-0 ${side === "bottom" ? "h-[92dvh] rounded-t-3xl" : "w-full sm:max-w-md"}`}
       >
-        <SheetHeader className="px-7 pt-7 pb-4 text-left border-b border-border/60">
+        <SheetHeader className="px-7 pt-7 pb-4 text-left border-b border-border/50">
           <SheetTitle className="font-serif text-2xl">Filtres</SheetTitle>
-          <SheetDescription>Affinez votre recherche selon votre événement.</SheetDescription>
+          <SheetDescription className="text-xs font-normal text-muted-foreground/70">
+            Affinez votre recherche selon votre événement.
+          </SheetDescription>
         </SheetHeader>
 
-        <div className="flex-1 overflow-y-auto px-7">
+        <div className="flex-1 overflow-y-auto px-7 pb-2">
           <Section title="Disponibilités">
             <div>
               <FieldLabel>Date</FieldLabel>
@@ -143,11 +187,11 @@ const AdvancedFiltersPanel = ({ open, onOpenChange, side, values, cuisineTypes, 
           <Section title="Cuisine">
             <div>
               <FieldLabel>Type de cuisine</FieldLabel>
-              <div className="flex flex-wrap gap-2">
-                {cuisineTypes.map((c) => (
-                  <Pill key={c} active={draft.cuisine === c} onClick={() => single("cuisine", c)}>{c}</Pill>
-                ))}
-              </div>
+              <OptionList
+                choices={cuisineTypes.map((c) => ({ value: c, label: c }))}
+                selected={draft.cuisine ? [draft.cuisine] : []}
+                onToggle={(c) => single("cuisine", c)}
+              />
             </div>
             <div>
               <FieldLabel>Régimes alimentaires</FieldLabel>
@@ -202,12 +246,16 @@ const AdvancedFiltersPanel = ({ open, onOpenChange, side, values, cuisineTypes, 
           </Section>
         </div>
 
-        <div className="flex items-center justify-between gap-3 px-7 py-5 border-t border-border/60 bg-background">
-          <Button variant="ghost" className="underline underline-offset-4" onClick={() => setDraft(EMPTY_ADVANCED)}>
+        <div className="shrink-0 flex items-center gap-4 px-7 py-5 border-t border-border/50 bg-background">
+          <Button
+            variant="ghost"
+            onClick={() => setDraft(EMPTY_ADVANCED)}
+            className="h-auto px-0 py-0 text-xs font-normal text-muted-foreground/80 hover:bg-transparent hover:text-foreground"
+          >
             Réinitialiser
           </Button>
           <Button
-            className="btn-brand-olive rounded-xl h-12 px-6"
+            className="btn-brand-olive flex-1 h-12 rounded-full text-sm font-medium"
             onClick={() => { onApply(draft); onOpenChange(false); }}
           >
             Appliquer les filtres
