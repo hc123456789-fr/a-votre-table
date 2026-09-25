@@ -23,6 +23,7 @@ import {
 } from "@/lib/services";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { cn } from "@/lib/utils";
 
 const cuisineTypes = [
   "Française", "Italienne", "Japonaise", "Méditerranéenne", "Fusion",
@@ -403,7 +404,7 @@ const ChefDiscovery = () => {
                 </button>
               </div>
             )}
-            {activeChips.length === 0 && <div className="mb-4" />}
+            {activeChips.length === 0 && <div className="mb-6" />}
 
             {loading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
