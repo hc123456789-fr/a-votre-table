@@ -2,9 +2,10 @@ import { useState, useEffect, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Trash2, Image as ImageIcon, Eye, EyeOff, Pencil } from "lucide-react";
+import { Plus, Trash2, Image as ImageIcon, Eye, EyeOff, Pencil, UtensilsCrossed } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import MenuFormDialog from "./MenuFormDialog";
+import GuidedEmptyState from "./GuidedEmptyState";
 
 const sb = supabase as any;
 
@@ -15,9 +16,11 @@ interface Menu {
   description: string | null;
   price_per_person: number | null;
   min_guests: number | null;
+  max_guests: number | null;
   cover_photo_url: string | null;
   is_published: boolean;
   created_at: string;
+  updated_at: string;
   items_count?: number;
 }
 
@@ -72,17 +75,32 @@ const ChefMenuManager = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="font-serif text-3xl font-bold text-foreground">Mes menus</h1>
         <Button onClick={openNew} className="bg-accent text-accent-foreground hover:bg-accent/90 rounded-lg">
           <Plus size={16} className="mr-2" /> Nouveau menu
         </Button>
       </div>
 
-      {menus.length === 0 ? (
-        <div className="bg-card rounded-xl border border-border p-12 text-center">
-          <p className="text-muted-foreground">Aucun menu créé. Commencez par en créer un !</p>
+      <div className="grid grid-cols-2 gap-3">
+        <div className="rounded-lg border border-border bg-card p-4">
+          <p className="text-xs font-medium text-muted-foreground">Menus publiés</p>
+          <p className="mt-1 font-serif text-2xl font-bold text-foreground">{menus.filter(menu => menu.is_published).length}</p>
         </div>
+        <div className="rounded-lg border border-border bg-card p-4">
+          <p className="text-xs font-medium text-muted-foreground">Brouillons</p>
+          <p className="mt-1 font-serif text-2xl font-bold text-foreground">{menus.filter(menu => !menu.is_published).length}</p>
+        </div>
+      </div>
+
+      {menus.length === 0 ? (
+        <GuidedEmptyState
+          icon={UtensilsCrossed}
+          title="Créez votre premier menu"
+          description="Vous n'avez pas encore créé de menu. Créez votre premier menu afin que les clients puissent réserver vos prestations."
+          actionLabel="Créer un menu"
+          onAction={openNew}
+        />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {menus.map(menu => (
@@ -93,31 +111,28 @@ const ChefMenuManager = () => {
                 ) : (
                   <div className="w-full h-full flex items-center justify-center"><ImageIcon size={28} className="text-muted-foreground/30" /></div>
                 )}
-                <span
-                  className={`absolute top-2 left-2 px-2.5 py-1 rounded-full text-xs font-semibold ${
-                    menu.is_published
-                      ? "bg-green-600 text-white"
-                      : "bg-muted-foreground/90 text-background"
-                  }`}
-                >
+                <span className={`absolute left-3 top-3 rounded-full border px-2.5 py-1 text-xs font-semibold ${menu.is_published ? "border-accent/30 bg-accent/90 text-accent-foreground" : "border-border bg-card/95 text-foreground"}`}>
                   {menu.is_published ? "Publié" : "Brouillon"}
                 </span>
               </div>
               <div className="p-4 flex-1 flex flex-col gap-3">
                 <div className="flex-1">
                   <h3 className="font-serif font-bold text-foreground truncate">{menu.title}</h3>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="mt-1 text-sm text-muted-foreground">
                     {menu.price_per_person ? `${Number(menu.price_per_person)}€/pers.` : "Prix non défini"}
-                    {menu.min_guests ? ` · min ${menu.min_guests} pers.` : ""}
+                    {menu.min_guests ? ` · ${menu.min_guests}${menu.max_guests ? `–${menu.max_guests}` : "+"} pers.` : ""}
                     {" · "}{menu.items_count || 0} plat(s)
                   </p>
+                  {menu.updated_at && (
+                    <p className="mt-2 text-xs text-muted-foreground">Modifié le {new Date(menu.updated_at).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" })}</p>
+                  )}
                 </div>
-                <div className="flex items-center gap-1 justify-end">
-                  <Button size="icon" variant="ghost" onClick={() => togglePublish(menu)} title={menu.is_published ? "Dépublier" : "Publier"}>
+                <div className="flex items-center justify-end gap-1 border-t border-border pt-3">
+                  <Button size="icon" variant="ghost" onClick={() => togglePublish(menu)} title={menu.is_published ? "Dépublier" : "Publier"} aria-label={menu.is_published ? "Dépublier le menu" : "Publier le menu"}>
                     {menu.is_published ? <EyeOff size={16} /> : <Eye size={16} />}
                   </Button>
-                  <Button size="icon" variant="ghost" onClick={() => openEdit(menu.id)} title="Modifier"><Pencil size={16} /></Button>
-                  <Button size="icon" variant="ghost" onClick={() => handleDeleteMenu(menu.id)} className="text-destructive hover:text-destructive" title="Supprimer"><Trash2 size={16} /></Button>
+                  <Button size="sm" variant="ghost" onClick={() => openEdit(menu.id)}><Pencil size={15} className="mr-1.5" />Modifier</Button>
+                  <Button size="sm" variant="ghost" onClick={() => handleDeleteMenu(menu.id)} className="text-destructive hover:text-destructive"><Trash2 size={15} className="mr-1.5" />Supprimer</Button>
                 </div>
               </div>
             </div>

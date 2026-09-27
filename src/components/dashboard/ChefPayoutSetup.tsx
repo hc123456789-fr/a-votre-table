@@ -12,7 +12,11 @@ interface ConnectStatus {
   requirements?: string[];
 }
 
-const ChefPayoutSetup = () => {
+interface ChefPayoutSetupProps {
+  onReadyChange?: (ready: boolean) => void;
+}
+
+const ChefPayoutSetup = ({ onReadyChange }: ChefPayoutSetupProps) => {
   const { toast } = useToast();
   const [status, setStatus] = useState<ConnectStatus | null>(null);
   const [loading, setLoading] = useState(true);
@@ -57,6 +61,10 @@ const ChefPayoutSetup = () => {
   }
 
   const ready = status?.payoutsEnabled && status?.chargesEnabled;
+
+  useEffect(() => {
+    if (!loading) onReadyChange?.(Boolean(ready));
+  }, [loading, onReadyChange, ready]);
 
   return (
     <div className="bg-card rounded-xl border border-border p-6 space-y-4">
