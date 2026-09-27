@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Trash2, X, ChevronDown, ChevronUp, Camera, Loader2, Pencil, Eye, Image as ImageIcon } from "lucide-react";
+import { Plus, Trash2, X, ChevronDown, ChevronUp, Camera, Loader2, Pencil, Eye, Image as ImageIcon, ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -23,6 +23,8 @@ const CATEGORIES = [
   { key: "fromage", label: "Fromages" },
   { key: "dessert", label: "Desserts" },
 ] as const;
+
+const STEPS = ["Informations", "Photo", "Composition", "Publication"] as const;
 
 type Status = "draft" | "published";
 
@@ -77,6 +79,7 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
   const [expandedCats, setExpandedCats] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [step, setStep] = useState(0);
   const objectUrlsRef = useRef<string[]>([]);
 
   // Cleanup object URLs on close/unmount
@@ -99,6 +102,7 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
       setForm(emptyForm());
       setErrors({});
       setExpandedCats({});
+      setStep(0);
       return;
     }
     let active = true;
@@ -135,6 +139,7 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
           ],
         })),
       });
+      setStep(0);
       setLoading(false);
     })();
     return () => { active = false; };
@@ -220,6 +225,27 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
       }),
     }));
     return Object.keys(e).length === 0 && itemsOk;
+  };
+
+  const continueToNextStep = () => {
+    if (step === 0) {
+      const nextErrors: typeof errors = {};
+      if (!form.title.trim()) nextErrors.title = "Le titre est obligatoire.";
+      if (!form.price_per_person || isNaN(parseFloat(form.price_per_person)) || parseFloat(form.price_per_person) < 0) nextErrors.price = "Prix obligatoire.";
+      if (!form.min_guests || isNaN(parseInt(form.min_guests)) || parseInt(form.min_guests) < 1) nextErrors.min = "Nombre minimum obligatoire.";
+      if (form.max_guests) {
+        const max = parseInt(form.max_guests);
+        const min = parseInt(form.min_guests);
+        if (isNaN(max) || max < 1) nextErrors.max = "Nombre maximum invalide.";
+        else if (!isNaN(min) && max < min) nextErrors.max = "Doit être supérieur ou égal au minimum.";
+      }
+      setErrors(nextErrors);
+      if (Object.keys(nextErrors).length > 0) {
+        toast({ title: "Informations à compléter", description: "Vérifiez les champs indiqués avant de continuer.", variant: "destructive" });
+        return;
+      }
+    }
+    setStep(current => Math.min(current + 1, STEPS.length - 1));
   };
 
   const uploadAndGetUrl = async (file: File, prefix: string) => {
@@ -325,11 +351,26 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
     <div className="fixed inset-0 bg-foreground/60 z-50 flex items-start sm:items-center justify-center p-4 overflow-y-auto">
       <div className="bg-card rounded-xl border border-border w-full max-w-3xl my-8 max-h-[90vh] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-border shrink-0">
-          <h2 className="font-serif text-xl font-bold text-foreground">{initialMenuId ? "Modifier le menu" : "Nouveau menu"}</h2>
+        <div className="border-b border-border p-5 shrink-0">
+          <div className="flex items-center justify-between">
+            <h2 className="font-serif text-xl font-bold text-foreground">{initialMenuId ? "Modifier le menu" : "Nouveau menu"}</h2>
           <button onClick={onClose} className="text-muted-foreground hover:text-foreground" aria-label="Fermer">
             <X size={20} />
           </button>
+          </div>
+          <ol className="mt-5 grid grid-cols-4 gap-2" aria-label="Progression du menu">
+            {STEPS.map((label, index) => (
+              <li key={label} className="min-w-0">
+                <div className={`h-1 rounded-full ${index <= step ? "bg-accent" : "bg-muted"}`} />
+                <div className={`mt-2 flex items-center gap-1.5 text-[11px] sm:text-xs ${index === step ? "font-semibold text-foreground" : "text-muted-foreground"}`}>
+                  <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] ${index < step ? "border-accent bg-accent text-accent-foreground" : index === step ? "border-accent text-accent" : "border-border"}`}>
+                    {index < step ? <Check size={11} /> : index + 1}
+                  </span>
+                  <span className="hidden truncate sm:block">{label}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
 
         {/* Body */}
@@ -338,7 +379,7 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
             <div className="text-muted-foreground animate-pulse">Chargement…</div>
           ) : (
             <>
-              {/* General info */}
+              {step === 0 && (
               <section className="space-y-4">
                 <h3 className="font-serif font-bold text-foreground">Informations générales</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -368,8 +409,10 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
                   </div>
                 </div>
               </section>
+              )}
 
               {/* Cover */}
+              {step === 1 && (
               <section className="space-y-3">
                 <h3 className="font-serif font-bold text-foreground">Photo de couverture</h3>
                 <p className="text-xs text-muted-foreground">Affichée sur la fiche du menu. JPG, PNG ou WEBP — 15 Mo max.</p>
@@ -394,8 +437,10 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
                   </label>
                 </div>
               </section>
+              )}
 
               {/* Composition */}
+              {step === 2 && (
               <section className="space-y-3">
                 <h3 className="font-serif font-bold text-foreground">Composition du menu</h3>
                 <div className="space-y-2">
@@ -454,8 +499,10 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
                   })}
                 </div>
               </section>
+              )}
 
               {/* Status */}
+              {step === 3 && (
               <section className="space-y-3">
                 <h3 className="font-serif font-bold text-foreground">Statut du menu</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -485,17 +532,32 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
                   })}
                 </div>
               </section>
+              )}
             </>
           )}
         </div>
 
         {/* Footer */}
-        <div className="border-t border-border p-4 flex items-center justify-end gap-2 shrink-0 bg-card">
-          <Button variant="ghost" onClick={onClose} disabled={saving}>Annuler</Button>
-          <Button onClick={handleSave} disabled={saving || loading} className="bg-accent text-accent-foreground hover:bg-accent/90 rounded-lg">
-            {saving && <Loader2 size={14} className="mr-2 animate-spin" />}
-            {saving ? "Enregistrement…" : "Enregistrer le menu"}
-          </Button>
+        <div className="border-t border-border p-4 flex items-center justify-between gap-2 shrink-0 bg-card">
+          <div>
+            {step > 0 ? (
+              <Button variant="ghost" onClick={() => setStep(current => current - 1)} disabled={saving}>
+                <ArrowLeft size={15} className="mr-2" /> Précédent
+              </Button>
+            ) : (
+              <Button variant="ghost" onClick={onClose} disabled={saving}>Annuler</Button>
+            )}
+          </div>
+          {step < STEPS.length - 1 ? (
+            <Button onClick={continueToNextStep} disabled={loading} className="btn-brand-olive">
+              Continuer <ArrowRight size={15} className="ml-2" />
+            </Button>
+          ) : (
+            <Button onClick={handleSave} disabled={saving || loading} className="btn-brand-olive">
+              {saving && <Loader2 size={14} className="mr-2 animate-spin" />}
+              {saving ? "Enregistrement…" : "Enregistrer le menu"}
+            </Button>
+          )}
         </div>
       </div>
     </div>
