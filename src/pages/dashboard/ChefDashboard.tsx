@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
-import { Calendar, MessageSquare, Briefcase, Euro, Settings, Check, X, Clock, ArrowRight, Users, UtensilsCrossed } from "lucide-react";
+import { Calendar, MessageSquare, Briefcase, Euro, Settings, Check, X, Clock, ArrowRight, Users, UtensilsCrossed, LayoutDashboard, UserRound, MapPin, Sparkles, CreditCard, CalendarDays, TrendingUp, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,11 +14,16 @@ import ChefMenuManager from "@/components/dashboard/ChefMenuManager";
 import ImageUploadButton from "@/components/upload/ImageUploadButton";
 import ChefPayoutSetup from "@/components/dashboard/ChefPayoutSetup";
 import { SERVICE_TYPES, EVENT_TYPES, DIETARY_OPTIONS, EXTRA_SERVICES } from "@/lib/services";
+import GuidedEmptyState from "@/components/dashboard/GuidedEmptyState";
+import ProfileProgress, { type ProgressItem } from "@/components/dashboard/ProfileProgress";
+import ProfileSection from "@/components/dashboard/ProfileSection";
+import SelectableChips from "@/components/dashboard/SelectableChips";
 
 
 const sb = supabase as any;
 
 const tabs = [
+  { key: "overview", label: "Tableau de bord", icon: LayoutDashboard },
   { key: "requests", label: "Demandes", icon: Clock },
   { key: "bookings", label: "Réservations", icon: Calendar },
   { key: "menus", label: "Menus", icon: UtensilsCrossed },
@@ -40,11 +45,13 @@ const statusLabels: Record<string, { label: string; color: string }> = {
 const ChefDashboard = () => {
   const { user, profile } = useAuth();
   const { toast } = useToast();
-  const [tab, setTab] = useState("requests");
+  const [tab, setTab] = useState("overview");
   const [bookings, setBookings] = useState<any[]>([]);
   const [chefProfile, setChefProfile] = useState<any>(null);
   const [jobPostings, setJobPostings] = useState<any[]>([]);
   const [applications, setApplications] = useState<any[]>([]);
+  const [menus, setMenus] = useState<any[]>([]);
+  const [paymentReady, setPaymentReady] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const [editProfile, setEditProfile] = useState({
@@ -59,13 +66,15 @@ const ChefDashboard = () => {
   }, [user]);
 
   const fetchAll = async () => {
-    const [bookingRes, chefRes, jobRes] = await Promise.all([
+    const [bookingRes, chefRes, jobRes, menuRes] = await Promise.all([
       sb.from("bookings").select("*").eq("chef_id", user!.id).order("event_date", { ascending: false }),
       supabase.from("chef_profiles").select("id, user_id, location, tagline, travel_radius_km, years_experience, training, cuisine_types, service_types, event_types, dietary_options, extra_services, verified_at, created_at, updated_at, price_from, specialty").eq("user_id", user!.id).single(),
       sb.from("job_postings").select("*").eq("chef_id", user!.id).order("event_date", { ascending: false }),
+      sb.from("menus").select("id, is_published, updated_at").eq("chef_id", user!.id),
     ]);
     setBookings(bookingRes.data || []);
     setJobPostings(jobRes.data || []);
+    setMenus(menuRes.data || []);
 
     // Fetch applications for chef's jobs + enrich with extra info
     const jobIds = (jobRes.data || []).map((j: any) => j.id);
@@ -159,6 +168,22 @@ const ChefDashboard = () => {
   const confirmedBookings = bookings.filter(b => ["accepted", "paid"].includes(b.status));
   const completedBookings = bookings.filter(b => b.status === "completed");
   const pendingApps = applications.filter(a => a.status === "pending");
+  const publishedMenus = menus.filter(menu => menu.is_published);
+  const draftMenus = menus.filter(menu => !menu.is_published);
+  const totalRevenue = completedBookings.reduce((sum, booking) => sum + (Number(booking.chef_payout) || 0), 0);
+  const profileItems: ProgressItem[] = [
+    { key: "photo", label: "Photo de profil", complete: Boolean(profile?.avatar_url), onClick: () => openProfileSection("personal") },
+    { key: "bio", label: "Présentation / Bio", complete: Boolean(editBio.trim()), onClick: () => openProfileSection("presentation") },
+    { key: "city", label: "Ville", complete: Boolean(editProfile.location.trim()), onClick: () => openProfileSection("personal") },
+    { key: "services", label: "Prestations proposées", complete: editProfile.service_types.length > 0, onClick: () => openProfileSection("activity") },
+    { key: "menu", label: "Au moins un menu publié", complete: publishedMenus.length > 0, onClick: () => setTab("menus") },
+    { key: "payment", label: "Compte de paiement", complete: paymentReady, onClick: () => setTab("earnings") },
+  ];
+
+  function openProfileSection(sectionId: string) {
+    setTab("profile");
+    window.setTimeout(() => document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+  }
 
   return (
     <div className="min-h-screen bg-background">
