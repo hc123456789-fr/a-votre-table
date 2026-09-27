@@ -35,6 +35,12 @@ const ChefPayoutSetup = ({ onReadyChange }: ChefPayoutSetupProps) => {
     load();
   }, [load]);
 
+  const ready = status?.payoutsEnabled && status?.chargesEnabled;
+
+  useEffect(() => {
+    if (!loading) onReadyChange?.(Boolean(ready));
+  }, [loading, onReadyChange, ready]);
+
   const openLink = async (action: "onboard" | "dashboard") => {
     setWorking(true);
     const { data, error } = await supabase.functions.invoke("stripe-connect", {
@@ -59,12 +65,6 @@ const ChefPayoutSetup = ({ onReadyChange }: ChefPayoutSetupProps) => {
       </div>
     );
   }
-
-  const ready = status?.payoutsEnabled && status?.chargesEnabled;
-
-  useEffect(() => {
-    if (!loading) onReadyChange?.(Boolean(ready));
-  }, [loading, onReadyChange, ready]);
 
   return (
     <div className="bg-card rounded-xl border border-border p-6 space-y-4">
