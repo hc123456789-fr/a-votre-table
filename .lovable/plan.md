@@ -11,6 +11,7 @@ Transformer l’espace chef en tableau de bord premium, pédagogique et plus viv
 
 ## 1. Nouvelle page Tableau de bord
 - Ajouter « Tableau de bord » comme première vue et vue initiale de l’espace chef.
+- Organiser la page dans cet ordre : progression du profil ; demandes / réservations ; menus ; revenus ; raccourcis d’action.
 - Afficher le pourcentage de complétion, les menus publiés, les brouillons, les demandes en attente, les réservations confirmées et les revenus à partir des données déjà chargées.
 - Ajouter les raccourcis « Créer un menu », « Publier une mission » et « Compléter mon profil ».
 - Clarifier la hiérarchie du menu latéral et de la navigation mobile sans retirer les onglets existants.
@@ -40,7 +41,7 @@ Le statut du compte de paiement sera exposé par le composant de paiement exista
 
 ## 4. Profil découpé en sections
 Réorganiser le formulaire existant, sans supprimer ni ajouter de champ :
-- Informations personnelles : photo, phrase d’accroche et ville.
+- Informations personnelles : photo, phrase d’accroche, ville et accès clair à la bio afin de conserver une présentation humaine du chef.
 - Votre activité : spécialité, prix, rayon et prestations.
 - Vos spécialités : types de cuisine, régimes, services complémentaires et types d’événement.
 - Présentation : bio, parcours et années d’expérience en lecture si non modifiable actuellement.
@@ -71,7 +72,8 @@ Ajouter :
 ## 7. Liste des menus
 Faire évoluer les cartes existantes pour mieux afficher :
 - résumé au-dessus de la liste : menus publiés et brouillons ;
-- photo, nom, prix, minimum et maximum de personnes, nombre de plats, statut et date de dernière modification ;
+- photo, nom, prix, minimum et maximum de personnes, nombre de plats et statut ;
+- date de dernière modification uniquement depuis `updated_at`, déjà inclus par la requête actuelle `select("*")` ; aucun appel ou calcul supplémentaire ;
 - actions Modifier et Supprimer, plus le contrôle de publication déjà existant ;
 - aucune action « Dupliquer ».
 
