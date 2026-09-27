@@ -472,9 +472,14 @@ const ChefDashboard = () => {
           )}
 
           {tab === "profile" && (
-            <div className="space-y-6 max-w-2xl">
-              <h1 className="font-serif text-3xl font-bold text-foreground">Mon profil chef</h1>
-              <div className="bg-card rounded-xl border border-border p-6 space-y-4">
+            <div className="mx-auto max-w-4xl space-y-6">
+              <div>
+                <h1 className="font-serif text-3xl font-bold text-foreground">Mon profil chef</h1>
+                <p className="mt-2 text-sm text-muted-foreground">Présentez votre univers et donnez aux clients toutes les raisons de vous choisir.</p>
+              </div>
+              <ProfileProgress items={profileItems} />
+
+              <ProfileSection id="personal" title="Informations personnelles" description="Les informations essentielles visibles en premier par vos futurs clients.">
                 <div className="flex items-center gap-4">
                   <div className="w-20 h-20 rounded-full overflow-hidden bg-muted shrink-0">
                     {profile?.avatar_url ? (
@@ -499,38 +504,27 @@ const ChefDashboard = () => {
                     />
                   </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-2"><Label>Tagline</Label><Input value={editProfile.tagline} onChange={e => setEditProfile(p => ({ ...p, tagline: e.target.value }))} placeholder="Votre accroche" /></div>
-                  <div className="space-y-2"><Label>Spécialité</Label><Input value={editProfile.specialty} onChange={e => setEditProfile(p => ({ ...p, specialty: e.target.value }))} /></div>
-                  <div className="space-y-2"><Label>Ville</Label><Input value={editProfile.location} onChange={e => setEditProfile(p => ({ ...p, location: e.target.value }))} /></div>
-                  <div className="space-y-2"><Label>Prix à partir de (€/pers.)</Label><Input type="number" value={editProfile.price_from} onChange={e => setEditProfile(p => ({ ...p, price_from: e.target.value }))} /></div>
+                <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div className="space-y-2 sm:col-span-2"><Label>Phrase d’accroche</Label><Input value={editProfile.tagline} onChange={e => setEditProfile(p => ({ ...p, tagline: e.target.value }))} placeholder="Une cuisine sincère, pensée pour vos moments précieux" /><p className="text-xs text-muted-foreground">Une phrase courte qui résume votre univers culinaire.</p></div>
+                  <div className="space-y-2"><Label>Ville</Label><Input value={editProfile.location} onChange={e => setEditProfile(p => ({ ...p, location: e.target.value }))} /><p className="text-xs text-muted-foreground">Votre point de départ habituel.</p></div>
+                  <div className="space-y-2 sm:col-span-2"><Label>Présentez-vous</Label><Textarea value={editBio} onChange={e => setEditBio(e.target.value)} placeholder="Parlez de votre cuisine, de votre parcours et de ce qui vous différencie." rows={5} /><p className="text-xs text-muted-foreground">Parlez de votre cuisine, de votre parcours et de ce qui vous différencie.</p></div>
+                </div>
+              </ProfileSection>
+
+              <ProfileSection id="activity" title="Votre activité" description="Cadrez vos prestations et votre zone d’intervention.">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div className="space-y-2"><Label>Spécialité</Label><Input value={editProfile.specialty} onChange={e => setEditProfile(p => ({ ...p, specialty: e.target.value }))} /><p className="text-xs text-muted-foreground">Le savoir-faire que vous souhaitez mettre en avant.</p></div>
+                  <div className="space-y-2"><Label>Prix à partir de (€/pers.)</Label><Input type="number" value={editProfile.price_from} onChange={e => setEditProfile(p => ({ ...p, price_from: e.target.value }))} /><p className="text-xs text-muted-foreground">Un repère tarifaire pour aider les clients à se projeter.</p></div>
+                  <div className="space-y-2"><Label>Rayon de déplacement (km)</Label><Input type="number" value={editProfile.travel_radius_km} onChange={e => setEditProfile(p => ({ ...p, travel_radius_km: parseInt(e.target.value) }))} /><p className="text-xs text-muted-foreground">La distance maximale autour de votre ville.</p></div>
                 </div>
                 <div className="space-y-2">
-                  <Label>Types de prestation proposés</Label>
-                  <div className="flex flex-wrap gap-2">
-                    {SERVICE_TYPES.map(s => {
-                      const active = editProfile.service_types.includes(s.slug);
-                      return (
-                        <button
-                          key={s.slug}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => setEditProfile(p => ({
-                            ...p,
-                            service_types: active
-                              ? p.service_types.filter(v => v !== s.slug)
-                              : [...p.service_types, s.slug],
-                          }))}
-                          className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${active ? "bg-accent text-accent-foreground border-accent" : "bg-background text-muted-foreground border-border hover:text-foreground"}`}
-                        >
-                          {s.label}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <Label>Prestations proposées</Label>
+                  <SelectableChips options={SERVICE_TYPES} values={editProfile.service_types} onChange={values => setEditProfile(current => ({ ...current, service_types: values }))} />
                   <p className="text-xs text-muted-foreground">Ces prestations déterminent votre visibilité dans la recherche de la page d'accueil.</p>
                 </div>
+              </ProfileSection>
 
+              <ProfileSection id="specialties" title="Vos spécialités" description="Aidez les clients à trouver une expérience parfaitement adaptée à leurs besoins.">
                 {([
                   { key: "event_types" as const, label: "Types d'événement", options: EVENT_TYPES, hint: "Les occasions pour lesquelles vous intervenez." },
                   { key: "dietary_options" as const, label: "Régimes alimentaires pris en charge", options: DIETARY_OPTIONS, hint: "Les régimes que vous savez respecter." },
@@ -538,35 +532,27 @@ const ChefDashboard = () => {
                 ]).map(group => (
                   <div key={group.key} className="space-y-2">
                     <Label>{group.label}</Label>
-                    <div className="flex flex-wrap gap-2">
-                      {group.options.map(o => {
-                        const active = editProfile[group.key].includes(o.slug);
-                        return (
-                          <button
-                            key={o.slug}
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() => setEditProfile(p => ({
-                              ...p,
-                              [group.key]: active
-                                ? p[group.key].filter(v => v !== o.slug)
-                                : [...p[group.key], o.slug],
-                            }))}
-                            className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${active ? "bg-accent text-accent-foreground border-accent" : "bg-background text-muted-foreground border-border hover:text-foreground"}`}
-                          >
-                            {o.label}
-                          </button>
-                        );
-                      })}
-                    </div>
+                    <SelectableChips options={group.options} values={editProfile[group.key]} onChange={values => setEditProfile(current => ({ ...current, [group.key]: values }))} />
                     <p className="text-xs text-muted-foreground">{group.hint}</p>
                   </div>
                 ))}
-                <div className="space-y-2"><Label>Types de cuisine (séparés par des virgules)</Label><Input value={editProfile.cuisine_types} onChange={e => setEditProfile(p => ({ ...p, cuisine_types: e.target.value }))} placeholder="Française, Italienne, Fusion..." /></div>
-                <div className="space-y-2"><Label>Formation</Label><Textarea value={editProfile.training} onChange={e => setEditProfile(p => ({ ...p, training: e.target.value }))} /></div>
-                <div className="space-y-2"><Label>Bio</Label><Textarea value={editBio} onChange={e => setEditBio(e.target.value)} placeholder="Parlez de vous..." rows={4} /></div>
-                <div className="space-y-2"><Label>Rayon de déplacement (km)</Label><Input type="number" value={editProfile.travel_radius_km} onChange={e => setEditProfile(p => ({ ...p, travel_radius_km: parseInt(e.target.value) }))} /></div>
-                <Button onClick={handleSaveProfile} className="bg-accent text-accent-foreground hover:bg-terracotta-dark rounded-lg">Enregistrer</Button>
+                <div className="space-y-2"><Label>Types de cuisine</Label><Input value={editProfile.cuisine_types} onChange={e => setEditProfile(p => ({ ...p, cuisine_types: e.target.value }))} placeholder="Française, Italienne, Fusion..." /><p className="text-xs text-muted-foreground">Séparez chaque type de cuisine par une virgule.</p></div>
+              </ProfileSection>
+
+              <ProfileSection id="presentation" title="Présentation" description="Votre parcours donne de la profondeur et de la crédibilité à votre profil.">
+                <div className="space-y-2"><Label>Votre parcours</Label><Textarea value={editProfile.training} onChange={e => setEditProfile(p => ({ ...p, training: e.target.value }))} rows={5} /><p className="text-xs text-muted-foreground">Restaurants, écoles, hôtels, expériences…</p></div>
+                {chefProfile?.years_experience != null && <div className="mt-5 rounded-lg bg-muted/40 p-4"><p className="text-xs font-medium text-muted-foreground">Expérience</p><p className="mt-1 font-semibold text-foreground">{chefProfile.years_experience} ans d’expérience</p></div>}
+              </ProfileSection>
+
+              <ProfileSection id="availability" title="Disponibilités" description="Cet espace accueillera prochainement la gestion détaillée de votre agenda.">
+                <div className="flex items-start gap-4 rounded-lg border border-dashed border-border bg-muted/20 p-5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card text-accent"><CalendarDays size={19} /></div>
+                  <div><div className="flex flex-wrap items-center gap-2"><h3 className="font-semibold text-foreground">Aucune disponibilité renseignée</h3><span className="rounded-full bg-muted px-2 py-1 text-[11px] font-medium text-muted-foreground">À compléter</span></div><p className="mt-1 text-sm leading-6 text-muted-foreground">La gestion de votre calendrier sera disponible dans une prochaine évolution.</p></div>
+                </div>
+              </ProfileSection>
+
+              <div className="sticky bottom-20 z-20 flex justify-end border-t border-border bg-background/95 py-4 backdrop-blur lg:bottom-0">
+                <Button onClick={handleSaveProfile} className="btn-brand-olive px-7">Enregistrer mon profil</Button>
               </div>
             </div>
           )}
