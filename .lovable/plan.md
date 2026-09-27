@@ -7,12 +7,14 @@ Transformer l’espace chef en tableau de bord premium, pédagogique et plus viv
 - Conserver la direction artistique actuelle : blanc, charbon, vert de marque, Playfair Display et DM Sans.
 - Ne pas ajouter la duplication de menu, car elle nécessiterait une nouvelle logique métier.
 - Afficher uniquement les badges calculables avec les données déjà chargées : demandes de réservation et candidatures extras.
-- Ajouter une section « Disponibilités » visible dès maintenant, basée sur les disponibilités existantes, et structurée pour accueillir plus tard un calendrier complet sans changer la navigation.
+- Ajouter une section visuelle « Disponibilités » sans calendrier, sans lecture de données et sans logique métier, structurée pour accueillir plus tard cette fonctionnalité.
 
-## 1. Structure générale du tableau de bord
-- Clarifier la hiérarchie du menu latéral et de la navigation mobile sans changer les onglets existants.
+## 1. Nouvelle page Tableau de bord
+- Ajouter « Tableau de bord » comme première vue et vue initiale de l’espace chef.
+- Afficher le pourcentage de complétion, les menus publiés, les brouillons, les demandes en attente, les réservations confirmées et les revenus à partir des données déjà chargées.
+- Ajouter les raccourcis « Créer un menu », « Publier une mission » et « Compléter mon profil ».
+- Clarifier la hiérarchie du menu latéral et de la navigation mobile sans retirer les onglets existants.
 - Ajouter les badges non nuls sur « Demandes » et « Extras » uniquement.
-- Conserver les contenus et actions actuels de chaque onglet.
 - Harmoniser titres, espacements, bordures, ombres et états de chargement avec les composants existants.
 
 ## 2. États vides guidés
@@ -29,18 +31,20 @@ Les illustrations seront des compositions légères d’icônes existantes, sans
 Ajouter en tête de l’onglet Profil une carte avec :
 - pourcentage calculé côté interface à partir des données déjà disponibles ;
 - barre de progression ;
-- checklist : Photo, Présentation, Ville, Prestations, Menu publié, Disponibilités, Compte de paiement ;
+- checklist : Photo de profil, Présentation / Bio, Ville, Prestations proposées, Au moins un menu publié, Compte de paiement ;
+- ne pas compter les disponibilités ;
+- afficher la vérification d’identité comme étape future uniquement si un état fiable est déjà disponible, sans l’intégrer artificiellement au pourcentage ;
 - éléments incomplets cliquables vers leur section ou onglet correspondant.
 
 Le statut du compte de paiement sera exposé par le composant de paiement existant, sans modifier son fonctionnement. Le calcul est purement indicatif et n’est pas enregistré.
 
 ## 4. Profil découpé en sections
 Réorganiser le formulaire existant, sans supprimer ni ajouter de champ :
-- Informations générales : photo, phrase d’accroche, présentation, ville.
-- Activité : spécialité, prix, rayon, prestations.
-- Cuisine : types de cuisine, régimes, services complémentaires et types d’événement.
-- Expérience : parcours et années d’expérience en lecture si non modifiable actuellement.
-- Disponibilités : résumé des jours renseignés, état « À compléter » ou « X disponibilité(s) renseignée(s) », espace réservé au futur calendrier.
+- Informations personnelles : photo, phrase d’accroche et ville.
+- Votre activité : spécialité, prix, rayon et prestations.
+- Vos spécialités : types de cuisine, régimes, services complémentaires et types d’événement.
+- Présentation : bio, parcours et années d’expérience en lecture si non modifiable actuellement.
+- Disponibilités : placeholder « À compléter » / « Aucune disponibilité renseignée », sans calendrier, requête ou action fonctionnelle.
 
 Conserver un seul bouton d’enregistrement et la sauvegarde actuelle. Renommer les libellés demandés et ajouter les aides courtes.
 
@@ -66,7 +70,8 @@ Ajouter :
 
 ## 7. Liste des menus
 Faire évoluer les cartes existantes pour mieux afficher :
-- photo, nom, prix, minimum et maximum de personnes, nombre de plats et statut ;
+- résumé au-dessus de la liste : menus publiés et brouillons ;
+- photo, nom, prix, minimum et maximum de personnes, nombre de plats, statut et date de dernière modification ;
 - actions Modifier et Supprimer, plus le contrôle de publication déjà existant ;
 - aucune action « Dupliquer ».
 
@@ -85,7 +90,7 @@ Faire évoluer les cartes existantes pour mieux afficher :
 
 ## Contraintes techniques
 - Aucun changement de schéma, migration, règle d’accès, fonction distante, paiement, authentification ou route.
-- Aucune modification des requêtes métier existantes ; seule la lecture de `chef_availability` sera ajoutée pour alimenter la nouvelle section demandée.
+- Aucune modification ni ajout de requête métier ; la section Disponibilités reste entièrement visuelle.
 - Aucun nouveau paquet.
 - Les actions de checklist changent uniquement l’onglet actif ou font défiler vers une section existante.
 - Les composants restent accessibles au clavier, avec libellés explicites et états de progression annoncés.
