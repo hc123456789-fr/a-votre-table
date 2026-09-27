@@ -212,24 +212,82 @@ const ChefDashboard = () => {
           </nav>
         </aside>
 
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-card border-t border-border flex z-40">
-          {tabs.slice(0, 5).map(t => (
+        <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-card border-t border-border flex overflow-x-auto z-40">
+          {tabs.map(t => (
             <button key={t.key} onClick={() => setTab(t.key)}
-              className={`flex-1 flex flex-col items-center gap-1 py-3 text-xs font-medium ${tab === t.key ? "text-accent" : "text-muted-foreground"}`}>
+              className={`min-w-[76px] flex-1 flex flex-col items-center gap-1 py-3 text-[11px] font-medium ${tab === t.key ? "text-accent" : "text-muted-foreground"}`}>
               <t.icon size={18} /> {t.label}
             </button>
           ))}
         </div>
 
         <main className="flex-1 p-6 lg:p-10 pb-24 lg:pb-10">
+          {tab === "overview" && (
+            <div className="mx-auto max-w-6xl space-y-8">
+              <div>
+                <p className="text-sm text-muted-foreground">Bonjour {profile?.full_name?.split(" ")[0] || "Chef"}</p>
+                <h1 className="mt-1 font-serif text-3xl font-bold text-foreground">Tableau de bord</h1>
+                <p className="mt-2 text-sm text-muted-foreground">Retrouvez l’essentiel de votre activité et les prochaines étapes.</p>
+              </div>
+
+              <ProfileProgress items={profileItems} compact />
+
+              <section aria-labelledby="activity-title">
+                <div className="mb-4 flex items-end justify-between">
+                  <div>
+                    <p className="text-xs font-semibold uppercase text-muted-foreground">Activité</p>
+                    <h2 id="activity-title" className="mt-1 font-serif text-xl font-bold text-foreground">Demandes et réservations</h2>
+                  </div>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <button onClick={() => setTab("requests")} className="group rounded-lg border border-border bg-card p-5 text-left shadow-soft transition-colors hover:border-accent/30">
+                    <div className="flex items-center justify-between"><Clock size={20} className="text-accent" /><ArrowRight size={16} className="text-muted-foreground transition-transform group-hover:translate-x-1" /></div>
+                    <p className="mt-5 font-serif text-3xl font-bold text-foreground">{pendingBookings.length}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Demandes en attente</p>
+                  </button>
+                  <button onClick={() => setTab("bookings")} className="group rounded-lg border border-border bg-card p-5 text-left shadow-soft transition-colors hover:border-accent/30">
+                    <div className="flex items-center justify-between"><Calendar size={20} className="text-accent" /><ArrowRight size={16} className="text-muted-foreground transition-transform group-hover:translate-x-1" /></div>
+                    <p className="mt-5 font-serif text-3xl font-bold text-foreground">{confirmedBookings.length}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Réservations confirmées</p>
+                  </button>
+                </div>
+              </section>
+
+              <section aria-labelledby="menus-summary-title">
+                <div className="mb-4 flex items-end justify-between">
+                  <div><p className="text-xs font-semibold uppercase text-muted-foreground">Offre</p><h2 id="menus-summary-title" className="mt-1 font-serif text-xl font-bold text-foreground">Menus</h2></div>
+                  <Button variant="ghost" size="sm" onClick={() => setTab("menus")}>Voir les menus <ArrowRight size={14} className="ml-1.5" /></Button>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="rounded-lg border border-border bg-card p-5"><p className="font-serif text-3xl font-bold text-foreground">{publishedMenus.length}</p><p className="mt-1 text-sm text-muted-foreground">Publiés</p></div>
+                  <div className="rounded-lg border border-border bg-card p-5"><p className="font-serif text-3xl font-bold text-foreground">{draftMenus.length}</p><p className="mt-1 text-sm text-muted-foreground">Brouillons</p></div>
+                </div>
+              </section>
+
+              <section aria-labelledby="revenue-summary-title">
+                <div className="mb-4"><p className="text-xs font-semibold uppercase text-muted-foreground">Paiements</p><h2 id="revenue-summary-title" className="mt-1 font-serif text-xl font-bold text-foreground">Revenus</h2></div>
+                <button onClick={() => setTab("earnings")} className="group flex w-full items-center justify-between rounded-lg border border-border bg-card p-5 text-left shadow-soft transition-colors hover:border-accent/30">
+                  <div><p className="font-serif text-3xl font-bold text-foreground">{totalRevenue}€</p><p className="mt-1 text-sm text-muted-foreground">{completedBookings.length} prestation{completedBookings.length > 1 ? "s" : ""} terminée{completedBookings.length > 1 ? "s" : ""}</p></div>
+                  <ArrowRight size={18} className="text-muted-foreground transition-transform group-hover:translate-x-1" />
+                </button>
+              </section>
+
+              <section aria-labelledby="quick-actions-title">
+                <h2 id="quick-actions-title" className="font-serif text-xl font-bold text-foreground">Actions rapides</h2>
+                <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                  <Button onClick={() => setTab("menus")} className="btn-brand-olive h-auto justify-start px-5 py-4"><Plus size={17} className="mr-2" />Créer un menu</Button>
+                  <Button asChild variant="outline" className="h-auto justify-start px-5 py-4"><Link to="/extras-jobs/post"><Briefcase size={17} className="mr-2" />Publier une mission</Link></Button>
+                  <Button variant="outline" onClick={() => setTab("profile")} className="h-auto justify-start px-5 py-4"><UserRound size={17} className="mr-2" />Compléter mon profil</Button>
+                </div>
+              </section>
+            </div>
+          )}
+
           {tab === "requests" && (
             <div className="space-y-6">
               <h1 className="font-serif text-3xl font-bold text-foreground">Demandes de réservation</h1>
               {pendingBookings.length === 0 ? (
-                <div className="bg-card rounded-xl border border-border p-12 text-center">
-                  <Clock size={40} className="mx-auto text-muted-foreground/30 mb-4" />
-                  <p className="text-muted-foreground">Aucune demande en attente.</p>
-                </div>
+                <GuidedEmptyState icon={Clock} title="Aucune demande pour le moment" description="Les nouvelles demandes de réservation apparaîtront ici. Lorsqu’un client réservera votre profil, vous pourrez accepter ou refuser la demande." actionLabel="Compléter mon profil" onAction={() => setTab("profile")} />
               ) : (
                 <div className="space-y-4">
                   {pendingBookings.map(b => (
@@ -270,9 +328,7 @@ const ChefDashboard = () => {
             <div className="space-y-6">
               <h1 className="font-serif text-3xl font-bold text-foreground">Réservations confirmées</h1>
               {confirmedBookings.length === 0 ? (
-                <div className="bg-card rounded-xl border border-border p-12 text-center">
-                  <p className="text-muted-foreground">Aucune réservation confirmée.</p>
-                </div>
+                <GuidedEmptyState icon={Calendar} title="Vos réservations apparaîtront ici" description="Une fois une demande acceptée, vous retrouverez ici toutes les informations de votre prestation." steps={["Publier un menu", "Recevoir une demande", "Confirmer", "Être payé"]} actionLabel="Voir mes menus" onAction={() => setTab("menus")} />
               ) : (
                 <div className="space-y-3">
                   {confirmedBookings.map(b => (
@@ -359,10 +415,7 @@ const ChefDashboard = () => {
 
               {/* Job listings */}
               {jobPostings.length === 0 ? (
-                <div className="bg-card rounded-xl border border-border p-12 text-center">
-                  <Briefcase size={40} className="mx-auto text-muted-foreground/30 mb-4" />
-                  <p className="text-muted-foreground">Aucune annonce publiée.</p>
-                </div>
+                <GuidedEmptyState icon={Briefcase} title="Trouvez votre prochaine équipe" description="Publiez une mission pour recevoir les candidatures d’extras disponibles et qualifiés." actionLabel="Publier une mission" onAction={() => { window.location.href = "/extras-jobs/post"; }} />
               ) : (
                 <div className="space-y-3">
                   {jobPostings.map(j => {
@@ -394,7 +447,7 @@ const ChefDashboard = () => {
           {tab === "earnings" && (
             <div className="space-y-6">
               <h1 className="font-serif text-3xl font-bold text-foreground">Revenus</h1>
-              <ChefPayoutSetup />
+              <ChefPayoutSetup onReadyChange={setPaymentReady} />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
                 <div className="bg-card rounded-xl border border-border p-6 text-center">
@@ -412,6 +465,9 @@ const ChefDashboard = () => {
                   <p className="text-sm text-muted-foreground mt-1">À venir</p>
                 </div>
               </div>
+              {completedBookings.length === 0 && (
+                <GuidedEmptyState icon={TrendingUp} title="Vos premiers revenus commencent par un menu" description="Vos paiements apparaîtront ici une fois vos premières prestations terminées. Publiez votre premier menu afin de commencer à recevoir des réservations." actionLabel="Créer un menu" onAction={() => setTab("menus")} />
+              )}
             </div>
           )}
 
