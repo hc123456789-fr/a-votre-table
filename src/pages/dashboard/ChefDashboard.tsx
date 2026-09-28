@@ -18,6 +18,7 @@ import GuidedEmptyState from "@/components/dashboard/GuidedEmptyState";
 import ProfileProgress, { type ProgressItem } from "@/components/dashboard/ProfileProgress";
 import ProfileSection from "@/components/dashboard/ProfileSection";
 import SelectableChips from "@/components/dashboard/SelectableChips";
+import QuickActions from "@/components/dashboard/QuickActions";
 
 
 const sb = supabase as any;
@@ -272,14 +273,11 @@ const ChefDashboard = () => {
                 </button>
               </section>
 
-              <section aria-labelledby="quick-actions-title">
-                <h2 id="quick-actions-title" className="font-serif text-xl font-bold text-foreground">Actions rapides</h2>
-                <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                  <Button onClick={() => setTab("menus")} className="btn-brand-olive h-auto justify-start px-5 py-4"><Plus size={17} className="mr-2" />Créer un menu</Button>
-                  <Button asChild variant="outline" className="h-auto justify-start px-5 py-4"><Link to="/extras-jobs/post"><Briefcase size={17} className="mr-2" />Publier une mission</Link></Button>
-                  <Button variant="outline" onClick={() => setTab("profile")} className="h-auto justify-start px-5 py-4"><UserRound size={17} className="mr-2" />Compléter mon profil</Button>
-                </div>
-              </section>
+              <QuickActions actions={[
+                { label: "Créer un menu", description: "Ajoutez une nouvelle proposition à votre offre.", icon: Plus, onClick: () => setTab("menus") },
+                { label: "Publier une mission", description: "Trouvez un extra pour votre prochaine prestation.", icon: Briefcase, onClick: () => window.location.assign("/extras-jobs/post") },
+                { label: "Compléter mon profil", description: "Présentez votre activité et vos spécialités.", icon: UserRound, onClick: () => setTab("profile") },
+              ]} />
             </div>
           )}
 

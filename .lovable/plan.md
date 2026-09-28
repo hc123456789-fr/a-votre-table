@@ -28,6 +28,7 @@ Transformer la première vue Extra en tableau de bord premium et pédagogique, t
 
 5. **Navigation et vérification**
    - Conserver tous les onglets, ajouter seulement les badges non nuls issus des candidatures déjà chargées, et affiner les états actifs.
+   - Mutualiser autant que possible les composants visuels équivalents avec l’espace Chef : progression, statistiques, états vides, actions rapides et badges, sans modifier les comportements propres à chaque espace.
    - Vérifier les vues vides et renseignées par inspection locale, puis tester ordinateur et mobile, navigation, profil et actions existantes.
 
 ## Fichiers concernés
