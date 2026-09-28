@@ -11,8 +11,8 @@
 
 - [ ] Refonte UX visuelle de l’espace extra
   - [ ] Ajouter le Tableau de bord comme première vue
-  - [ ] Ajouter progression, statistiques, actions rapides et parcours pédagogique
+  - [ ] Ajouter progression basée uniquement sur le profil, statistiques fiables, conseil local, actions rapides et parcours pédagogique
   - [ ] Remplacer les états vides par des états guidés
-  - [ ] Structurer le profil sans supprimer de champs
+  - [ ] Structurer le profil, le CV et la galerie sans supprimer de champs ni modifier les uploads
   - [ ] Affiner cartes missions, revenus et navigation
   - [ ] Vérifier les états avec et sans données sur ordinateur et mobile
