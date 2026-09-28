@@ -6,9 +6,9 @@ Transformer la première vue Extra en tableau de bord premium et pédagogique, t
 ## Mise en œuvre
 1. **Accueil Tableau de bord**
    - Ajouter un onglet initial « Tableau de bord ».
-   - Calculer localement la progression à partir de la photo, bio, compétences, niveau, taux horaire et candidatures déjà chargés.
-   - Afficher les cinq indicateurs demandés uniquement avec les données disponibles ; les revenus et missions terminées restent à zéro si aucune donnée chargée ne permet un autre calcul fiable.
-   - Ajouter les trois raccourcis et la frise pédagogique en cinq étapes.
+   - Calculer localement la progression uniquement à partir de la photo, bio, compétences, niveau, taux horaire et CV déjà chargés. Les candidatures restent un indicateur d’activité séparé.
+   - Afficher les cinq indicateurs demandés uniquement avec les données disponibles ; pour les revenus ou missions terminées non calculables, afficher « Aucune donnée pour le moment » plutôt qu’un zéro trompeur.
+   - Ajouter les trois raccourcis, la frise pédagogique en cinq étapes et un conseil local déterminé par le premier élément de profil manquant.
 
 2. **États vides guidés**
    - Réutiliser le composant d’état vide existant pour Missions et Candidatures.
@@ -17,8 +17,9 @@ Transformer la première vue Extra en tableau de bord premium et pédagogique, t
 
 3. **Profil**
    - Ajouter la progression en tête du profil, sans compter les disponibilités.
-   - Répartir les champs existants dans quatre sections : Informations personnelles, Présentation, Compétences, Disponibilité professionnelle.
-   - Conserver CV, galerie, uploads et bouton Enregistrer avec leurs comportements actuels.
+   - Répartir les champs existants dans cinq sections : Informations personnelles, Présentation, Compétences, Informations professionnelles et Galerie.
+   - Intégrer le CV avec le taux horaire dans les informations professionnelles, et les photos dans la Galerie.
+   - Conserver tous les uploads et le bouton Enregistrer avec leurs comportements actuels.
 
 4. **Missions, candidatures et revenus**
    - Renforcer la hiérarchie visuelle des cartes avec les informations déjà chargées : rôle/titre, date, lieu, rémunération, durée et statut.
