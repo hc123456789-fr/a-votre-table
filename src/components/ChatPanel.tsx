@@ -25,7 +25,11 @@ interface Conversation {
 
 const sb = supabase as any;
 
-const ChatPanel = () => {
+interface ChatPanelProps {
+  emptyDescription?: string;
+}
+
+const ChatPanel = ({ emptyDescription = "Vos échanges apparaîtront ici." }: ChatPanelProps) => {
   const { user } = useAuth();
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activePartner, setActivePartner] = useState<string | null>(null);
@@ -199,8 +203,8 @@ const ChatPanel = () => {
           <div className="bg-card rounded-xl border border-border p-12 text-center">
             <MessageSquare size={40} className="mx-auto text-muted-foreground/30 mb-4" />
             <p className="text-muted-foreground">Aucune conversation pour le moment.</p>
-            <p className="text-sm text-muted-foreground mt-1">
-              Vos échanges apparaîtront ici.
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">
+              {emptyDescription}
             </p>
           </div>
         ) : (
