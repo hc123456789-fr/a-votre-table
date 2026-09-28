@@ -11,7 +11,7 @@
 
 - [ ] Refonte UX visuelle de l’espace extra
   - [ ] Ajouter le Tableau de bord comme première vue
-  - [ ] Ajouter progression basée uniquement sur le profil, statistiques fiables, conseil local, actions rapides et parcours pédagogique
+  - [ ] Ajouter progression basée uniquement sur le profil et les cinq indicateurs confirmés : missions disponibles, candidatures, acceptées, revenus, terminées
   - [ ] Remplacer les états vides par des états guidés
   - [ ] Structurer le profil, le CV et la galerie sans supprimer de champs ni modifier les uploads
   - [ ] Affiner cartes missions, revenus et navigation
