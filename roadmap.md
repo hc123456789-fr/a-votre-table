@@ -11,7 +11,7 @@
 
 - [ ] Refonte UX visuelle de l’espace extra
   - [ ] Ajouter le Tableau de bord comme première vue
-  - [ ] Ajouter progression basée uniquement sur le profil et les cinq indicateurs confirmés : missions disponibles, candidatures, acceptées, revenus, terminées
+  - [ ] Afficher exactement cinq indicateurs : Missions disponibles, Candidatures envoyées, Missions acceptées, Revenus, Missions terminées ; afficher « Aucune donnée pour le moment » lorsque les données déjà chargées ne permettent pas le calcul, sans nouvelle requête
   - [ ] Remplacer les états vides par des états guidés
   - [ ] Structurer le profil, le CV et la galerie sans supprimer de champs ni modifier les uploads
   - [ ] Affiner cartes missions, revenus et navigation

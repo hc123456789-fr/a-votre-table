@@ -7,7 +7,8 @@ Transformer la première vue Extra en tableau de bord premium et pédagogique, t
 1. **Accueil Tableau de bord**
    - Ajouter un onglet initial « Tableau de bord ».
    - Calculer localement la progression uniquement à partir de la photo, bio, compétences, niveau, taux horaire et CV déjà chargés. Les candidatures restent un indicateur d’activité séparé.
-   - Afficher les cinq indicateurs demandés uniquement avec les données disponibles ; pour les revenus ou missions terminées non calculables, afficher « Aucune donnée pour le moment » plutôt qu’un zéro trompeur.
+   - Afficher exactement cinq indicateurs : **Missions disponibles**, **Candidatures envoyées**, **Missions acceptées**, **Revenus** et **Missions terminées**.
+   - Calculer chaque indicateur uniquement depuis les données déjà chargées. Lorsqu’un calcul fiable est impossible, afficher **« Aucune donnée pour le moment »** sans ajouter de nouvelle requête.
    - Ajouter les trois raccourcis, la frise pédagogique en cinq étapes et un conseil local déterminé par le premier élément de profil manquant.
 
 2. **États vides guidés**
