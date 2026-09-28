@@ -15,4 +15,5 @@
   - [ ] Remplacer les états vides par des états guidés
   - [ ] Structurer le profil, le CV et la galerie sans supprimer de champs ni modifier les uploads
   - [ ] Affiner cartes missions, revenus et navigation
+  - [ ] Mutualiser les composants visuels Chef/Extra lorsque leurs présentations sont équivalentes, sans modifier leurs comportements propres
   - [ ] Vérifier les états avec et sans données sur ordinateur et mobile
