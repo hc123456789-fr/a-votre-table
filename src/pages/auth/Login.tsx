@@ -195,15 +195,31 @@ const Login = () => {
         </div>
       </div>
 
-      {/* Right — decorative */}
-      <div className="hidden lg:block lg:w-1/2 bg-primary relative overflow-hidden">
+      {/* Right — photo */}
+      <div className="hidden lg:block lg:w-1/2 relative overflow-hidden bg-primary">
+        <img
+          src={heroImage}
+          alt="Chef dressant une assiette gastronomique en cuisine"
+          className="absolute inset-0 w-full h-full object-cover animate-ken-burns"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to top, rgba(10, 6, 3, 0.65) 0%, rgba(10, 6, 3, 0.55) 50%, rgba(10, 6, 3, 0.6) 100%)",
+          }}
+          aria-hidden="true"
+        />
         <div className="absolute inset-0 flex items-center justify-center p-12">
-          <div className="text-center space-y-6">
+          <div className="text-center space-y-6 animate-fade-in animate-delay-200">
+            <p className="text-primary-foreground/80 text-xs uppercase tracking-[0.3em] font-medium">
+              À Votre Table
+            </p>
             <h2 className="font-serif text-4xl font-semibold text-primary-foreground leading-tight">
-              Un chef,<br />chez vous.
+              Bon retour<br />à votre table.
             </h2>
-            <p className="text-primary-foreground/70 text-lg max-w-sm mx-auto">
-              Transformez votre dîner en expérience inoubliable.
+            <p className="text-primary-foreground/80 text-lg max-w-sm mx-auto">
+              Vos chefs, vos réservations et vos messages vous attendent.
             </p>
           </div>
         </div>
