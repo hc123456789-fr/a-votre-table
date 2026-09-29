@@ -177,14 +177,30 @@ const Signup = () => {
         </div>
       </div>
 
-      <div className="hidden lg:block lg:w-1/2 bg-primary relative overflow-hidden">
+      <div className="hidden lg:block lg:w-1/2 relative overflow-hidden bg-primary">
+        <img
+          src={heroImage}
+          alt="Chef dressant une assiette gastronomique en cuisine"
+          className="absolute inset-0 w-full h-full object-cover animate-ken-burns"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to top, rgba(10, 6, 3, 0.65) 0%, rgba(10, 6, 3, 0.55) 50%, rgba(10, 6, 3, 0.6) 100%)",
+          }}
+          aria-hidden="true"
+        />
         <div className="absolute inset-0 flex items-center justify-center p-12">
-          <div className="text-center space-y-6">
+          <div className="text-center space-y-6 animate-fade-in animate-delay-200">
+            <p className="text-primary-foreground/80 text-xs uppercase tracking-[0.3em] font-medium">
+              À Votre Table
+            </p>
             <h2 className="font-serif text-4xl font-semibold text-primary-foreground leading-tight">
               Rejoignez<br />l'expérience.
             </h2>
-            <p className="text-primary-foreground/70 text-lg max-w-sm mx-auto">
-              Des centaines de chefs et extras vous attendent.
+            <p className="text-primary-foreground/80 text-lg max-w-sm mx-auto">
+              Chefs, extras et particuliers se retrouvent autour d'expériences culinaires uniques.
             </p>
           </div>
         </div>
