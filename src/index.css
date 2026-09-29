@@ -176,6 +176,16 @@ html {
   animation: slide-in-right 0.5s ease-out forwards;
 }
 
+/* Very subtle Ken Burns for full-bleed photography panels */
+@keyframes ken-burns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 24s ease-out forwards;
+}
+
 .animate-delay-100 { animation-delay: 0.1s; }
 .animate-delay-200 { animation-delay: 0.2s; }
 .animate-delay-300 { animation-delay: 0.3s; }
