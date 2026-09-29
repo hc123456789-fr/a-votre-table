@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import logo from "@/assets/logo-avt.png";
+import heroImage from "@/assets/hero-particulier-dressage.jpg";
 import { ChefHat, User, Utensils } from "lucide-react";
 
 type RoleOption = "client" | "chef" | "extra";
