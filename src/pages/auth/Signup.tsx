@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import logo from "@/assets/logo-avt.png";
-import heroImage from "@/assets/hero-particulier-dressage.jpg";
+import heroImage from "@/assets/chef-finitions.jpg.asset.json";
 import { ChefHat, User, Utensils } from "lucide-react";
 
 type RoleOption = "client" | "chef" | "extra";
@@ -179,8 +179,8 @@ const Signup = () => {
 
       <div className="hidden lg:block lg:w-1/2 relative overflow-hidden bg-primary">
         <img
-          src={heroImage}
-          alt="Chef dressant une assiette gastronomique en cuisine"
+          src={heroImage.url}
+          alt="Chef apportant les dernières finitions à plusieurs assiettes"
           className="absolute inset-0 w-full h-full object-cover animate-ken-burns"
         />
         <div
