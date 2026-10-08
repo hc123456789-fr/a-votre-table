@@ -1,10 +1,10 @@
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
-import prestation1 from "@/assets/prestation-1.jpg";
-import prestation2 from "@/assets/prestation-2.jpg";
+import prestation1 from "@/assets/brigade-dressage.jpg.asset.json";
+import prestation2 from "@/assets/preparation-herbes.jpg.asset.json";
 
 const images = [
-  { src: prestation1, alt: "Prestation dîner à domicile — dressage" },
-  { src: prestation2, alt: "Prestation dîner à domicile — plat" },
+  { src: prestation1.url, alt: "Brigade de chefs dressant des assiettes au passe", position: "object-[center_60%]" },
+  { src: prestation2.url, alt: "Préparation d’herbes fraîches sur une planche en cuisine", position: "object-center" },
 ];
 
 const PrestationsGallery = () => {
@@ -33,7 +33,7 @@ const PrestationsGallery = () => {
               <img
                 src={img.src}
                 alt={img.alt}
-                className="w-full h-72 md:h-96 object-cover"
+                                    className={`w-full h-72 md:h-96 object-cover ${img.position}`}
                 loading="lazy"
               />
             </div>
