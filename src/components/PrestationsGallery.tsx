@@ -4,7 +4,7 @@ import prestation2 from "@/assets/prestation-2.jpg.asset.json";
 
 const images = [
   { src: prestation1.url, alt: "Brigade de chefs dressant des assiettes au passe", position: "object-[center_60%]" },
-  { src: prestation2.url, alt: "Préparation d’herbes fraîches sur une planche en cuisine", position: "object-center" },
+  { src: prestation2.url, alt: "Table gastronomique dressée dans un salon privé, bougies et lampe allumées", position: "object-[center_70%]" },
 ];
 
 const PrestationsGallery = () => {
