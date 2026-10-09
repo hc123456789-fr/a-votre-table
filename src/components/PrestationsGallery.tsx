@@ -1,6 +1,6 @@
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import prestation1 from "@/assets/brigade-dressage.jpg.asset.json";
-import prestation2 from "@/assets/preparation-herbes.jpg.asset.json";
+import prestation2 from "@/assets/prestation-2.jpg.asset.json";
 
 const images = [
   { src: prestation1.url, alt: "Brigade de chefs dressant des assiettes au passe", position: "object-[center_60%]" },
