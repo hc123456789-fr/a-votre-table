@@ -1,10 +1,12 @@
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import prestation1 from "@/assets/brigade-dressage.jpg.asset.json";
 import prestation2 from "@/assets/prestation-2.jpg.asset.json";
+import prestation3 from "@/assets/chef-sachimi.jpg.asset.json";
 
 const images = [
   { src: prestation1.url, alt: "Brigade de chefs dressant des assiettes au passe", position: "object-[center_60%]" },
   { src: prestation2.url, alt: "Table gastronomique dressée dans un salon privé, bougies et lampe allumées", position: "object-[center_70%]" },
+  { src: prestation3.url, alt: "Chef préparant des pièces de saumon sur un plan de travail, fenêtre ouverte sur la végétation", position: "object-center" },
 ];
 
 const PrestationsGallery = () => {
@@ -23,7 +25,7 @@ const PrestationsGallery = () => {
           Découvrez quelques moments capturés lors de nos événements à domicile.
         </p>
 
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
           {images.map((img, index) => (
             <div
               key={index}
@@ -33,7 +35,7 @@ const PrestationsGallery = () => {
               <img
                 src={img.src}
                 alt={img.alt}
-                                    className={`w-full h-72 md:h-96 object-cover ${img.position}`}
+                                    className={`w-full h-72 md:h-[26rem] object-cover ${img.position}`}
                 loading="lazy"
               />
             </div>
