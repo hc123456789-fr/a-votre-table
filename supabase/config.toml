@@ -1,1 +1,15 @@
 project_id = "vtwmctoultyjpnpamsho"
+[functions.create-booking-payment]
+verify_jwt = false
+
+[functions.booking-payment-action]
+verify_jwt = false
+
+[functions.stripe-connect]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.expire-stale-bookings]
+verify_jwt = false

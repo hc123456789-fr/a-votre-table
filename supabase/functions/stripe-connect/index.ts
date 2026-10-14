@@ -1,6 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createStripeClient } from "../_shared/stripe.ts";
-import { getUser, serviceClient, resolveStripeEnv } from "../_shared/auth.ts";
+import { getUser, serviceClient, envFromBody, notify } from "../_shared/auth.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -38,7 +38,7 @@ Deno.serve(async (req) => {
       .maybeSingle();
     if (!chef) return json({ error: 'Profil chef introuvable' }, 404);
 
-    const stripe = createStripeClient(resolveStripeEnv());
+    const stripe = createStripeClient(envFromBody(body));
     let accountId: string | null = chef.stripe_account_id ?? null;
 
     if (action === 'status') {

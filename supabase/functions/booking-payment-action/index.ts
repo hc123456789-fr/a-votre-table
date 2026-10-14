@@ -1,6 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createStripeClient } from "../_shared/stripe.ts";
-import { getUser, serviceClient, resolveStripeEnv } from "../_shared/auth.ts";
+import { getUser, serviceClient, envFromBody, notify } from "../_shared/auth.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
       return json({ error: 'Forbidden' }, 403);
     }
 
-    const stripe = createStripeClient(resolveStripeEnv());
+    const stripe = createStripeClient(envFromBody(body));
     const pi = booking.stripe_payment_intent_id;
     const now = new Date().toISOString();
 
