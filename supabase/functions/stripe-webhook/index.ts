@@ -1,6 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createStripeClient, type StripeEnv } from "../_shared/stripe.ts";
-import { serviceClient } from "../_shared/auth.ts";
+import { serviceClient, notify } from "../_shared/auth.ts";
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -35,7 +35,13 @@ Deno.serve(async (req) => {
         ? session.payment_intent
         : session.payment_intent?.id;
 
-      if (bookingId && paymentIntentId) {
+      let authorized = false;
+      if (paymentIntentId) {
+        const intent = await stripe.paymentIntents.retrieve(paymentIntentId);
+        authorized = intent.status === 'requires_capture' || intent.status === 'succeeded';
+      }
+
+      if (bookingId && paymentIntentId && authorized) {
         const { data: booking } = await db
           .from('bookings')
           .select('id, client_id, chef_id, amount, commission, chef_payout, status')
@@ -82,6 +88,22 @@ Deno.serve(async (req) => {
     if (event.type === 'payment_intent.canceled' || event.type === 'payment_intent.payment_failed') {
       const pi = event.data.object as any;
       await db.from('transactions').update({ status: 'failed' }).eq('stripe_payment_id', pi.id);
+      if (event.type === 'payment_intent.canceled') {
+        // Covers Stripe's automatic release of an expired authorization.
+        const { data: b } = await db.from('bookings')
+          .select('id, client_id, chef_id, status')
+          .eq('stripe_payment_intent_id', pi.id).maybeSingle();
+        if (b && b.status === 'pending') {
+          await db.from('bookings').update({
+            status: 'cancelled',
+            cancel_reason: "Demande expirée : le chef n'a pas répondu à temps",
+          }).eq('id', b.id);
+          await notify(db, b.client_id, 'booking_cancelled', 'Demande expirée',
+            "Le chef n'a pas répondu à temps. L'empreinte bancaire a été libérée.", '/dashboard/client');
+          await notify(db, b.chef_id, 'booking_cancelled', 'Demande expirée',
+            "Une demande a expiré faute de réponse.", '/dashboard/chef');
+        }
+      }
     }
 
     if (event.type === 'charge.refunded') {
