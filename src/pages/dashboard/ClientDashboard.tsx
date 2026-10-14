@@ -39,6 +39,14 @@ const ClientDashboard = () => {
   const [tab, setTab] = useState("bookings");
   const [bookings, setBookings] = useState<any[]>([]);
   const [payingId, setPayingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("payment") === "success") {
+      toast({ title: "Paiement sécurisé", description: "Votre demande a été transmise au chef. Le montant ne sera débité qu'après son acceptation." });
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+  }, []);
   const [addresses, setAddresses] = useState<any[]>([]);
   const [, setLoading] = useState(true);
   const [selectedBooking, setSelectedBooking] = useState<any | null>(null);
@@ -166,8 +174,8 @@ const ClientDashboard = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="pt-16"><PaymentTestModeBanner /></div>
-      <div className="pt-20 flex">
+      <div className="pt-20"><PaymentTestModeBanner /></div>
+      <div className="flex">
         <aside className="hidden lg:block w-64 min-h-screen bg-card border-r border-border p-6 pt-8">
           <div className="mb-8">
             <p className="font-serif font-bold text-foreground text-lg">{profile?.full_name || "Mon espace"}</p>
