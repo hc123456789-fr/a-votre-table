@@ -29,6 +29,13 @@
       "when": 1790204104493,
       "tag": "0003_public_chef_availability_read",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791967339110,
+      "tag": "0004_enable_scheduling_extensions",
+      "breakpoints": true
     }
   ]
 }

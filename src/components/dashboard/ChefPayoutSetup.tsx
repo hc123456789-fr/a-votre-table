@@ -1,3 +1,4 @@
+import { safeStripeEnvironment } from "@/lib/stripe";
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -24,7 +25,7 @@ const ChefPayoutSetup = ({ onReadyChange }: ChefPayoutSetupProps) => {
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.functions.invoke("stripe-connect", {
-      body: { action: "status" },
+      body: { action: "status", environment: safeStripeEnvironment() },
     });
     if (error || data?.error) setStatus({ connected: false });
     else setStatus(data as ConnectStatus);
@@ -44,7 +45,7 @@ const ChefPayoutSetup = ({ onReadyChange }: ChefPayoutSetupProps) => {
   const openLink = async (action: "onboard" | "dashboard") => {
     setWorking(true);
     const { data, error } = await supabase.functions.invoke("stripe-connect", {
-      body: { action, returnUrl: `${window.location.origin}/dashboard/chef` },
+      body: { action, returnUrl: `${window.location.origin}/dashboard/chef`, environment: safeStripeEnvironment() },
     });
     setWorking(false);
     if (error || data?.error || !data?.url) {

@@ -1,6 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createStripeClient } from "../_shared/stripe.ts";
-import { getUser, serviceClient, resolveStripeEnv } from "../_shared/auth.ts";
+import { getUser, serviceClient, envFromBody, notify } from "../_shared/auth.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
       return json({ error: 'Forbidden' }, 403);
     }
 
-    const stripe = createStripeClient(resolveStripeEnv());
+    const stripe = createStripeClient(envFromBody(body));
     const pi = booking.stripe_payment_intent_id;
     const now = new Date().toISOString();
 
@@ -58,6 +58,8 @@ Deno.serve(async (req) => {
       }
       await db.from('bookings').update({ status: 'paid', payment_captured_at: now }).eq('id', booking.id);
       await db.from('transactions').update({ status: 'completed' }).eq('stripe_payment_id', pi);
+      await notify(db, booking.client_id, 'booking_accepted', 'Réservation confirmée',
+        'Le chef a accepté votre demande. Votre paiement a été débité.', '/dashboard/client');
       return json({ ok: true, status: 'paid' });
     }
 
@@ -128,6 +130,19 @@ Deno.serve(async (req) => {
         : {}),
       ...(refunded ? { payment_refunded_at: now } : {}),
     }).eq('id', booking.id);
+
+    if (action === 'decline') {
+      await notify(db, booking.client_id, 'booking_declined', 'Demande refusée',
+        refunded ? 'Le chef a refusé votre demande. Vous avez été remboursé.' : "Le chef a refusé votre demande. L'empreinte bancaire a été libérée.",
+        '/dashboard/client');
+    } else {
+      const other = isClient ? booking.chef_id : booking.client_id;
+      await notify(db, other, 'booking_cancelled', 'Réservation annulée',
+        depositKept > 0
+          ? `Annulation tardive : une caution de ${(depositKept / 100).toFixed(2)}€ est conservée.`
+          : (isClient ? 'Le client a annulé sa réservation.' : 'Le chef a annulé la réservation. Votre paiement a été libéré ou remboursé.'),
+        isClient ? '/dashboard/chef' : '/dashboard/client');
+    }
 
     return json({
       ok: true,

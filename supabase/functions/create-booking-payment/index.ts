@@ -1,6 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createStripeClient } from "../_shared/stripe.ts";
-import { getUser, serviceClient, resolveStripeEnv } from "../_shared/auth.ts";
+import { getUser, serviceClient, envFromBody, notify } from "../_shared/auth.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -33,7 +33,7 @@ Deno.serve(async (req) => {
     if (booking.payment_captured_at) return json({ error: 'Booking already paid' }, 409);
     if (!booking.amount || Number(booking.amount) <= 0) return json({ error: 'Booking amount not computed' }, 409);
 
-    const stripe = createStripeClient(resolveStripeEnv());
+    const stripe = createStripeClient(envFromBody(body));
     const amountCents = Math.round(Number(booking.amount) * 100);
     const feeCents = Math.round(amountCents * 0.15);
 
