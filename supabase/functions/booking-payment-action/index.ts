@@ -142,10 +142,6 @@ Deno.serve(async (req) => {
           ? `Annulation tardive : une caution de ${(depositKept / 100).toFixed(2)}€ est conservée.`
           : (isClient ? 'Le client a annulé sa réservation.' : 'Le chef a annulé la réservation. Votre paiement a été libéré ou remboursé.'),
         isClient ? '/dashboard/chef' : '/dashboard/client');
-      if (isChef && pi) {
-        await notify(db, booking.client_id, 'payment_received', 'Remboursement',
-          refunded ? 'Votre paiement a été remboursé.' : "L'empreinte bancaire a été libérée.", '/dashboard/client');
-      }
     }
 
     return json({
