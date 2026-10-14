@@ -10,6 +10,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
+import BookingPaymentStep from "@/components/booking/BookingPaymentStep";
+import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import ChatPanel from "@/components/ChatPanel";
 import ImageUploadButton from "@/components/upload/ImageUploadButton";
 
@@ -36,6 +38,7 @@ const ClientDashboard = () => {
   const { toast } = useToast();
   const [tab, setTab] = useState("bookings");
   const [bookings, setBookings] = useState<any[]>([]);
+  const [payingId, setPayingId] = useState<string | null>(null);
   const [addresses, setAddresses] = useState<any[]>([]);
   const [, setLoading] = useState(true);
   const [selectedBooking, setSelectedBooking] = useState<any | null>(null);
@@ -163,6 +166,7 @@ const ClientDashboard = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <div className="pt-16"><PaymentTestModeBanner /></div>
       <div className="pt-20 flex">
         <aside className="hidden lg:block w-64 min-h-screen bg-card border-r border-border p-6 pt-8">
           <div className="mb-8">
@@ -212,7 +216,7 @@ const ClientDashboard = () => {
                       >
                         <div className="flex-1 min-w-0">
                           <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${statusLabels[b.status]?.color}`}>
-                            {statusLabels[b.status]?.label}
+                            {needsClientPayment(b) ? "Paiement à finaliser" : statusLabels[b.status]?.label}
                           </span>
                           <p className="font-serif font-bold text-foreground mt-1">
                             {new Date(b.event_date).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long" })}
@@ -312,7 +316,7 @@ const ClientDashboard = () => {
 
       {/* Booking detail modal */}
       {selectedBooking && (
-        <div className="fixed inset-0 bg-foreground/60 z-50 flex items-center justify-center p-4" onClick={() => setSelectedBooking(null)}>
+        <div className="fixed inset-0 bg-foreground/60 z-50 flex items-center justify-center p-4" onClick={() => { setSelectedBooking(null); setPayingId(null); }}>
           <div className="bg-card rounded-xl border border-border p-6 max-w-lg w-full max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between mb-4">
               <div>
@@ -345,6 +349,23 @@ const ClientDashboard = () => {
               )}
               {selectedBooking.cancel_reason && <p className="text-muted-foreground"><b>Motif annulation :</b> {selectedBooking.cancel_reason}</p>}
             </div>
+
+            {needsClientPayment(selectedBooking) && (
+              <div className="mt-6 space-y-3">
+                <p className="text-sm text-muted-foreground">Votre demande n'est transmise au chef qu'une fois le paiement sécurisé.</p>
+                {payingId === selectedBooking.id ? (
+                  <BookingPaymentStep
+                    bookingId={selectedBooking.id}
+                    amount={Number(selectedBooking.amount ?? 0)}
+                    returnUrl={`${window.location.origin}/dashboard/client?payment=success`}
+                  />
+                ) : (
+                  <Button className="btn-brand-olive rounded-lg w-full" onClick={() => setPayingId(selectedBooking.id)}>
+                    Finaliser le paiement
+                  </Button>
+                )}
+              </div>
+            )}
 
             <div className="flex gap-2 mt-6">
               {canCancel(selectedBooking) ? (
