@@ -1,3 +1,4 @@
+import { safeStripeEnvironment, isVisibleToChef } from "@/lib/stripe";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -73,7 +74,7 @@ const ChefDashboard = () => {
       sb.from("job_postings").select("*").eq("chef_id", user!.id).order("event_date", { ascending: false }),
       sb.from("menus").select("id, is_published, updated_at").eq("chef_id", user!.id),
     ]);
-    setBookings(bookingRes.data || []);
+    setBookings((bookingRes.data || []).filter(isVisibleToChef));
     setJobPostings(jobRes.data || []);
     setMenus(menuRes.data || []);
 
@@ -120,7 +121,7 @@ const ChefDashboard = () => {
 
   const handleBookingAction = async (bookingId: string, action: "accepted" | "declined") => {
     const { data, error } = await supabase.functions.invoke("booking-payment-action", {
-      body: { bookingId, action: action === "accepted" ? "accept" : "decline" },
+      body: { bookingId, action: action === "accepted" ? "accept" : "decline", environment: safeStripeEnvironment() },
     });
     if (error || data?.error) {
       toast({

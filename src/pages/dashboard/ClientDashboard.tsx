@@ -1,3 +1,4 @@
+import { safeStripeEnvironment, isVisibleToChef, needsClientPayment } from "@/lib/stripe";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -135,7 +136,7 @@ const ClientDashboard = () => {
     )) return;
     const reason = window.prompt("Motif de l'annulation (optionnel) :") || null;
     const { data, error } = await supabase.functions.invoke("booking-payment-action", {
-      body: { bookingId: booking.id, action: "cancel", reason },
+      body: { bookingId: booking.id, action: "cancel", reason, environment: safeStripeEnvironment() },
     });
     if (error || data?.error) {
       toast({

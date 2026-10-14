@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { loadStripe, type StripeEmbeddedCheckout } from "@stripe/stripe-js";
 import { supabase } from "@/integrations/supabase/client";
+import { safeStripeEnvironment } from "@/lib/stripe";
 import { Loader2, ShieldCheck } from "lucide-react";
 
 interface BookingPaymentStepProps {
@@ -25,7 +26,7 @@ const BookingPaymentStep = ({ bookingId, amount, returnUrl }: BookingPaymentStep
         if (!publishableKey) throw new Error("Paiement indisponible pour le moment.");
 
         const { data, error: fnError } = await supabase.functions.invoke("create-booking-payment", {
-          body: { bookingId, returnUrl },
+          body: { bookingId, returnUrl, environment: safeStripeEnvironment() },
         });
         if (fnError) throw fnError;
         if (!data?.clientSecret) throw new Error(data?.error || "Session de paiement introuvable.");
