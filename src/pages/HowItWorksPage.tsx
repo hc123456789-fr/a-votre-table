@@ -5,8 +5,8 @@ import { CalendarDays, UserSearch, Wine, ChefHat, Briefcase, CheckCircle } from 
 
 const clientSteps = [
   { icon: CalendarDays, title: "Choisissez votre date", desc: "Indiquez quand vous recevez, combien vous serez, et vos envies du moment." },
-  { icon: UserSearch, title: "Trouvez votre chef", desc: "Parcourez les profils, découvrez les menus, lisez les avis. Le coup de cœur, c'est par ici." },
-  { icon: Wine, title: "Profitez à fond", desc: "Votre chef fait les courses, cuisine, sert et range. Vous, vous profitez de vos invités." },
+  { icon: UserSearch, title: "Trouvez votre chef", desc: "Parcourez les profils, comparez les menus et les tarifs par personne." },
+  { icon: Wine, title: "Profitez à fond", desc: "Votre chef cuisine chez vous selon le menu choisi ; les services inclus sont précisés sur sa fiche. Vous profitez de vos invités." },
 ];
 
 const chefSteps = [

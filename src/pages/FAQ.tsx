@@ -14,15 +14,15 @@ const clientFaqs = [
   },
   {
     q: "Combien ça coûte ?",
-    a: "Les tarifs varient selon le chef et le menu choisi, généralement entre 45€ et 120€ par personne. Le prix inclut les courses, la préparation, le service et le nettoyage.",
+    a: "Les tarifs varient selon le chef et le menu choisi ; le prix par personne est affiché sur chaque menu. Ce qui est inclus (courses, service, vaisselle…) dépend de chaque chef et est indiqué sur sa fiche.",
   },
   {
     q: "Je peux annuler une réservation ?",
     a: "Oui, chaque chef définit sa politique d'annulation. En général, une annulation plus de 48h avant la prestation est gratuite. Consultez les conditions sur le profil du chef.",
   },
   {
-    q: "Le chef fait aussi les courses ?",
-    a: "Oui ! Votre chef s'occupe de tout, des courses au nettoyage. Vous n'avez qu'à ouvrir la porte et profiter.",
+    q: "Le chef fait-il aussi les courses ?",
+    a: "Cela dépend du chef : les services complémentaires proposés (courses incluses, service à table, vaisselle…) sont précisés sur sa fiche avant votre demande.",
   },
   {
     q: "Pour combien de personnes ?",

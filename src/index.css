@@ -6,67 +6,69 @@
 
 @layer base {
   :root {
-    /* Brand palette: Vert #315949, Marron #2e2219, Noir #000, Rouge #da0c1a */
-    --background: 0 0% 100%;
-    --foreground: 26 29% 14%;
+    /* Brand palette (Instagram): Ivoire #F7F2EA, Brun #2D1C19, Bordeaux #5A292B, Taupe #8A776C */
+    --background: 37 47% 94%;
+    --foreground: 9 29% 14%;
 
-    --card: 30 10% 97%;
-    --card-foreground: 26 29% 14%;
+    --card: 40 55% 98%;
+    --card-foreground: 9 29% 14%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 26 29% 14%;
+    --popover: 40 55% 98%;
+    --popover-foreground: 9 29% 14%;
 
-    --primary: 26 29% 14%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 9 29% 14%;
+    --primary-foreground: 37 47% 94%;
 
-    --secondary: 30 8% 93%;
-    --secondary-foreground: 26 29% 14%;
+    --secondary: 34 32% 89%;
+    --secondary-foreground: 9 29% 14%;
 
-    --muted: 30 6% 94%;
-    --muted-foreground: 26 15% 35%;
+    --muted: 34 30% 90%;
+    --muted-foreground: 18 14% 34%;
 
-    --accent: 156 29% 27%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 358 37% 26%;
+    --accent-foreground: 37 47% 94%;
 
-    --destructive: 356 90% 45%;
+    --destructive: 356 70% 40%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 28 10% 85%;
-    --input: 28 10% 85%;
-    --ring: 156 29% 27%;
+    --border: 30 20% 82%;
+    --input: 30 18% 76%;
+    --ring: 358 37% 30%;
 
     --radius: 0.75rem;
 
-    /* Brand-aligned tokens */
-    --warm-cream: 30 14% 96%;
-    --warm-sand: 28 10% 90%;
-    --warm-beige: 26 8% 80%;
-    --olive: 156 29% 27%;
-    --olive-light: 156 25% 40%;
-    --terracotta: 356 75% 42%;
-    --terracotta-light: 356 80% 50%;
-    --terracotta-dark: 356 90% 35%;
-    --charcoal: 26 29% 14%;
-    --charcoal-light: 26 18% 28%;
-    --overlay: 0 0% 0%;
-    --forest: 156 29% 24%;
-    --forest-light: 156 25% 38%;
+    /* Brand-aligned tokens (legacy names kept, remapped to the new identity) */
+    --warm-cream: 36 40% 90%;
+    --warm-sand: 32 28% 85%;
+    --warm-beige: 26 18% 75%;
+    --olive: 358 37% 26%;
+    --olive-light: 358 30% 38%;
+    --terracotta: 9 29% 14%;
+    --terracotta-light: 358 30% 38%;
+    --terracotta-dark: 9 32% 9%;
+    --charcoal: 9 29% 14%;
+    --charcoal-light: 12 18% 26%;
+    --taupe: 22 12% 48%;
+    --bordeaux: 358 37% 26%;
+    --overlay: 9 35% 8%;
+    --forest: 358 37% 22%;
+    --forest-light: 358 30% 36%;
 
     --font-serif: 'Playfair Display', Georgia, serif;
-    --font-sans: 'DM Sans', 'Inter', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
 
-    --shadow-soft: 0 2px 20px -4px hsl(20 15% 10% / 0.05);
-    --shadow-card: 0 4px 30px -8px hsl(20 15% 10% / 0.08);
-    --shadow-elevated: 0 12px 40px -12px hsl(20 15% 10% / 0.15);
+    --shadow-soft: 0 2px 20px -4px hsl(9 29% 14% / 0.06);
+    --shadow-card: 0 6px 30px -10px hsl(9 29% 14% / 0.14);
+    --shadow-elevated: 0 14px 40px -14px hsl(9 29% 14% / 0.28);
 
-    --sidebar-background: 26 29% 12%;
-    --sidebar-foreground: 30 12% 92%;
-    --sidebar-primary: 30 12% 94%;
-    --sidebar-primary-foreground: 26 29% 12%;
-    --sidebar-accent: 156 29% 22%;
-    --sidebar-accent-foreground: 30 12% 92%;
-    --sidebar-border: 26 18% 22%;
-    --sidebar-ring: 156 29% 27%;
+    --sidebar-background: 9 29% 14%;
+    --sidebar-foreground: 37 40% 90%;
+    --sidebar-primary: 37 47% 94%;
+    --sidebar-primary-foreground: 9 29% 14%;
+    --sidebar-accent: 358 37% 26%;
+    --sidebar-accent-foreground: 37 47% 94%;
+    --sidebar-border: 9 20% 22%;
+    --sidebar-ring: 37 47% 80%;
   }
 
   .dark {
@@ -76,27 +78,27 @@
     --card-foreground: 30 10% 90%;
     --popover: 20 12% 10%;
     --popover-foreground: 30 10% 90%;
-    --primary: 140 25% 45%;
+    --primary: 358 25% 45%;
     --primary-foreground: 20 12% 7%;
     --secondary: 20 8% 15%;
     --secondary-foreground: 30 10% 90%;
     --muted: 20 8% 15%;
     --muted-foreground: 20 6% 50%;
-    --accent: 140 30% 38%;
+    --accent: 358 30% 38%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62% 40%;
     --destructive-foreground: 30 10% 90%;
     --border: 20 8% 18%;
     --input: 20 8% 18%;
-    --ring: 140 30% 38%;
+    --ring: 358 30% 38%;
     --sidebar-background: 20 12% 5%;
     --sidebar-foreground: 30 10% 90%;
-    --sidebar-primary: 140 25% 45%;
+    --sidebar-primary: 358 25% 45%;
     --sidebar-primary-foreground: 20 12% 5%;
     --sidebar-accent: 20 8% 12%;
     --sidebar-accent-foreground: 30 10% 90%;
     --sidebar-border: 20 8% 16%;
-    --sidebar-ring: 140 30% 38%;
+    --sidebar-ring: 358 30% 38%;
   }
 }
 
@@ -196,20 +198,21 @@ html {
 /* Button: olive green base → terracotta red on hover/active */
 .btn-brand-olive {
   background-color: hsl(var(--olive));
-  color: hsl(0 0% 100%);
+  color: hsl(var(--primary-foreground));
+  min-height: 44px;
   transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
 }
 
 .btn-brand-olive:hover {
   background-color: hsl(var(--terracotta));
-  box-shadow: 0 6px 24px -6px hsl(356 75% 42% / 0.40);
+  box-shadow: 0 6px 24px -6px hsl(9 29% 14% / 0.30);
   transform: translateY(-2px);
 }
 
 .btn-brand-olive:active {
   background-color: hsl(var(--terracotta-dark));
   transform: translateY(0);
-  box-shadow: 0 2px 8px -2px hsl(356 75% 42% / 0.30);
+  box-shadow: 0 2px 8px -2px hsl(9 29% 14% / 0.20);
 }
 
 .btn-brand-olive:focus-visible {
@@ -228,8 +231,8 @@ html {
 .btn-outline-olive:hover {
   background-color: hsl(var(--terracotta));
   border-color: hsl(var(--terracotta));
-  color: hsl(0 0% 100%);
-  box-shadow: 0 6px 24px -6px hsl(356 75% 42% / 0.35);
+  color: hsl(var(--primary-foreground));
+  box-shadow: 0 6px 24px -6px hsl(9 29% 14% / 0.25);
   transform: translateY(-2px);
 }
 
@@ -298,10 +301,10 @@ html {
 /* Red accent pulse animation for badges / notifications */
 @keyframes pulse-red {
   0%, 100% {
-    box-shadow: 0 0 0 0 hsl(356 75% 42% / 0.45);
+    box-shadow: 0 0 0 0 hsl(358 37% 26% / 0.45);
   }
   50% {
-    box-shadow: 0 0 0 10px hsl(356 75% 42% / 0);
+    box-shadow: 0 0 0 10px hsl(358 37% 26% / 0);
   }
 }
 
@@ -312,10 +315,10 @@ html {
 /* Red glow for critical action buttons */
 @keyframes glow-red {
   0%, 100% {
-    box-shadow: 0 0 12px -4px hsl(356 75% 42% / 0.30);
+    box-shadow: 0 0 12px -4px hsl(9 29% 14% / 0.20);
   }
   50% {
-    box-shadow: 0 0 20px 0px hsl(356 75% 42% / 0.50);
+    box-shadow: 0 0 20px 0px hsl(358 37% 26% / 0.45);
   }
 }
 
@@ -331,7 +334,7 @@ html {
 
 .bg-transition-olive-red:hover {
   background-color: hsl(var(--terracotta));
-  box-shadow: 0 6px 24px -6px hsl(356 75% 42% / 0.40);
+  box-shadow: 0 6px 24px -6px hsl(9 29% 14% / 0.30);
   transform: translateY(-2px);
 }
 
@@ -470,3 +473,39 @@ html {
 .btn-icon-slide:hover .slide-icon {
   transform: translateX(3px);
 }
+
+/* ─── Instagram-inspired editorial helpers ─── */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: hsl(var(--accent));
+}
+.section-dark {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.section-dark .eyebrow { color: hsl(var(--primary-foreground) / 0.75); }
+.btn-cream {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 44px;
+  background-color: hsl(var(--primary-foreground));
+  color: hsl(var(--primary));
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-cream:hover { background-color: hsl(36 40% 86%); transform: translateY(-2px); }
+.btn-ghost-cream {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 44px;
+  border: 1px solid hsl(var(--primary-foreground) / 0.45);
+  color: hsl(var(--primary-foreground));
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.btn-ghost-cream:hover { background-color: hsl(var(--primary-foreground) / 0.1); border-color: hsl(var(--primary-foreground) / 0.8); }
+:where(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+.section-dark :where(a, button):focus-visible { outline-color: hsl(var(--primary-foreground)); }

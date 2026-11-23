@@ -22,11 +22,9 @@ const Navbar = () => {
   };
 
   const publicNav: NavItem[] = [
-    { label: "Nos Chefs", to: "/chefs" },
-    { label: "Missions Extra", to: "/extras-jobs" },
+    { label: "Trouver un chef", to: "/chefs" },
     { label: "Comment ça marche", to: "/comment-ca-marche" },
-    { label: "FAQ", to: "/faq" },
-    { label: "Contact", to: "/contact" },
+    { label: "Chefs & extras", to: "/#profils" },
   ];
 
   // Role-scoped nav (existing routes only, no duplicate labels for same view)
@@ -68,7 +66,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-border/40 shadow-sm">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur border-b border-border/60">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-16 lg:h-18">
           <Link to="/" className="group flex items-center gap-2.5 hover:opacity-90 transition-opacity">
@@ -119,19 +117,12 @@ const Navbar = () => {
               </>
             ) : (
               <>
-                <Link
-                  to="/chefs"
-                  className="btn-brand-olive inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold"
-                >
-                  <Search size={14} />
-                  Trouver un chef
-                </Link>
-                <Link to="/auth/login" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-2">
+                <Link to="/auth/login" className="inline-flex items-center min-h-[44px] text-sm font-medium text-foreground hover:text-accent transition-colors px-3">
                   Connexion
                 </Link>
                 <Link
                   to="/auth/signup"
-                  className="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold border border-border rounded-xl text-foreground hover:bg-muted transition-colors"
+                  className="btn-brand-olive inline-flex items-center justify-center px-5 text-sm font-semibold rounded-full"
                 >
                   Créer un compte
                 </Link>
@@ -141,8 +132,9 @@ const Navbar = () => {
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 text-foreground"
-            aria-label="Menu"
+            className="lg:hidden inline-flex items-center justify-center h-11 w-11 -mr-2 text-foreground"
+            aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={isOpen}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -155,7 +147,7 @@ const Navbar = () => {
                 <Link
                   to="/chefs"
                   onClick={() => setIsOpen(false)}
-                  className="btn-brand-olive inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold"
+                  className="btn-brand-olive inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold"
                 >
                   <Search size={14} />
                   Trouver un chef
@@ -166,7 +158,7 @@ const Navbar = () => {
                   key={item.to}
                   to={item.to}
                   onClick={() => setIsOpen(false)}
-                  className="text-sm font-medium text-muted-foreground py-1"
+                  className="text-base font-medium text-foreground py-2.5 min-h-[44px] flex items-center"
                 >
                   {item.label}
                 </Link>
@@ -182,13 +174,13 @@ const Navbar = () => {
                 </>
               ) : (
                 <>
-                  <Link to="/auth/login" onClick={() => setIsOpen(false)} className="text-sm font-medium text-muted-foreground pt-2">
+                  <Link to="/auth/login" onClick={() => setIsOpen(false)} className="text-base font-medium text-foreground min-h-[44px] flex items-center">
                     Connexion
                   </Link>
                   <Link
                     to="/auth/signup"
                     onClick={() => setIsOpen(false)}
-                    className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold border border-border rounded-xl text-foreground"
+                    className="inline-flex items-center justify-center min-h-[44px] px-6 text-sm font-semibold border border-foreground/30 rounded-full text-foreground"
                   >
                     Créer un compte
                   </Link>

@@ -17,10 +17,10 @@ const ExtrasSection = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[hsl(var(--primary))]/85 to-[hsl(var(--primary))]/50 flex items-center justify-center">
             <div className="text-center px-6">
-              <h2 className="text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight">
+              <h2 className="text-3xl lg:text-4xl font-serif font-bold text-primary-foreground tracking-tight">
                 Le coin des pros
               </h2>
-              <p className="mt-3 text-white/80 text-sm sm:text-base max-w-lg mx-auto">
+              <p className="mt-3 text-primary-foreground/80 text-sm sm:text-base max-w-lg mx-auto">
                 Chefs, trouvez du renfort. Extras, trouvez des missions. Simple comme bonjour.
               </p>
             </div>
