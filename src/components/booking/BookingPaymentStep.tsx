@@ -57,7 +57,7 @@ const BookingPaymentStep = ({ bookingId, amount, returnUrl }: BookingPaymentStep
   return (
     <div className="space-y-6 animate-fade-in">
       <div>
-        <h2 className="font-serif text-xl font-bold text-foreground">Sécuriser votre réservation</h2>
+        <h2 className="font-serif text-xl font-medium text-foreground">Sécuriser votre réservation</h2>
         <p className="text-sm text-muted-foreground mt-1">
           Total : <span className="font-semibold text-foreground">{amount}€</span> — le montant est bloqué
           maintenant et débité uniquement lorsque le chef accepte. En cas de refus ou d'annulation,

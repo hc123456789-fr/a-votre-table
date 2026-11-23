@@ -147,14 +147,14 @@ const ChefProfile = () => {
                   <img src={profile.avatar_url} alt={profile.full_name} className="w-full h-full object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
-                    <span className="text-4xl font-serif font-bold text-primary-foreground/30">{profile.full_name?.charAt(0)}</span>
+                    <span className="text-4xl font-serif font-medium text-primary-foreground/30">{profile.full_name?.charAt(0)}</span>
                   </div>
                 )}
               </div>
               <div className="flex-1">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h1 className="text-3xl lg:text-4xl font-serif font-bold text-primary-foreground">{profile.full_name}</h1>
+                    <h1 className="text-3xl lg:text-4xl font-serif font-medium text-primary-foreground">{profile.full_name}</h1>
                     <p className="text-primary-foreground/70 text-lg mt-1">{chef.tagline || chef.specialty}</p>
                   </div>
                   <button onClick={toggleFavorite} aria-label={isFavorite ? "Retirer des favoris" : "Ajouter aux favoris"} className="p-3 rounded-lg bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors">
@@ -253,21 +253,21 @@ const ChefProfile = () => {
               <section id="about" className="scroll-mt-32 space-y-8">
                 {profile.bio && (
                   <div>
-                    <h2 className="text-2xl font-serif font-bold text-foreground mb-4">À propos</h2>
+                    <h2 className="text-2xl font-serif font-medium text-foreground mb-4">À propos</h2>
                     <p className="text-muted-foreground leading-relaxed whitespace-pre-line">{profile.bio}</p>
                   </div>
                 )}
 
                 {chef.training && (
                   <div>
-                    <h2 className="text-2xl font-serif font-bold text-foreground mb-4">Formation</h2>
+                    <h2 className="text-2xl font-serif font-medium text-foreground mb-4">Formation</h2>
                     <p className="text-muted-foreground leading-relaxed">{chef.training}</p>
                   </div>
                 )}
 
                 {chef.cuisine_types?.length > 0 && (
                   <div>
-                    <h2 className="text-2xl font-serif font-bold text-foreground mb-4">Spécialités</h2>
+                    <h2 className="text-2xl font-serif font-medium text-foreground mb-4">Spécialités</h2>
                     <div className="flex flex-wrap gap-2">
                       {chef.cuisine_types.map((t: string) => (
                         <span key={t} className="px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-medium">{t}</span>
@@ -282,7 +282,7 @@ const ChefProfile = () => {
                 {hasNewMenus && <MenuDisplay chefId={id!} />}
                 {!hasNewMenus && legacyMenus.length > 0 && (
                   <div>
-                    <h2 className="text-2xl font-serif font-bold text-foreground mb-6">Exemples de menus</h2>
+                    <h2 className="text-2xl font-serif font-medium text-foreground mb-6">Exemples de menus</h2>
                     <div className="flex gap-2 mb-6 overflow-x-auto">
                       {menuCategories.filter(cat => legacyMenus.some(m => m.category === cat.key)).map(cat => (
                         <button
@@ -300,8 +300,8 @@ const ChefProfile = () => {
                     </div>
                     <div className="space-y-4">
                       {legacyMenus.filter(m => m.category === activeMenuTab).map(menu => (
-                        <div key={menu.id} className="p-5 bg-card rounded-xl border border-border">
-                          <h4 className="font-serif font-bold text-foreground">{menu.name}</h4>
+                        <div key={menu.id} className="p-5 bg-card rounded-2xl border border-border/70 shadow-soft">
+                          <h4 className="font-serif font-medium text-foreground">{menu.name}</h4>
                           {menu.description && (
                             <p className="text-sm text-muted-foreground mt-1">{menu.description}</p>
                           )}
@@ -317,16 +317,16 @@ const ChefProfile = () => {
 
               {/* Reviews */}
               <section id="reviews" className="scroll-mt-32">
-                <h2 className="text-2xl font-serif font-bold text-foreground mb-6">
+                <h2 className="text-2xl font-serif font-medium text-foreground mb-6">
                   Avis {reviews.length > 0 && `(${reviews.length})`}
                 </h2>
                 {reviews.length === 0 ? (
                   <p className="text-muted-foreground">Aucun avis pour le moment.</p>
                 ) : (
                   <>
-                    <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-6 mb-8 p-6 bg-card rounded-xl border border-border">
+                    <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-6 mb-8 p-6 bg-card rounded-2xl border border-border/70 shadow-soft">
                       <div className="text-center sm:text-left">
-                        <div className="text-4xl font-serif font-bold text-foreground">{avgRating!.toFixed(1)}</div>
+                        <div className="text-4xl font-serif font-medium text-foreground">{avgRating!.toFixed(1)}</div>
                         <div className="flex gap-0.5 mt-1 justify-center sm:justify-start">
                           {Array.from({ length: 5 }).map((_, i) => (
                             <Star key={i} size={14} className={i < Math.round(avgRating!) ? "fill-accent text-accent" : "text-muted"} />
@@ -353,7 +353,7 @@ const ChefProfile = () => {
 
                     <div className="space-y-6">
                       {reviews.slice(0, reviewsShown).map((review, i) => (
-                        <div key={i} className="p-6 bg-card rounded-xl border border-border">
+                        <div key={i} className="p-6 bg-card rounded-2xl border border-border/70 shadow-soft">
                           <div className="flex gap-1 mb-3">
                             {Array.from({ length: review.rating }).map((_, j) => (
                               <Star key={j} size={14} className="fill-accent text-accent" />
@@ -387,7 +387,7 @@ const ChefProfile = () => {
             {/* Sidebar - sticky booking CTA (desktop) */}
             <div className="lg:col-span-1 hidden lg:block">
               <div className="sticky top-24 bg-card p-6 rounded-xl border border-border shadow-soft space-y-4">
-                <h3 className="font-serif font-bold text-foreground text-lg">Réserver {profile.full_name?.split(" ")[0]}</h3>
+                <h3 className="font-serif font-medium text-foreground text-lg">Réserver {profile.full_name?.split(" ")[0]}</h3>
                 {chef.price_from && (
                   <p className="text-2xl font-bold text-foreground">
                     {Number(chef.price_from)}€<span className="text-sm font-normal text-muted-foreground">/personne</span>

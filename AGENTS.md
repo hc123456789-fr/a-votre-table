@@ -5,3 +5,4 @@
 - Derive Extra dashboard guidance and completion only from records already loaded by the existing screen; this prevents presentation work from changing backend contracts.- Payment functions receive the Stripe environment from the client (derived from the publishable token prefix in `src/lib/stripe.ts`); this keeps preview on test and published on live.
 - Chefs only see pending bookings once a card hold exists; unanswered holds are released after 6 days by `expire-stale-bookings` (scheduled), before Stripe's 7-day expiry.
 - Public chef listings (homepage and catalogue) use the shared `isPresentableChef` rule; visitors never see placeholder chefs.
+- Booking/application status labels and tones live in `src/lib/statusStyles.ts`; dashboard navigation uses the shared `DashboardNav`.

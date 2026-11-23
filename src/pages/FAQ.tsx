@@ -66,7 +66,7 @@ const FAQ = () => {
       <Navbar />
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-6 lg:px-12 max-w-3xl">
-          <p className="text-sm font-semibold text-accent uppercase tracking-widest mb-3 text-center">FAQ</p>
+          <p className="eyebrow mb-3 text-center">FAQ</p>
           <h1 className="text-4xl lg:text-5xl font-serif font-bold text-foreground tracking-tight text-center">
             Questions fréquentes
           </h1>

@@ -76,7 +76,7 @@ const ChefMenuManager = () => {
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="font-serif text-3xl font-bold text-foreground">Mes menus</h1>
+        <h1 className="font-serif text-3xl font-medium text-foreground">Mes menus</h1>
         <Button onClick={openNew} className="bg-accent text-accent-foreground hover:bg-accent/90 rounded-lg">
           <Plus size={16} className="mr-2" /> Nouveau menu
         </Button>
@@ -85,11 +85,11 @@ const ChefMenuManager = () => {
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-lg border border-border bg-card p-4">
           <p className="text-xs font-medium text-muted-foreground">Menus publiés</p>
-          <p className="mt-1 font-serif text-2xl font-bold text-foreground">{menus.filter(menu => menu.is_published).length}</p>
+          <p className="mt-1 font-serif text-2xl font-medium text-foreground">{menus.filter(menu => menu.is_published).length}</p>
         </div>
         <div className="rounded-lg border border-border bg-card p-4">
           <p className="text-xs font-medium text-muted-foreground">Brouillons</p>
-          <p className="mt-1 font-serif text-2xl font-bold text-foreground">{menus.filter(menu => !menu.is_published).length}</p>
+          <p className="mt-1 font-serif text-2xl font-medium text-foreground">{menus.filter(menu => !menu.is_published).length}</p>
         </div>
       </div>
 
@@ -104,7 +104,7 @@ const ChefMenuManager = () => {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {menus.map(menu => (
-            <div key={menu.id} className="bg-card rounded-xl border border-border overflow-hidden flex flex-col">
+            <div key={menu.id} className="bg-card rounded-2xl border border-border/70 shadow-soft overflow-hidden flex flex-col">
               <div className="relative aspect-[16/9] bg-muted">
                 {menu.cover_photo_url ? (
                   <img src={menu.cover_photo_url} alt={menu.title} className="w-full h-full object-cover" />
@@ -117,7 +117,7 @@ const ChefMenuManager = () => {
               </div>
               <div className="p-4 flex-1 flex flex-col gap-3">
                 <div className="flex-1">
-                  <h3 className="font-serif font-bold text-foreground truncate">{menu.title}</h3>
+                  <h3 className="font-serif font-medium text-foreground truncate">{menu.title}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">
                     {menu.price_per_person ? `${Number(menu.price_per_person)}€/pers.` : "Prix non défini"}
                     {menu.min_guests ? ` · ${menu.min_guests}${menu.max_guests ? `–${menu.max_guests}` : "+"} pers.` : ""}

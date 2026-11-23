@@ -1,3 +1,5 @@
+import DashboardNav from "@/components/dashboard/DashboardNav";
+import { toLegacyMap, bookingStatus } from "@/lib/statusStyles";
 import { safeStripeEnvironment, isVisibleToChef, needsClientPayment } from "@/lib/stripe";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -23,15 +25,7 @@ const tabs = [
   { key: "settings", label: "Profil", icon: Settings },
 ];
 
-const statusLabels: Record<string, { label: string; color: string }> = {
-  pending: { label: "En attente", color: "bg-yellow-100 text-yellow-800" },
-  accepted: { label: "Acceptée", color: "bg-blue-100 text-blue-800" },
-  declined: { label: "Refusée", color: "bg-red-100 text-red-800" },
-  paid: { label: "Confirmée", color: "bg-accent/10 text-accent" },
-  completed: { label: "Terminée", color: "bg-primary/10 text-primary" },
-  cancelled: { label: "Annulée", color: "bg-muted text-muted-foreground" },
-  refunded: { label: "Remboursée", color: "bg-muted text-muted-foreground" },
-};
+const statusLabels = toLegacyMap(bookingStatus);
 
 const ClientDashboard = () => {
   const { user, profile } = useAuth();
@@ -176,42 +170,19 @@ const ClientDashboard = () => {
       <Navbar />
       <div className="pt-20"><PaymentTestModeBanner /></div>
       <div className="flex">
-        <aside className="hidden lg:block w-64 min-h-screen bg-card border-r border-border p-6 pt-8">
-          <div className="mb-8">
-            <p className="font-serif font-bold text-foreground text-lg">{profile?.full_name || "Mon espace"}</p>
-            <p className="text-xs text-muted-foreground mt-1">Espace client</p>
-          </div>
-          <nav className="space-y-1">
-            {tabs.map(t => (
-              <button key={t.key} onClick={() => setTab(t.key)}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                  tab === t.key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"
-                }`}>
-                <t.icon size={18} /> {t.label}
-              </button>
-            ))}
-          </nav>
-        </aside>
+        <DashboardNav name={profile?.full_name || "Mon espace"} spaceLabel="Espace client" tabs={tabs} active={tab} onChange={setTab} badge={() => 0} />
 
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-card border-t border-border flex z-40">
-          {tabs.map(t => (
-            <button key={t.key} onClick={() => setTab(t.key)}
-              className={`flex-1 flex flex-col items-center gap-1 py-3 text-xs font-medium ${tab === t.key ? "text-accent" : "text-muted-foreground"}`}>
-              <t.icon size={18} /> {t.label}
-            </button>
-          ))}
-        </div>
-
-        <main className="flex-1 p-6 lg:p-10 pb-24 lg:pb-10">
+        <main className="flex-1 min-w-0 p-6 lg:p-10 pb-24 lg:pb-10">
           {tab === "bookings" && (
             <div className="space-y-8">
-              <h1 className="font-serif text-3xl font-bold text-foreground">Mes réservations</h1>
+              <div><p className="eyebrow">Espace client</p><h1 className="mt-1 font-serif text-3xl font-medium text-foreground">Mes réservations</h1></div>
               <div>
-                <h2 className="font-semibold text-foreground mb-4">À venir</h2>
+                <h2 className="font-serif text-xl text-foreground mb-4">À venir</h2>
                 {upcoming.length === 0 ? (
-                  <div className="bg-card rounded-xl border border-border p-8 text-center">
-                    <p className="text-muted-foreground">Aucune réservation à venir</p>
-                    <Link to="/chefs" className="inline-flex items-center gap-2 text-accent font-semibold text-sm mt-3">
+                  <div className="bg-card rounded-2xl border border-border/70 shadow-soft px-6 py-10 text-center">
+                    <h3 className="font-serif text-xl text-foreground">Aucune réservation à venir</h3>
+                    <p className="mt-2 text-sm text-muted-foreground max-w-md mx-auto">Choisissez un chef et un menu : votre demande apparaîtra ici avec son statut.</p>
+                    <Link to="/chefs" className="btn-brand-olive inline-flex items-center gap-2 px-6 rounded-full font-semibold text-sm mt-5">
                       Trouver un chef <ArrowRight size={14} />
                     </Link>
                   </div>
@@ -220,13 +191,13 @@ const ClientDashboard = () => {
                     {upcoming.map(b => (
                       <button
                         key={b.id} onClick={() => setSelectedBooking(b)}
-                        className="w-full text-left bg-card rounded-xl border border-border p-5 flex items-center justify-between hover:border-accent transition-colors"
+                        className="w-full text-left bg-card rounded-2xl border border-border/70 shadow-soft p-5 flex items-center justify-between hover:border-accent transition-colors"
                       >
                         <div className="flex-1 min-w-0">
                           <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${statusLabels[b.status]?.color}`}>
                             {needsClientPayment(b) ? "Paiement à finaliser" : statusLabels[b.status]?.label}
                           </span>
-                          <p className="font-serif font-bold text-foreground mt-1">
+                          <p className="font-serif font-medium text-foreground mt-1">
                             {new Date(b.event_date).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long" })}
                             {b._chef?.full_name && <span className="text-muted-foreground font-normal"> · avec {b._chef.full_name}</span>}
                           </p>
@@ -243,18 +214,18 @@ const ClientDashboard = () => {
               </div>
               {past.length > 0 && (
                 <div>
-                  <h2 className="font-semibold text-foreground mb-4">Passées</h2>
+                  <h2 className="font-serif text-xl text-foreground mb-4">Passées</h2>
                   <div className="space-y-3">
                     {past.map(b => (
                       <button
                         key={b.id} onClick={() => setSelectedBooking(b)}
-                        className="w-full text-left bg-card rounded-xl border border-border p-5 flex items-center justify-between opacity-80 hover:opacity-100 transition-opacity"
+                        className="w-full text-left bg-card rounded-2xl border border-border/70 shadow-soft p-5 flex items-center justify-between opacity-80 hover:opacity-100 transition-opacity"
                       >
                         <div>
                           <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${statusLabels[b.status]?.color}`}>
                             {statusLabels[b.status]?.label}
                           </span>
-                          <p className="font-serif font-bold text-foreground mt-1">
+                          <p className="font-serif font-medium text-foreground mt-1">
                             {new Date(b.event_date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
                             {b._chef?.full_name && <span className="text-muted-foreground font-normal"> · avec {b._chef.full_name}</span>}
                           </p>
@@ -271,11 +242,11 @@ const ClientDashboard = () => {
 
           {tab === "settings" && (
             <div className="max-w-2xl space-y-6">
-              <h1 className="font-serif text-3xl font-bold text-foreground">Mon profil</h1>
+              <h1 className="font-serif text-3xl font-medium text-foreground">Mon profil</h1>
 
               {/* Avatar */}
-              <div className="bg-card rounded-xl border border-border p-6">
-                <h2 className="font-serif font-bold text-foreground mb-4">Photo de profil</h2>
+              <div className="bg-card rounded-2xl border border-border/70 shadow-soft p-6">
+                <h2 className="font-serif font-medium text-foreground mb-4">Photo de profil</h2>
                 <div className="flex items-center gap-4">
                   <div className="w-20 h-20 rounded-full overflow-hidden bg-muted shrink-0">
                     {profile?.avatar_url ? (
@@ -295,8 +266,8 @@ const ClientDashboard = () => {
               </div>
 
               {/* Identité */}
-              <div className="bg-card rounded-xl border border-border p-6 space-y-4">
-                <h2 className="font-serif font-bold text-foreground">Informations personnelles</h2>
+              <div className="bg-card rounded-2xl border border-border/70 shadow-soft p-6 space-y-4">
+                <h2 className="font-serif font-medium text-foreground">Informations personnelles</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2"><Label>Prénom</Label><Input value={editFirstName} onChange={e => setEditFirstName(e.target.value)} /></div>
                   <div className="space-y-2"><Label>Nom</Label><Input value={editLastName} onChange={e => setEditLastName(e.target.value)} /></div>
@@ -308,8 +279,8 @@ const ClientDashboard = () => {
               </div>
 
               {/* Adresse */}
-              <div className="bg-card rounded-xl border border-border p-6 space-y-4">
-                <h2 className="font-serif font-bold text-foreground">Adresse principale</h2>
+              <div className="bg-card rounded-2xl border border-border/70 shadow-soft p-6 space-y-4">
+                <h2 className="font-serif font-medium text-foreground">Adresse principale</h2>
                 <div className="space-y-2"><Label>Rue</Label><Input value={addr.street} onChange={e => setAddr(a => ({ ...a, street: e.target.value }))} placeholder="12 rue de la Paix" /></div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2"><Label>Code postal</Label><Input value={addr.postal_code} onChange={e => setAddr(a => ({ ...a, postal_code: e.target.value }))} placeholder="75002" /></div>
@@ -325,13 +296,13 @@ const ClientDashboard = () => {
       {/* Booking detail modal */}
       {selectedBooking && (
         <div className="fixed inset-0 bg-foreground/60 z-50 flex items-center justify-center p-4" onClick={() => { setSelectedBooking(null); setPayingId(null); }}>
-          <div className="bg-card rounded-xl border border-border p-6 max-w-lg w-full max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+          <div className="bg-card rounded-2xl border border-border/70 shadow-soft p-6 max-w-lg w-full max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between mb-4">
               <div>
                 <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${statusLabels[selectedBooking.status]?.color}`}>
                   {statusLabels[selectedBooking.status]?.label}
                 </span>
-                <h2 className="font-serif text-2xl font-bold text-foreground mt-2">
+                <h2 className="font-serif text-2xl font-medium text-foreground mt-2">
                   {new Date(selectedBooking.event_date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
                 </h2>
                 {selectedBooking.event_time && <p className="text-sm text-muted-foreground">à {selectedBooking.event_time.slice(0,5)}</p>}

@@ -90,7 +90,7 @@ const MenuDisplay = ({ chefId }: MenuDisplayProps) => {
 
   return (
     <div>
-      <h2 className="text-2xl font-serif font-bold text-foreground mb-6">
+      <h2 className="text-2xl font-serif font-medium text-foreground mb-6">
         Menus <span className="text-muted-foreground font-normal text-lg">({menus.length})</span>
       </h2>
 
@@ -116,7 +116,7 @@ const MenuDisplay = ({ chefId }: MenuDisplayProps) => {
 
       {/* Active menu display */}
       {activeMenu && (
-        <div className="bg-card rounded-xl border border-border overflow-hidden">
+        <div className="bg-card rounded-2xl border border-border/70 shadow-soft overflow-hidden">
           {/* Cover + header */}
           {activeMenu.cover_photo_url && (
             <div className="aspect-[21/9] overflow-hidden">
@@ -125,7 +125,7 @@ const MenuDisplay = ({ chefId }: MenuDisplayProps) => {
           )}
           <div className="p-6">
             <div className="flex items-start justify-between mb-2">
-              <h3 className="text-xl font-serif font-bold text-foreground">{activeMenu.title}</h3>
+              <h3 className="text-xl font-serif font-medium text-foreground">{activeMenu.title}</h3>
               {activeMenu.price_per_person && (
                 <span className="text-lg font-bold text-foreground whitespace-nowrap">
                   {Number(activeMenu.price_per_person)}€<span className="text-sm font-normal text-muted-foreground">/pers.</span>

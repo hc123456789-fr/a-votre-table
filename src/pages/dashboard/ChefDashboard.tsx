@@ -1,3 +1,5 @@
+import DashboardNav from "@/components/dashboard/DashboardNav";
+import { toLegacyMap, bookingStatus } from "@/lib/statusStyles";
 import { safeStripeEnvironment, isVisibleToChef } from "@/lib/stripe";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -35,14 +37,7 @@ const tabs = [
   { key: "messages", label: "Messages", icon: MessageSquare },
 ];
 
-const statusLabels: Record<string, { label: string; color: string }> = {
-  pending: { label: "En attente", color: "bg-yellow-100 text-yellow-800" },
-  accepted: { label: "Accepté", color: "bg-blue-100 text-blue-800" },
-  declined: { label: "Refusé", color: "bg-red-100 text-red-800" },
-  paid: { label: "Confirmé", color: "bg-accent/10 text-accent" },
-  completed: { label: "Terminé", color: "bg-primary/10 text-primary" },
-  cancelled: { label: "Annulé", color: "bg-muted text-muted-foreground" },
-};
+const statusLabels = toLegacyMap(bookingStatus);
 
 const ChefDashboard = () => {
   const { user, profile } = useAuth();
@@ -191,44 +186,14 @@ const ChefDashboard = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <div className="pt-20 flex">
-        <aside className="hidden lg:block w-64 min-h-screen bg-card border-r border-border p-6 pt-8">
-          <div className="mb-8">
-            <p className="font-serif font-bold text-foreground text-lg">{profile?.full_name || "Chef"}</p>
-            <p className="text-xs text-muted-foreground mt-1">Espace chef</p>
-          </div>
-          <nav className="space-y-1">
-            {tabs.map(t => (
-              <button key={t.key} onClick={() => setTab(t.key)}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                  tab === t.key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"
-                }`}>
-                <t.icon size={18} /> {t.label}
-                {t.key === "requests" && pendingBookings.length > 0 && (
-                  <span className="ml-auto bg-accent text-accent-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">{pendingBookings.length}</span>
-                )}
-                {t.key === "jobs" && pendingApps.length > 0 && (
-                  <span className="ml-auto bg-accent text-accent-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">{pendingApps.length}</span>
-                )}
-              </button>
-            ))}
-          </nav>
-        </aside>
+        <DashboardNav name={profile?.full_name || "Chef"} spaceLabel="Espace chef" tabs={tabs} active={tab} onChange={setTab} badge={(k) => (k === "requests" ? pendingBookings.length : k === "jobs" ? pendingApps.length : 0)} />
 
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-card border-t border-border flex overflow-x-auto z-40">
-          {tabs.map(t => (
-            <button key={t.key} onClick={() => setTab(t.key)}
-              className={`min-w-[76px] flex-1 flex flex-col items-center gap-1 py-3 text-[11px] font-medium ${tab === t.key ? "text-accent" : "text-muted-foreground"}`}>
-              <t.icon size={18} /> {t.label}
-            </button>
-          ))}
-        </div>
-
-        <main className="flex-1 p-6 lg:p-10 pb-24 lg:pb-10">
+        <main className="flex-1 min-w-0 p-6 lg:p-10 pb-24 lg:pb-10">
           {tab === "overview" && (
             <div className="mx-auto max-w-6xl space-y-8">
               <div>
                 <p className="text-sm text-muted-foreground">Bonjour {profile?.full_name?.split(" ")[0] || "Chef"}</p>
-                <h1 className="mt-1 font-serif text-3xl font-bold text-foreground">Tableau de bord</h1>
+                <h1 className="mt-1 font-serif text-3xl font-medium text-foreground">Tableau de bord</h1>
                 <p className="mt-2 text-sm text-muted-foreground">Retrouvez l’essentiel de votre activité et les prochaines étapes.</p>
               </div>
 
@@ -238,18 +203,18 @@ const ChefDashboard = () => {
                 <div className="mb-4 flex items-end justify-between">
                   <div>
                     <p className="text-xs font-semibold uppercase text-muted-foreground">Activité</p>
-                    <h2 id="activity-title" className="mt-1 font-serif text-xl font-bold text-foreground">Demandes et réservations</h2>
+                    <h2 id="activity-title" className="mt-1 font-serif text-xl font-medium text-foreground">Demandes et réservations</h2>
                   </div>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <button onClick={() => setTab("requests")} className="group rounded-lg border border-border bg-card p-5 text-left shadow-soft transition-colors hover:border-accent/30">
                     <div className="flex items-center justify-between"><Clock size={20} className="text-accent" /><ArrowRight size={16} className="text-muted-foreground transition-transform group-hover:translate-x-1" /></div>
-                    <p className="mt-5 font-serif text-3xl font-bold text-foreground">{pendingBookings.length}</p>
+                    <p className="mt-5 font-serif text-3xl font-medium text-foreground">{pendingBookings.length}</p>
                     <p className="mt-1 text-sm text-muted-foreground">Demandes en attente</p>
                   </button>
                   <button onClick={() => setTab("bookings")} className="group rounded-lg border border-border bg-card p-5 text-left shadow-soft transition-colors hover:border-accent/30">
                     <div className="flex items-center justify-between"><Calendar size={20} className="text-accent" /><ArrowRight size={16} className="text-muted-foreground transition-transform group-hover:translate-x-1" /></div>
-                    <p className="mt-5 font-serif text-3xl font-bold text-foreground">{confirmedBookings.length}</p>
+                    <p className="mt-5 font-serif text-3xl font-medium text-foreground">{confirmedBookings.length}</p>
                     <p className="mt-1 text-sm text-muted-foreground">Réservations confirmées</p>
                   </button>
                 </div>
@@ -257,19 +222,19 @@ const ChefDashboard = () => {
 
               <section aria-labelledby="menus-summary-title">
                 <div className="mb-4 flex items-end justify-between">
-                  <div><p className="text-xs font-semibold uppercase text-muted-foreground">Offre</p><h2 id="menus-summary-title" className="mt-1 font-serif text-xl font-bold text-foreground">Menus</h2></div>
+                  <div><p className="text-xs font-semibold uppercase text-muted-foreground">Offre</p><h2 id="menus-summary-title" className="mt-1 font-serif text-xl font-medium text-foreground">Menus</h2></div>
                   <Button variant="ghost" size="sm" onClick={() => setTab("menus")}>Voir les menus <ArrowRight size={14} className="ml-1.5" /></Button>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="rounded-lg border border-border bg-card p-5"><p className="font-serif text-3xl font-bold text-foreground">{publishedMenus.length}</p><p className="mt-1 text-sm text-muted-foreground">Publiés</p></div>
-                  <div className="rounded-lg border border-border bg-card p-5"><p className="font-serif text-3xl font-bold text-foreground">{draftMenus.length}</p><p className="mt-1 text-sm text-muted-foreground">Brouillons</p></div>
+                  <div className="rounded-lg border border-border bg-card p-5"><p className="font-serif text-3xl font-medium text-foreground">{publishedMenus.length}</p><p className="mt-1 text-sm text-muted-foreground">Publiés</p></div>
+                  <div className="rounded-lg border border-border bg-card p-5"><p className="font-serif text-3xl font-medium text-foreground">{draftMenus.length}</p><p className="mt-1 text-sm text-muted-foreground">Brouillons</p></div>
                 </div>
               </section>
 
               <section aria-labelledby="revenue-summary-title">
-                <div className="mb-4"><p className="text-xs font-semibold uppercase text-muted-foreground">Paiements</p><h2 id="revenue-summary-title" className="mt-1 font-serif text-xl font-bold text-foreground">Revenus</h2></div>
+                <div className="mb-4"><p className="text-xs font-semibold uppercase text-muted-foreground">Paiements</p><h2 id="revenue-summary-title" className="mt-1 font-serif text-xl font-medium text-foreground">Revenus</h2></div>
                 <button onClick={() => setTab("earnings")} className="group flex w-full items-center justify-between rounded-lg border border-border bg-card p-5 text-left shadow-soft transition-colors hover:border-accent/30">
-                  <div><p className="font-serif text-3xl font-bold text-foreground">{totalRevenue}€</p><p className="mt-1 text-sm text-muted-foreground">{completedBookings.length} prestation{completedBookings.length > 1 ? "s" : ""} terminée{completedBookings.length > 1 ? "s" : ""}</p></div>
+                  <div><p className="font-serif text-3xl font-medium text-foreground">{totalRevenue}€</p><p className="mt-1 text-sm text-muted-foreground">{completedBookings.length} prestation{completedBookings.length > 1 ? "s" : ""} terminée{completedBookings.length > 1 ? "s" : ""}</p></div>
                   <ArrowRight size={18} className="text-muted-foreground transition-transform group-hover:translate-x-1" />
                 </button>
               </section>
@@ -284,16 +249,16 @@ const ChefDashboard = () => {
 
           {tab === "requests" && (
             <div className="space-y-6">
-              <h1 className="font-serif text-3xl font-bold text-foreground">Demandes de réservation</h1>
+              <h1 className="font-serif text-3xl font-medium text-foreground">Demandes de réservation</h1>
               {pendingBookings.length === 0 ? (
                 <GuidedEmptyState icon={Clock} title="Aucune demande pour le moment" description="Les nouvelles demandes de réservation apparaîtront ici. Lorsqu’un client réservera votre profil, vous pourrez accepter ou refuser la demande." actionLabel="Compléter mon profil" onAction={() => setTab("profile")} />
               ) : (
                 <div className="space-y-4">
                   {pendingBookings.map(b => (
-                    <div key={b.id} className="bg-card rounded-xl border border-border p-6">
+                    <div key={b.id} className="bg-card rounded-2xl border border-border/70 shadow-soft p-6">
                       <div className="flex items-start justify-between mb-4">
                         <div>
-                          <p className="font-serif font-bold text-foreground text-lg">
+                          <p className="font-serif font-medium text-foreground text-lg">
                             {new Date(b.event_date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}
                           </p>
                           <p className="text-sm text-muted-foreground">
@@ -325,16 +290,16 @@ const ChefDashboard = () => {
 
           {tab === "bookings" && (
             <div className="space-y-6">
-              <h1 className="font-serif text-3xl font-bold text-foreground">Réservations confirmées</h1>
+              <h1 className="font-serif text-3xl font-medium text-foreground">Réservations confirmées</h1>
               {confirmedBookings.length === 0 ? (
                 <GuidedEmptyState icon={Calendar} title="Vos réservations apparaîtront ici" description="Une fois une demande acceptée, vous retrouverez ici toutes les informations de votre prestation." steps={["Publier un menu", "Recevoir une demande", "Confirmer", "Être payé"]} actionLabel="Voir mes menus" onAction={() => setTab("menus")} />
               ) : (
                 <div className="space-y-3">
                   {confirmedBookings.map(b => (
-                    <div key={b.id} className="bg-card rounded-xl border border-border p-5 flex items-center justify-between">
+                    <div key={b.id} className="bg-card rounded-2xl border border-border/70 shadow-soft p-5 flex items-center justify-between">
                       <div>
                         <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${statusLabels[b.status]?.color}`}>{statusLabels[b.status]?.label}</span>
-                        <p className="font-serif font-bold text-foreground mt-1">
+                        <p className="font-serif font-medium text-foreground mt-1">
                           {new Date(b.event_date).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long" })}
                         </p>
                         <p className="text-sm text-muted-foreground">{b.guests} invités{b.address_text && ` · ${b.address_text}`}</p>
@@ -350,7 +315,7 @@ const ChefDashboard = () => {
           {tab === "jobs" && (
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <h1 className="font-serif text-3xl font-bold text-foreground">Mes annonces extras</h1>
+                <h1 className="font-serif text-3xl font-medium text-foreground">Mes annonces extras</h1>
                 <Link to="/extras-jobs/post" className="inline-flex items-center px-5 py-2.5 bg-accent text-accent-foreground rounded-lg text-sm font-semibold hover:bg-terracotta-dark transition-colors">
                   Nouvelle annonce
                 </Link>
@@ -366,7 +331,7 @@ const ChefDashboard = () => {
                       const extraProf = (a as any)._profile;
                       const extraData = (a as any)._extra;
                       return (
-                        <div key={a.id} className="bg-card rounded-xl border border-border p-5">
+                        <div key={a.id} className="bg-card rounded-2xl border border-border/70 shadow-soft p-5">
                           <div className="flex items-center justify-between mb-3">
                             <div className="flex-1 min-w-0">
                               <p className="font-semibold text-foreground">
@@ -420,10 +385,10 @@ const ChefDashboard = () => {
                   {jobPostings.map(j => {
                     const jobApps = applications.filter(a => a.job_id === j.id);
                     return (
-                      <div key={j.id} className="bg-card rounded-xl border border-border p-5">
+                      <div key={j.id} className="bg-card rounded-2xl border border-border/70 shadow-soft p-5">
                         <div className="flex items-center justify-between">
                           <div>
-                            <p className="font-serif font-bold text-foreground">{j.title}</p>
+                            <p className="font-serif font-medium text-foreground">{j.title}</p>
                             <p className="text-sm text-muted-foreground">
                               {new Date(j.event_date).toLocaleDateString("fr-FR")} · {j.location} · {j.role}
                             </p>
@@ -445,21 +410,21 @@ const ChefDashboard = () => {
 
           {tab === "earnings" && (
             <div className="space-y-6">
-              <h1 className="font-serif text-3xl font-bold text-foreground">Revenus</h1>
+              <h1 className="font-serif text-3xl font-medium text-foreground">Revenus</h1>
               <ChefPayoutSetup onReadyChange={setPaymentReady} />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-                <div className="bg-card rounded-xl border border-border p-6 text-center">
+                <div className="bg-card rounded-2xl border border-border/70 shadow-soft p-6 text-center">
                   <p className="text-3xl font-bold text-accent">{completedBookings.length}</p>
                   <p className="text-sm text-muted-foreground mt-1">Prestations terminées</p>
                 </div>
-                <div className="bg-card rounded-xl border border-border p-6 text-center">
+                <div className="bg-card rounded-2xl border border-border/70 shadow-soft p-6 text-center">
                   <p className="text-3xl font-bold text-foreground">
                     {completedBookings.reduce((s, b) => s + (Number(b.chef_payout) || 0), 0)}€
                   </p>
                   <p className="text-sm text-muted-foreground mt-1">Revenus totaux</p>
                 </div>
-                <div className="bg-card rounded-xl border border-border p-6 text-center">
+                <div className="bg-card rounded-2xl border border-border/70 shadow-soft p-6 text-center">
                   <p className="text-3xl font-bold text-foreground">{confirmedBookings.length}</p>
                   <p className="text-sm text-muted-foreground mt-1">À venir</p>
                 </div>
@@ -473,7 +438,7 @@ const ChefDashboard = () => {
           {tab === "profile" && (
             <div className="mx-auto max-w-4xl space-y-6">
               <div>
-                <h1 className="font-serif text-3xl font-bold text-foreground">Mon profil chef</h1>
+                <h1 className="font-serif text-3xl font-medium text-foreground">Mon profil chef</h1>
                 <p className="mt-2 text-sm text-muted-foreground">Présentez votre univers et donnez aux clients toutes les raisons de vous choisir.</p>
               </div>
               <ProfileProgress items={profileItems} />

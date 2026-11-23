@@ -12,11 +12,11 @@ interface GuidedEmptyStateProps {
 }
 
 const GuidedEmptyState = ({ icon: Icon, title, description, actionLabel, onAction, steps }: GuidedEmptyStateProps) => (
-  <div className="rounded-lg border border-border bg-card px-6 py-10 text-center sm:px-10 sm:py-12">
+  <div className="rounded-2xl border border-border/70 bg-card shadow-soft px-6 py-10 text-center sm:px-10 sm:py-12">
     <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-border bg-muted/40 text-accent">
       <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
     </div>
-    <h2 className="font-serif text-xl font-bold text-foreground">{title}</h2>
+    <h2 className="font-serif text-xl font-medium text-foreground">{title}</h2>
     <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-muted-foreground">{description}</p>
     {steps && steps.length > 0 && (
       <ol className="mx-auto mt-7 flex max-w-sm flex-col items-center" aria-label="Étapes">

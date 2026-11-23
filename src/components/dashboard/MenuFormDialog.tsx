@@ -349,11 +349,11 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
 
   return (
     <div className="fixed inset-0 bg-foreground/60 z-50 flex items-start sm:items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-card rounded-xl border border-border w-full max-w-3xl my-8 max-h-[90vh] flex flex-col">
+      <div className="bg-card rounded-2xl border border-border/70 shadow-soft w-full max-w-3xl my-8 max-h-[90vh] flex flex-col">
         {/* Header */}
         <div className="border-b border-border p-5 shrink-0">
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-xl font-bold text-foreground">{initialMenuId ? "Modifier le menu" : "Nouveau menu"}</h2>
+            <h2 className="font-serif text-xl font-medium text-foreground">{initialMenuId ? "Modifier le menu" : "Nouveau menu"}</h2>
           <button onClick={onClose} className="text-muted-foreground hover:text-foreground" aria-label="Fermer">
             <X size={20} />
           </button>
@@ -381,7 +381,7 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
             <>
               {step === 0 && (
               <section className="space-y-4">
-                <h3 className="font-serif font-bold text-foreground">Informations générales</h3>
+                <h3 className="font-serif font-medium text-foreground">Informations générales</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5 sm:col-span-2">
                     <Label>Titre du menu *</Label>
@@ -414,7 +414,7 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
               {/* Cover */}
               {step === 1 && (
               <section className="space-y-3">
-                <h3 className="font-serif font-bold text-foreground">Photo de couverture</h3>
+                <h3 className="font-serif font-medium text-foreground">Photo de couverture</h3>
                 <p className="text-xs text-muted-foreground">Affichée sur la fiche du menu. JPG, PNG ou WEBP — 15 Mo max.</p>
                 <div className="flex items-center gap-4">
                   <div className="relative w-32 h-32 rounded-lg overflow-hidden bg-muted shrink-0 border border-border">
@@ -442,7 +442,7 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
               {/* Composition */}
               {step === 2 && (
               <section className="space-y-3">
-                <h3 className="font-serif font-bold text-foreground">Composition du menu</h3>
+                <h3 className="font-serif font-medium text-foreground">Composition du menu</h3>
                 <div className="space-y-2">
                   {CATEGORIES.map(cat => {
                     const catItems = form.items.map((it, i) => ({ it, i })).filter(x => x.it.category === cat.key);
@@ -504,7 +504,7 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
               {/* Status */}
               {step === 3 && (
               <section className="space-y-3">
-                <h3 className="font-serif font-bold text-foreground">Statut du menu</h3>
+                <h3 className="font-serif font-medium text-foreground">Statut du menu</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {([
                     { key: "draft", icon: Pencil, title: "Brouillon", desc: "Votre menu est sauvegardé mais invisible pour les clients. Vous pouvez continuer à le modifier avant de le publier." },
@@ -524,7 +524,7 @@ const MenuFormDialog = ({ initialMenuId, open, onClose, onSaved }: MenuFormDialo
                           <span className={`w-8 h-8 rounded-full flex items-center justify-center ${opt.key === "published" ? "bg-accent/15 text-accent" : "bg-muted text-foreground"}`}>
                             <Icon size={14} />
                           </span>
-                          <span className="font-serif font-bold text-foreground">{opt.title}</span>
+                          <span className="font-serif font-medium text-foreground">{opt.title}</span>
                         </div>
                         <p className="text-xs text-muted-foreground leading-relaxed">{opt.desc}</p>
                       </button>

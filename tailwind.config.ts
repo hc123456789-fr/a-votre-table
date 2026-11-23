@@ -68,6 +68,11 @@ export default {
           DEFAULT: "hsl(var(--forest))",
           light: "hsl(var(--forest-light))",
         },
+        status: {
+          pending: "hsl(var(--status-pending))",
+          "pending-foreground": "hsl(var(--status-pending-foreground))",
+          success: "hsl(var(--status-success))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

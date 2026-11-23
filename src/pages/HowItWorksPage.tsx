@@ -22,7 +22,7 @@ const HowItWorksPage = () => {
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="text-center max-w-2xl mx-auto">
-            <p className="text-sm font-semibold text-accent uppercase tracking-widest mb-3">Mode d'emploi</p>
+            <p className="eyebrow mb-3">Mode d'emploi</p>
             <h1 className="text-4xl lg:text-5xl font-serif font-bold text-foreground tracking-tight">
               Comment ça marche ?
             </h1>

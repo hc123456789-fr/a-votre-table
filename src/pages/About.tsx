@@ -9,7 +9,8 @@ const About = () => {
         <div className="container mx-auto px-6 lg:px-12">
           <div className="max-w-3xl mx-auto">
             {/* Section 1 */}
-            <h1 className="text-4xl lg:text-5xl font-serif font-bold text-foreground tracking-tight">
+            <p className="eyebrow mb-4">À propos</p>
+            <h1 className="text-4xl lg:text-5xl font-serif font-medium text-foreground tracking-tight">
               Recevoir chez soi devrait être un plaisir, pas du stress
             </h1>
             <p className="mt-8 text-lg text-muted-foreground leading-relaxed">
@@ -29,8 +30,8 @@ const About = () => {
 
             {/* Section 2 */}
             <div className="mt-16">
-              <p className="text-sm font-semibold text-accent uppercase tracking-widest mb-3">C'est pour ça que nous avons créé</p>
-              <h2 className="text-3xl lg:text-4xl font-serif font-bold text-foreground tracking-tight">
+              <p className="eyebrow mb-3">C'est pour ça que nous avons créé</p>
+              <h2 className="text-3xl lg:text-4xl font-serif font-medium text-foreground tracking-tight">
                 À Votre Table
               </h2>
               <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
@@ -50,7 +51,7 @@ const About = () => {
 
             {/* Section 3 - Comment ça fonctionne */}
             <div className="mt-16">
-              <h2 className="text-3xl lg:text-4xl font-serif font-bold text-foreground tracking-tight">
+              <h2 className="text-3xl lg:text-4xl font-serif font-medium text-foreground tracking-tight">
                 Comment ça fonctionne ?
               </h2>
               <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
@@ -58,19 +59,19 @@ const About = () => {
               </p>
               <div className="mt-8 space-y-8">
                 <div>
-                  <h3 className="text-xl font-serif font-bold text-foreground">1. Vous choisissez votre expérience</h3>
+                  <h3 className="text-xl font-serif font-medium text-foreground">1. Vous choisissez votre expérience</h3>
                   <p className="mt-2 text-lg text-muted-foreground leading-relaxed">
                     Sélectionnez le type de cuisine ou l'expérience que vous souhaitez.
                   </p>
                 </div>
                 <div>
-                  <h3 className="text-xl font-serif font-bold text-foreground">2. Nous trouvons le chef idéal</h3>
+                  <h3 className="text-xl font-serif font-medium text-foreground">2. Nous trouvons le chef idéal</h3>
                   <p className="mt-2 text-lg text-muted-foreground leading-relaxed">
                     Nous vous mettons en relation avec un chef adapté à votre événement.
                   </p>
                 </div>
                 <div>
-                  <h3 className="text-xl font-serif font-bold text-foreground">3. Le chef s'occupe de tout</h3>
+                  <h3 className="text-xl font-serif font-medium text-foreground">3. Le chef s'occupe de tout</h3>
                   <p className="mt-2 text-lg text-muted-foreground leading-relaxed">
                     Courses, préparation, cuisine, service et nettoyage de la cuisine.
                   </p>
@@ -83,7 +84,7 @@ const About = () => {
 
             {/* Section 4 - Expérience sur mesure */}
             <div className="mt-16">
-              <h2 className="text-3xl lg:text-4xl font-serif font-bold text-foreground tracking-tight">
+              <h2 className="text-3xl lg:text-4xl font-serif font-medium text-foreground tracking-tight">
                 Une expérience sur mesure
               </h2>
               <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
@@ -99,7 +100,7 @@ const About = () => {
 
             {/* Section 5 - Notre vision */}
             <div className="mt-16">
-              <h2 className="text-3xl lg:text-4xl font-serif font-bold text-foreground tracking-tight">
+              <h2 className="text-3xl lg:text-4xl font-serif font-medium text-foreground tracking-tight">
                 Notre vision
               </h2>
               <p className="mt-6 text-lg text-muted-foreground leading-relaxed">

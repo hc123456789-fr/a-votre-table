@@ -22,7 +22,7 @@ const ProfileProgress = ({ items, compact = false }: ProfileProgressProps) => {
       <div className="flex items-end justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase text-muted-foreground">Votre visibilité</p>
-          <h2 id="profile-progress-title" className="mt-1 font-serif text-xl font-bold text-foreground">Profil complété</h2>
+          <h2 id="profile-progress-title" className="mt-1 font-serif text-xl font-medium text-foreground">Profil complété</h2>
         </div>
         <strong className="font-serif text-3xl text-foreground">{percentage}%</strong>
       </div>

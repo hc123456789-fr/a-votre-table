@@ -27,7 +27,8 @@ const Contact = () => {
       <Navbar />
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-6 lg:px-12 max-w-2xl">
-          <h1 className="text-4xl lg:text-5xl font-serif font-bold text-foreground tracking-tight text-center">
+          <p className="eyebrow text-center mb-4">Contact</p>
+          <h1 className="text-4xl lg:text-5xl font-serif font-medium text-foreground tracking-tight text-center">
             Contactez-nous
           </h1>
           <p className="mt-4 text-center text-muted-foreground">
@@ -36,12 +37,12 @@ const Contact = () => {
 
           <div className="mt-8 flex items-center justify-center gap-2 text-accent">
             <Mail size={18} />
-            <a href={`mailto:${email}`} className="text-sm font-medium underline underline-offset-4 hover:text-foreground transition-colors">
+            <a href={`mailto:${email}`} className="inline-flex items-center min-h-[44px] text-sm font-medium underline underline-offset-4 hover:text-foreground transition-colors">
               {email}
             </a>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-12 space-y-6">
+          <form onSubmit={handleSubmit} className="mt-12 space-y-6 bg-card rounded-2xl border border-border/70 shadow-soft p-6 sm:p-8">
             <div className="space-y-2">
               <Label htmlFor="name">Nom</Label>
               <Input
@@ -74,7 +75,7 @@ const Contact = () => {
                 placeholder="Décrivez votre demande…"
               />
             </div>
-            <Button type="submit" className="w-full gap-2">
+            <Button type="submit" className="w-full gap-2 h-12 rounded-full bg-accent text-accent-foreground hover:bg-primary">
               <Send size={16} />
               Envoyer
             </Button>

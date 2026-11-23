@@ -37,6 +37,10 @@
 
     --radius: 0.75rem;
 
+    --status-pending: 36 70% 45%;
+    --status-pending-foreground: 30 60% 24%;
+    --status-success: 150 30% 28%;
+
     /* Brand-aligned tokens (legacy names kept, remapped to the new identity) */
     --warm-cream: 36 40% 90%;
     --warm-sand: 32 28% 85%;

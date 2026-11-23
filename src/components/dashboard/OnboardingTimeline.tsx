@@ -14,7 +14,7 @@ const OnboardingTimeline = ({ steps }: OnboardingTimelineProps) => (
   <section className="rounded-lg border border-border bg-card p-6 shadow-soft sm:p-7" aria-labelledby="extra-journey-title">
     <div className="max-w-xl">
       <p className="text-xs font-semibold uppercase text-muted-foreground">Fonctionnement</p>
-      <h2 id="extra-journey-title" className="mt-1 font-serif text-xl font-bold text-foreground">De votre profil au paiement</h2>
+      <h2 id="extra-journey-title" className="mt-1 font-serif text-xl font-medium text-foreground">De votre profil au paiement</h2>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">Chaque étape vous rapproche de votre prochaine mission.</p>
     </div>
     <ol className="mt-7 grid gap-2 sm:grid-cols-5 sm:items-start">

@@ -120,7 +120,7 @@ const BookingFlow = () => {
             <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto">
               <Check className="w-8 h-8 text-accent" />
             </div>
-            <h1 className="font-serif text-3xl font-bold text-foreground">Demande envoyée !</h1>
+            <h1 className="font-serif text-3xl font-medium text-foreground">Demande envoyée !</h1>
             <p className="text-muted-foreground">
               Votre demande a été transmise au chef. Vous recevrez une réponse rapidement.
             </p>
@@ -145,11 +145,13 @@ const BookingFlow = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <div className="pt-20 container mx-auto px-6 lg:px-12 py-12 max-w-2xl">
-        <Link to={`/chefs/${chefId}`} className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground text-sm mb-8">
+        <Link to={`/chefs/${chefId}`} className="inline-flex items-center gap-2 min-h-[44px] text-muted-foreground hover:text-foreground text-sm mb-6">
           <ArrowLeft size={16} /> Retour au profil
         </Link>
 
-        <h1 className="font-serif text-3xl font-bold text-foreground mb-2">Demander un devis</h1>
+        <p className="eyebrow mb-3">Réservation</p>
+        <h1 className="font-serif text-3xl lg:text-4xl font-medium text-foreground mb-2">Votre demande de réservation</h1>
+        <p className="text-sm text-muted-foreground">Le montant est seulement bloqué sur votre carte ; il n'est débité que si le chef accepte.</p>
 
         {/* Progress */}
         <div className="flex items-center gap-2 mb-10 mt-6">
@@ -168,7 +170,7 @@ const BookingFlow = () => {
         {/* Step 1 */}
         {step === 1 && (
           <div className="space-y-6 animate-fade-in">
-            <h2 className="font-serif text-xl font-bold text-foreground">Votre événement</h2>
+            <h2 className="font-serif text-xl font-medium text-foreground">Votre événement</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Date</Label>
@@ -203,7 +205,7 @@ const BookingFlow = () => {
         {/* Step 2 */}
         {step === 2 && (
           <div className="space-y-6 animate-fade-in">
-            <h2 className="font-serif text-xl font-bold text-foreground">Vos préférences</h2>
+            <h2 className="font-serif text-xl font-medium text-foreground">Vos préférences</h2>
             
             {chefMenus.length > 0 && (
               <div className="space-y-3">
@@ -228,7 +230,7 @@ const BookingFlow = () => {
                           )}
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-2">
-                              <h3 className="font-serif font-bold text-foreground">{menu.title}</h3>
+                              <h3 className="font-serif font-medium text-foreground">{menu.title}</h3>
                               {menu.price_per_person && (
                                 <span className="text-accent font-bold whitespace-nowrap">{menu.price_per_person}€/pers.</span>
                               )}
@@ -273,7 +275,7 @@ const BookingFlow = () => {
         {/* Step 3 */}
         {step === 3 && (
           <div className="space-y-6 animate-fade-in">
-            <h2 className="font-serif text-xl font-bold text-foreground">Vos coordonnées</h2>
+            <h2 className="font-serif text-xl font-medium text-foreground">Vos coordonnées</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Prénom</Label>
@@ -318,8 +320,8 @@ const BookingFlow = () => {
         {/* Step 4 */}
         {step === 4 && (
           <div className="space-y-6 animate-fade-in">
-            <h2 className="font-serif text-xl font-bold text-foreground">Récapitulatif</h2>
-            <div className="bg-card rounded-xl border border-border p-6 space-y-4">
+            <h2 className="font-serif text-xl font-medium text-foreground">Récapitulatif</h2>
+            <div className="bg-card rounded-2xl border border-border/70 shadow-soft p-6 space-y-4">
               {(() => {
                 const selectedMenu = chefMenus.find(m => m.id === formData.menuId);
                 const pricePerPerson = selectedMenu?.price_per_person || formData.budgetPerPerson;

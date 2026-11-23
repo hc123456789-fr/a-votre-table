@@ -61,14 +61,14 @@ const ChefPayoutSetup = ({ onReadyChange }: ChefPayoutSetupProps) => {
 
   if (loading) {
     return (
-      <div className="bg-card rounded-xl border border-border p-6 flex items-center gap-3 text-muted-foreground">
+      <div className="bg-card rounded-2xl border border-border/70 shadow-soft p-6 flex items-center gap-3 text-muted-foreground">
         <Loader2 className="animate-spin" size={18} /> Vérification de votre compte de paiement…
       </div>
     );
   }
 
   return (
-    <div className="bg-card rounded-xl border border-border p-6 space-y-4">
+    <div className="bg-card rounded-2xl border border-border/70 shadow-soft p-6 space-y-4">
       <div className="flex items-start gap-3">
         {ready ? (
           <CheckCircle2 className="text-accent shrink-0 mt-0.5" size={20} />
@@ -76,7 +76,7 @@ const ChefPayoutSetup = ({ onReadyChange }: ChefPayoutSetupProps) => {
           <AlertCircle className="text-destructive shrink-0 mt-0.5" size={20} />
         )}
         <div className="space-y-1">
-          <h2 className="font-serif text-lg font-bold text-foreground">Compte de paiement</h2>
+          <h2 className="font-serif text-lg font-medium text-foreground">Compte de paiement</h2>
           {ready ? (
             <p className="text-sm text-muted-foreground">
               Votre compte est actif. Vous recevez automatiquement vos virements après chaque

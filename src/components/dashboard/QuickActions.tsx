@@ -16,7 +16,7 @@ interface QuickActionsProps {
 const QuickActions = ({ actions }: QuickActionsProps) => (
   <section aria-labelledby="quick-actions-title">
     <p className="text-xs font-semibold uppercase text-muted-foreground">Pour avancer</p>
-    <h2 id="quick-actions-title" className="mt-1 font-serif text-xl font-bold text-foreground">Actions rapides</h2>
+    <h2 id="quick-actions-title" className="mt-1 font-serif text-xl font-medium text-foreground">Actions rapides</h2>
     <div className="mt-4 grid gap-3 md:grid-cols-3">
       {actions.map(({ label, description, icon: Icon, onClick }) => (
         <Button

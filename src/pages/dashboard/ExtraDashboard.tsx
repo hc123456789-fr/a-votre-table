@@ -1,3 +1,5 @@
+import DashboardNav from "@/components/dashboard/DashboardNav";
+import { toLegacyMap, applicationStatus } from "@/lib/statusStyles";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -31,13 +33,7 @@ const tabs = [
   { key: "messages", label: "Messages", icon: MessageSquare },
 ];
 
-const appStatusLabels: Record<string, { label: string; color: string }> = {
-  pending: { label: "Envoyée", color: "bg-yellow-100 text-yellow-800" },
-  shortlisted: { label: "Présélectionné", color: "bg-blue-100 text-blue-800" },
-  accepted: { label: "Accepté", color: "bg-accent/10 text-accent" },
-  declined: { label: "Refusé", color: "bg-red-100 text-red-800" },
-  withdrawn: { label: "Retirée", color: "bg-muted text-muted-foreground" },
-};
+const appStatusLabels = toLegacyMap(applicationStatus);
 
 const ExtraDashboard = () => {
   const { user, profile } = useAuth();
@@ -194,40 +190,14 @@ const ExtraDashboard = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <div className="pt-20 flex">
-        <aside className="hidden lg:block w-64 min-h-screen bg-card border-r border-border p-6 pt-8">
-          <div className="mb-8">
-            <p className="font-serif font-bold text-foreground text-lg">{profile?.full_name || "Extra"}</p>
-            <p className="text-xs text-muted-foreground mt-1">Espace extra</p>
-          </div>
-          <nav className="space-y-1" aria-label="Navigation de l’espace extra">
-            {tabs.map(t => (
-              <Button key={t.key} variant="ghost" onClick={() => setTab(t.key)}
-                className={`h-11 w-full justify-start gap-3 rounded-lg px-4 text-sm font-medium ${
-                  tab === t.key ? "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}>
-                <t.icon size={18} /> <span className="flex-1 text-left">{t.label}</span>
-                {tabBadge(t.key) > 0 && <span className={`min-w-5 rounded-full px-1.5 py-0.5 text-center text-[10px] ${tab === t.key ? "bg-primary-foreground/15 text-primary-foreground" : "bg-accent/10 text-accent"}`}>{tabBadge(t.key)}</span>}
-              </Button>
-            ))}
-          </nav>
-        </aside>
+        <DashboardNav name={profile?.full_name || "Extra"} spaceLabel="Espace extra" tabs={tabs} active={tab} onChange={setTab} badge={tabBadge} />
 
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-card border-t border-border flex overflow-x-auto z-40" aria-label="Navigation mobile de l’espace extra">
-          {tabs.map(t => (
-            <Button key={t.key} variant="ghost" onClick={() => setTab(t.key)}
-              className={`relative h-16 min-w-20 flex-1 flex-col gap-1 rounded-none px-2 py-2 text-[10px] font-medium ${tab === t.key ? "bg-accent/5 text-accent" : "text-muted-foreground"}`}>
-              <t.icon size={18} /> <span>{t.label}</span>
-              {tabBadge(t.key) > 0 && <span className="absolute right-3 top-1.5 min-w-4 rounded-full bg-accent px-1 text-[9px] text-accent-foreground">{tabBadge(t.key)}</span>}
-            </Button>
-          ))}
-        </div>
-
-        <main className="flex-1 p-6 lg:p-10 pb-24 lg:pb-10">
+        <main className="flex-1 min-w-0 p-6 lg:p-10 pb-24 lg:pb-10">
           {tab === "overview" && (
             <div className="mx-auto max-w-6xl space-y-9">
               <div>
                 <p className="text-sm font-medium text-accent">Bonjour {profile?.full_name?.split(" ")[0] || ""}</p>
-                <h1 className="mt-1 font-serif text-3xl font-bold text-foreground">Tableau de bord</h1>
+                <h1 className="mt-1 font-serif text-3xl font-medium text-foreground">Tableau de bord</h1>
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Retrouvez l’essentiel de votre activité et les prochaines étapes pour décrocher une mission.</p>
               </div>
 
@@ -269,7 +239,7 @@ const ExtraDashboard = () => {
           {tab === "jobs" && (
             <div className="mx-auto max-w-5xl space-y-6">
               <div className="flex items-center justify-between">
-                <h1 className="font-serif text-3xl font-bold text-foreground">Missions disponibles</h1>
+                <h1 className="font-serif text-3xl font-medium text-foreground">Missions disponibles</h1>
               </div>
               {availableJobs.length === 0 ? (
                 <GuidedEmptyState icon={Briefcase} title="Aucune mission disponible pour le moment" description="Complétez votre profil pour augmenter vos chances puis consultez régulièrement les nouvelles missions." actionLabel="Voir les missions" onAction={() => window.location.assign("/extras-jobs")} />
@@ -279,7 +249,7 @@ const ExtraDashboard = () => {
                     <article key={j.id} className="rounded-lg border border-border bg-card p-5 shadow-soft transition-shadow hover:shadow-card">
                       <div className="flex h-full flex-col">
                         <div className="flex items-start justify-between gap-4">
-                          <div><p className="text-xs font-semibold uppercase text-accent">{j.role || "Mission"}</p><h2 className="mt-1 font-serif text-lg font-bold text-foreground">{j.title}</h2></div>
+                          <div><p className="text-xs font-semibold uppercase text-accent">{j.role || "Mission"}</p><h2 className="mt-1 font-serif text-lg font-medium text-foreground">{j.title}</h2></div>
                           <span className="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent">Ouverte</span>
                         </div>
                         <div className="mt-5 grid grid-cols-2 gap-3 text-sm text-muted-foreground">
@@ -288,7 +258,7 @@ const ExtraDashboard = () => {
                           <span className="col-span-2 flex items-center gap-2"><MapPin size={15} />{j.location}</span>
                         </div>
                         <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-                          <p className="font-serif text-xl font-bold text-foreground">{Number(j.pay_rate)}€<span className="font-sans text-xs font-normal text-muted-foreground"> / heure</span></p>
+                          <p className="font-serif text-xl font-medium text-foreground">{Number(j.pay_rate)}€<span className="font-sans text-xs font-normal text-muted-foreground"> / heure</span></p>
                         {appliedJobIds.has(j.id) ? (
                           <span className="rounded-lg bg-muted px-3 py-1.5 text-xs font-semibold text-muted-foreground">Postulé</span>
                         ) : (
@@ -305,7 +275,7 @@ const ExtraDashboard = () => {
 
           {tab === "applications" && (
             <div className="mx-auto max-w-5xl space-y-6">
-              <h1 className="font-serif text-3xl font-bold text-foreground">Mes candidatures</h1>
+              <h1 className="font-serif text-3xl font-medium text-foreground">Mes candidatures</h1>
               {applications.length === 0 ? (
                 <GuidedEmptyState icon={Clock} title="Aucune candidature pour le moment" description="Trouvez une mission adaptée à votre expérience et suivez ensuite sa réponse depuis cet espace." actionLabel="Voir les missions" onAction={() => setTab("jobs")} steps={["Trouver une mission", "Envoyer une candidature", "Attendre la réponse", "Mission acceptée"]} />
               ) : (
@@ -317,7 +287,7 @@ const ExtraDashboard = () => {
                           <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${appStatusLabels[a.status]?.color || "bg-muted text-muted-foreground"}`}>
                             {appStatusLabels[a.status]?.label || a.status}
                           </span>
-                          <p className="font-serif font-bold text-foreground mt-1">{a._job?.title || "Mission"}</p>
+                          <p className="font-serif font-medium text-foreground mt-1">{a._job?.title || "Mission"}</p>
                           <p className="text-sm text-muted-foreground">
                             {a._job?.event_date ? new Date(a._job.event_date).toLocaleDateString("fr-FR") : ""} · {a._job?.location}
                           </p>
@@ -333,7 +303,7 @@ const ExtraDashboard = () => {
 
           {tab === "earnings" && (
             <div className="mx-auto max-w-5xl space-y-6">
-              <h1 className="font-serif text-3xl font-bold text-foreground">Mes revenus</h1>
+              <h1 className="font-serif text-3xl font-medium text-foreground">Mes revenus</h1>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div className="rounded-lg border border-border bg-card p-6 shadow-soft">
                   <p className="text-3xl font-bold text-accent">{applications.filter(a => a.status === "accepted").length}</p>
@@ -354,7 +324,7 @@ const ExtraDashboard = () => {
 
           {tab === "profile" && (
             <div className="mx-auto max-w-3xl space-y-6">
-              <h1 className="font-serif text-3xl font-bold text-foreground">Mon profil extra</h1>
+              <h1 className="font-serif text-3xl font-medium text-foreground">Mon profil extra</h1>
               <ProfileProgress items={profileItems} />
 
               <ProfileSection id="extra-personal" title="Informations personnelles" description="Une photo professionnelle aide les chefs à vous identifier rapidement.">
@@ -405,7 +375,7 @@ const ExtraDashboard = () => {
                 <div className="space-y-3 border-t border-border pt-5">
                 <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
                   <div>
-                    <h2 className="font-serif font-bold text-foreground">Mon CV</h2>
+                    <h2 className="font-serif font-medium text-foreground">Mon CV</h2>
                     <p className="text-xs text-muted-foreground mt-1">PDF uniquement · max 10 Mo · visible uniquement par les chefs</p>
                   </div>
                   <PdfUploadButton
@@ -431,7 +401,7 @@ const ExtraDashboard = () => {
                 <div className="space-y-4">
                 <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
                   <div>
-                    <h2 className="font-serif font-bold text-foreground">Galerie photos</h2>
+                    <h2 className="font-serif font-medium text-foreground">Galerie photos</h2>
                     <p className="text-xs text-muted-foreground mt-1">Vos plats, vos établissements, vos événements · JPG/PNG/WEBP · max 5 Mo</p>
                   </div>
                   <ImageUploadButton
