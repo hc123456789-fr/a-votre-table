@@ -41,7 +41,7 @@ const Footer = () => {
             <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 text-primary-foreground/80">Professionnels</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/auth/signup" className="text-sm text-primary-foreground/75 hover:text-primary-foreground transition-all duration-200 hover:translate-x-1 inline-block">
+                <Link to="/auth/signup?role=chef" className="text-sm text-primary-foreground/75 hover:text-primary-foreground transition-all duration-200 hover:translate-x-1 inline-block">
                   Devenir chef partenaire
                 </Link>
               </li>

@@ -3,6 +3,9 @@ import { MapPin, ArrowRight, ChefHat } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
+import { isPresentableChef } from "@/lib/chefPresentation";
+
+export { isPresentableChef };
 
 type PublicChef = {
   user_id: string;
@@ -15,14 +18,6 @@ type PublicChef = {
 };
 
 const MAX_CHEFS = 3;
-
-/** A profile is presentable only with a real name, photo, city and description. */
-export const isPresentableChef = (c: PublicChef) =>
-  !!c.full_name?.trim() &&
-  c.full_name.trim().toLowerCase() !== "chef" &&
-  !!c.avatar_url &&
-  !!c.location?.trim() &&
-  !!(c.tagline?.trim() || c.specialty?.trim());
 
 const FeaturedChefs = () => {
   const { ref, style, isVisible } = useScrollFadeIn();

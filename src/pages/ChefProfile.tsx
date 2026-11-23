@@ -112,8 +112,9 @@ const ChefProfile = () => {
         <Navbar />
         <div className="pt-20 flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
-            <p className="font-serif text-xl text-foreground">Chef introuvable</p>
-            <Link to="/chefs" className="text-accent hover:underline mt-2 inline-block text-sm">Retour aux chefs</Link>
+            <p className="font-serif text-xl text-foreground">Ce profil n'est pas disponible</p>
+            <p className="mt-2 text-sm text-muted-foreground max-w-sm mx-auto">Ce chef n'existe pas ou son profil n'est pas encore public.</p>
+            <Link to="/chefs" className="text-accent hover:underline mt-4 inline-flex items-center min-h-[44px] text-sm font-semibold">Voir les chefs disponibles</Link>
           </div>
         </div>
       </div>

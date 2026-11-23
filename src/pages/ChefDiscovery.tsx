@@ -1,3 +1,4 @@
+import { isPresentableChef } from "@/lib/chefPresentation";
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { format, parseISO } from "date-fns";
@@ -195,7 +196,7 @@ const ChefDiscovery = () => {
   }, [locationFilter, cuisineFilter, serviceFilter, budgetMax, experienceMin, verifiedOnly, dateFilter, guests, eventParam, dietParam, extrasParam]);
 
   const processedChefs = useMemo(() => {
-    let list = chefs;
+    let list = chefs.filter((c) => isPresentableChef({ ...c, full_name: c.profile?.full_name, avatar_url: c.profile?.avatar_url }));
     if (noteMin) {
       const min = Number(noteMin);
       list = list.filter(c => (c.review_count ?? 0) > 0 && (c.avg_rating ?? 0) >= min);
@@ -446,7 +447,7 @@ const ChefDiscovery = () => {
                       {chef.profile?.avatar_url ? (
                         <img
                           src={chef.profile.avatar_url}
-                          alt={chef.profile.full_name || "Chef"}
+                          alt={`Portrait de ${chef.profile.full_name}`}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         />
                       ) : (
@@ -475,10 +476,10 @@ const ChefDiscovery = () => {
                     </div>
                     <div className="p-5">
                       <h3 className="text-lg font-serif font-bold text-foreground">
-                        {chef.profile?.full_name || "Chef"}
+                        {chef.profile?.full_name}
                       </h3>
                       <p className="text-sm text-muted-foreground mt-0.5">
-                        {chef.tagline || chef.specialty || "Chef à domicile"}
+                        {chef.tagline || chef.specialty}
                       </p>
                       {dateFilter && (
                         chef.availability === "confirmed" ? (
