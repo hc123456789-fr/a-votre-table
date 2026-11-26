@@ -22,6 +22,7 @@ import ProfileProgress, { type ProgressItem } from "@/components/dashboard/Profi
 import ProfileSection from "@/components/dashboard/ProfileSection";
 import SelectableChips from "@/components/dashboard/SelectableChips";
 import QuickActions from "@/components/dashboard/QuickActions";
+import ChefAvailabilityManager from "@/components/dashboard/ChefAvailabilityManager";
 
 
 const sb = supabase as any;
@@ -49,6 +50,7 @@ const ChefDashboard = () => {
   const [applications, setApplications] = useState<any[]>([]);
   const [menus, setMenus] = useState<any[]>([]);
   const [paymentReady, setPaymentReady] = useState(false);
+  const [availabilityCount, setAvailabilityCount] = useState(0);
   const [loading, setLoading] = useState(true);
 
   const [editProfile, setEditProfile] = useState({
@@ -60,6 +62,20 @@ const ChefDashboard = () => {
 
   useEffect(() => {
     if (user) fetchAll();
+  }, [user]);
+
+  // The profile arrives from the auth context, sometimes after the first fetch.
+  useEffect(() => {
+    setEditBio(profile?.bio || "");
+  }, [profile?.bio]);
+
+  useEffect(() => {
+    if (!user) return;
+    supabase.functions.invoke("stripe-connect", { body: { action: "status", environment: safeStripeEnvironment() } })
+      .then(({ data }) => setPaymentReady(Boolean(data?.payoutsEnabled && data?.chargesEnabled)));
+    supabase.from("chef_availability").select("id", { count: "exact", head: true })
+      .eq("chef_id", user.id).eq("available", true).gte("date", new Date().toISOString().slice(0, 10))
+      .then(({ count }) => setAvailabilityCount(count || 0));
   }, [user]);
 
   const fetchAll = async () => {
@@ -110,7 +126,6 @@ const ChefDashboard = () => {
         extra_services: (chefRes.data as any).extra_services || [],
       });
     }
-    setEditBio(profile?.bio || "");
     setLoading(false);
   };
 
@@ -142,7 +157,7 @@ const ChefDashboard = () => {
   };
 
   const handleSaveProfile = async () => {
-    await Promise.all([
+    const results = await Promise.all([
       supabase.from("chef_profiles").update({
         tagline: editProfile.tagline,
         specialty: editProfile.specialty,
@@ -158,7 +173,11 @@ const ChefDashboard = () => {
       }).eq("user_id", user!.id),
       supabase.from("profiles").update({ bio: editBio }).eq("user_id", user!.id),
     ]);
-    toast({ title: "Profil mis à jour !" });
+    if (results.some(r => r.error)) {
+      toast({ variant: "destructive", title: "Enregistrement impossible", description: "Certaines informations n'ont pas été enregistrées. Réessayez." });
+      return;
+    }
+    toast({ title: "Profil mis à jour !", description: "Vos informations sont enregistrées." });
   };
 
   const pendingBookings = bookings.filter(b => b.status === "pending");
@@ -170,12 +189,24 @@ const ChefDashboard = () => {
   const totalRevenue = completedBookings.reduce((sum, booking) => sum + (Number(booking.chef_payout) || 0), 0);
   const profileItems: ProgressItem[] = [
     { key: "photo", label: "Photo de profil", complete: Boolean(profile?.avatar_url), onClick: () => openProfileSection("personal") },
-    { key: "bio", label: "Présentation / Bio", complete: Boolean(editBio.trim()), onClick: () => openProfileSection("presentation") },
+    { key: "tagline", label: "Phrase d’accroche", complete: Boolean(editProfile.tagline.trim() || editProfile.specialty.trim()), onClick: () => openProfileSection("personal") },
+    { key: "bio", label: "Présentez-vous (bio)", complete: Boolean(editBio.trim()), onClick: () => openProfileSection("presentation") },
     { key: "city", label: "Ville", complete: Boolean(editProfile.location.trim()), onClick: () => openProfileSection("personal") },
     { key: "services", label: "Prestations proposées", complete: editProfile.service_types.length > 0, onClick: () => openProfileSection("activity") },
     { key: "menu", label: "Au moins un menu publié", complete: publishedMenus.length > 0, onClick: () => setTab("menus") },
+    { key: "availability", label: "Disponibilités", complete: availabilityCount > 0, onClick: () => openProfileSection("availability") },
     { key: "payment", label: "Compte de paiement", complete: paymentReady, onClick: () => setTab("earnings") },
   ];
+  const missingItems = profileItems.filter(item => !item.complete);
+  const visibilityNotice = missingItems.length > 0 && (
+    <div role="status" className="rounded-2xl border border-destructive/30 bg-destructive/5 p-5">
+      <p className="font-serif text-lg font-medium text-foreground">Votre profil n’est pas encore visible par les clients</p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Tant que toutes les étapes ne sont pas complétées, votre profil n’apparaît ni sur l’accueil ni dans la recherche, et personne ne peut vous réserver.
+        Il reste {missingItems.length} étape{missingItems.length > 1 ? "s" : ""} : {missingItems.map(i => i.label.toLowerCase()).join(", ")}.
+      </p>
+    </div>
+  );
 
   function openProfileSection(sectionId: string) {
     setTab("profile");
@@ -197,6 +228,7 @@ const ChefDashboard = () => {
                 <p className="mt-2 text-sm text-muted-foreground">Retrouvez l’essentiel de votre activité et les prochaines étapes.</p>
               </div>
 
+              {visibilityNotice}
               <ProfileProgress items={profileItems} compact />
 
               <section aria-labelledby="activity-title">
@@ -441,6 +473,7 @@ const ChefDashboard = () => {
                 <h1 className="font-serif text-3xl font-medium text-foreground">Mon profil chef</h1>
                 <p className="mt-2 text-sm text-muted-foreground">Présentez votre univers et donnez aux clients toutes les raisons de vous choisir.</p>
               </div>
+              {visibilityNotice}
               <ProfileProgress items={profileItems} />
 
               <ProfileSection id="personal" title="Informations personnelles" description="Les informations essentielles visibles en premier par vos futurs clients.">
@@ -471,7 +504,6 @@ const ChefDashboard = () => {
                 <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div className="space-y-2 sm:col-span-2"><Label>Phrase d’accroche</Label><Input value={editProfile.tagline} onChange={e => setEditProfile(p => ({ ...p, tagline: e.target.value }))} placeholder="Une cuisine sincère, pensée pour vos moments précieux" /><p className="text-xs text-muted-foreground">Une phrase courte qui résume votre univers culinaire.</p></div>
                   <div className="space-y-2"><Label>Ville</Label><Input value={editProfile.location} onChange={e => setEditProfile(p => ({ ...p, location: e.target.value }))} /><p className="text-xs text-muted-foreground">Votre point de départ habituel.</p></div>
-                  <div className="space-y-2 sm:col-span-2"><Label>Présentez-vous</Label><Textarea value={editBio} onChange={e => setEditBio(e.target.value)} placeholder="Parlez de votre cuisine, de votre parcours et de ce qui vous différencie." rows={5} /><p className="text-xs text-muted-foreground">Parlez de votre cuisine, de votre parcours et de ce qui vous différencie.</p></div>
                 </div>
               </ProfileSection>
 
@@ -504,15 +536,13 @@ const ChefDashboard = () => {
               </ProfileSection>
 
               <ProfileSection id="presentation" title="Présentation" description="Votre parcours donne de la profondeur et de la crédibilité à votre profil.">
+                  <div className="space-y-2 mb-5"><Label>Présentez-vous (bio) *</Label><Textarea value={editBio} onChange={e => setEditBio(e.target.value)} placeholder="Parlez de votre cuisine, de votre parcours et de ce qui vous différencie." rows={5} /><p className="text-xs text-muted-foreground">Parlez de votre cuisine, de votre parcours et de ce qui vous différencie.</p></div>
                 <div className="space-y-2"><Label>Votre parcours</Label><Textarea value={editProfile.training} onChange={e => setEditProfile(p => ({ ...p, training: e.target.value }))} rows={5} /><p className="text-xs text-muted-foreground">Restaurants, écoles, hôtels, expériences…</p></div>
                 {chefProfile?.years_experience != null && <div className="mt-5 rounded-lg bg-muted/40 p-4"><p className="text-xs font-medium text-muted-foreground">Expérience</p><p className="mt-1 font-semibold text-foreground">{chefProfile.years_experience} ans d’expérience</p></div>}
               </ProfileSection>
 
-              <ProfileSection id="availability" title="Disponibilités" description="Cet espace accueillera prochainement la gestion détaillée de votre agenda.">
-                <div className="flex items-start gap-4 rounded-lg border border-dashed border-border bg-muted/20 p-5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card text-accent"><CalendarDays size={19} /></div>
-                  <div><div className="flex flex-wrap items-center gap-2"><h3 className="font-semibold text-foreground">Aucune disponibilité renseignée</h3><span className="rounded-full bg-muted px-2 py-1 text-[11px] font-medium text-muted-foreground">À compléter</span></div><p className="mt-1 text-sm leading-6 text-muted-foreground">La gestion de votre calendrier sera disponible dans une prochaine évolution.</p></div>
-                </div>
+              <ProfileSection id="availability" title="Disponibilités" description="Indiquez les dates où vous pouvez recevoir des réservations.">
+                {user && <ChefAvailabilityManager chefId={user.id} onCountChange={setAvailabilityCount} />}
               </ProfileSection>
 
               <div className="sticky bottom-20 z-20 flex justify-end border-t border-border bg-background/95 py-4 backdrop-blur lg:bottom-0">

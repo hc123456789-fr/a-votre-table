@@ -43,14 +43,19 @@ Deno.serve(async (req) => {
 
     if (action === 'status') {
       if (!accountId) return json({ connected: false });
-      const account = await stripe.accounts.retrieve(accountId);
+      const account: any = await (stripe as any).v2.core.accounts.retrieve(accountId, {
+        include: ['configuration.recipient', 'requirements'],
+      });
+      const transfers = account?.configuration?.recipient?.capabilities?.stripe_balance?.stripe_transfers?.status;
+      const due = (account?.requirements?.entries ?? []).filter((e: any) => e?.minimum_deadline?.status === 'currently_due' || e?.minimum_deadline?.status === 'past_due');
+      const active = transfers === 'active';
       return json({
         connected: true,
         accountId,
-        detailsSubmitted: account.details_submitted,
-        chargesEnabled: account.charges_enabled,
-        payoutsEnabled: account.payouts_enabled,
-        requirements: account.requirements?.currently_due ?? [],
+        detailsSubmitted: due.length === 0,
+        chargesEnabled: active,
+        payoutsEnabled: active,
+        requirements: due.map((e: any) => e?.description ?? 'info'),
       });
     }
 
@@ -62,14 +67,13 @@ Deno.serve(async (req) => {
 
     // onboard
     if (!accountId) {
-      const account = await stripe.accounts.create({
-        type: 'express',
-        country: 'FR',
-        email: user.email ?? undefined,
-        business_type: 'individual',
-        capabilities: {
-          card_payments: { requested: true },
-          transfers: { requested: true },
+      const account: any = await (stripe as any).v2.core.accounts.create({
+        contact_email: user.email ?? undefined,
+        identity: { country: 'FR', entity_type: 'individual' },
+        dashboard: 'express',
+        defaults: { currency: 'eur', responsibilities: { fees_collector: 'application', losses_collector: 'application' } },
+        configuration: {
+          recipient: { capabilities: { stripe_balance: { stripe_transfers: { requested: true } } } },
         },
         metadata: { chef_user_id: user.id },
       });
@@ -78,11 +82,12 @@ Deno.serve(async (req) => {
     }
 
     const base = returnUrl || 'https://a-votre-table.lovable.app/dashboard/chef';
-    const link = await stripe.accountLinks.create({
+    const link: any = await (stripe as any).v2.core.accountLinks.create({
       account: accountId,
-      type: 'account_onboarding',
-      refresh_url: base,
-      return_url: base,
+      use_case: {
+        type: 'account_onboarding',
+        account_onboarding: { configurations: ['recipient'], refresh_url: base, return_url: base },
+      },
     });
     return json({ url: link.url, accountId });
   } catch (e) {
