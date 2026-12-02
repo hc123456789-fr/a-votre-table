@@ -36,6 +36,13 @@
       "when": 1791967339110,
       "tag": "0004_enable_scheduling_extensions",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796231635074,
+      "tag": "0005_public_chef_identities",
+      "breakpoints": true
     }
   ]
 }

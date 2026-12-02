@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import MenuDisplay from "@/components/chef/MenuDisplay";
 import ChefGallery from "@/components/chef/ChefGallery";
 import StickyBookingBar from "@/components/chef/StickyBookingBar";
+import { fetchPublicChefIdentities } from "@/lib/chefPresentation";
 
 const REVIEWS_INITIAL = 6;
 
@@ -34,7 +35,7 @@ const ChefProfile = () => {
   const fetchChefData = async () => {
     const [chefRes, profileRes, menuRes, reviewRes] = await Promise.all([
       supabase.from("chef_profiles").select("id, user_id, location, tagline, travel_radius_km, years_experience, training, cuisine_types, verified_at, created_at, updated_at, price_from, specialty").eq("user_id", id!).single(),
-      supabase.from("profiles").select("id, user_id, full_name, avatar_url, bio, location, verified, created_at, updated_at").eq("user_id", id!).single(),
+      fetchPublicChefIdentities([id!]).then((m) => ({ data: m.get(id!) ?? null })),
       supabase.from("chef_menus").select("*").eq("chef_id", id!),
       sb.from("reviews").select("rating, comment, created_at").eq("reviewee_id", id!).order("created_at", { ascending: false }),
     ]);

@@ -1,4 +1,4 @@
-import { isPresentableChef } from "@/lib/chefPresentation";
+import { isPresentableChef, fetchPublicChefIdentities } from "@/lib/chefPresentation";
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { format, parseISO } from "date-fns";
@@ -170,13 +170,12 @@ const ChefDiscovery = () => {
           .map((c) => ({ ...c, availability: map.get(c.user_id) === true ? "confirmed" : "unknown" }));
       }
 
+      const identities = list.length ? await fetchPublicChefIdentities(list.map((c) => c.user_id)) : new Map();
+      if (cancelled) return;
       const enriched = await Promise.all(
         list.map(async (chef) => {
-          const { data: profile } = await supabase
-            .from("profiles")
-            .select("full_name, avatar_url")
-            .eq("user_id", chef.user_id)
-            .maybeSingle();
+          const identity = identities.get(chef.user_id);
+          const profile = identity ? { full_name: identity.full_name, avatar_url: identity.avatar_url } : null;
           const { data: reviews } = await sb
             .from("reviews")
             .select("rating")

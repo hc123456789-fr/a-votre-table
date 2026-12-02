@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { CHEF_RESPONSE_DELAY } from "@/lib/services";
 
 interface StickyBookingBarProps {
   chefId: string;
@@ -34,11 +35,12 @@ const StickyBookingBar = ({ chefId, priceFrom }: StickyBookingBarProps) => {
           ) : (
             <p className="text-sm text-muted-foreground">Sur devis</p>
           )}
-          <p className="text-xs text-muted-foreground">Prix selon menu et convives</p>
+          <p className="text-xs text-muted-foreground">Selon menu et convives</p>
+          <p className="text-xs text-muted-foreground">Réponse sous {CHEF_RESPONSE_DELAY} en général</p>
         </div>
         <Link
           to={`/booking/${chefId}`}
-          className="inline-flex items-center justify-center px-5 py-3 text-sm font-semibold btn-brand-olive rounded-lg whitespace-nowrap"
+          className="inline-flex items-center justify-center px-4 py-3 text-sm font-semibold btn-brand-olive rounded-lg whitespace-nowrap"
         >
           Vérifier les disponibilités
         </Link>

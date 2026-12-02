@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, ArrowRight, Check, Calendar, Users, UtensilsCrossed, User, CreditCard } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { CHEF_RESPONSE_DELAY } from "@/lib/services";
 import BookingPaymentStep from "@/components/booking/BookingPaymentStep";
 
 type MenuWithItems = {
@@ -122,7 +123,7 @@ const BookingFlow = () => {
             </div>
             <h1 className="font-serif text-3xl font-medium text-foreground">Demande envoyée !</h1>
             <p className="text-muted-foreground">
-              Votre demande a été transmise au chef. Vous recevrez une réponse rapidement.
+              Votre demande a été transmise au chef. Il vous répond généralement sous {CHEF_RESPONSE_DELAY}.
             </p>
             <Link to="/dashboard/client" className="inline-flex items-center px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold text-sm mt-4">
               Voir mes réservations

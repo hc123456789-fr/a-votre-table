@@ -77,3 +77,6 @@ const labelFrom = (list: TaxonomyOption[], slug: string) =>
 export const getEventTypeLabel = (slug: string) => labelFrom(EVENT_TYPES, slug);
 export const getDietaryLabel = (slug: string) => labelFrom(DIETARY_OPTIONS, slug);
 export const getExtraServiceLabel = (slug: string) => labelFrom(EXTRA_SERVICES, slug);
+
+/** Délai de réponse habituel d'un chef, affiché sur l'accueil, la fiche et la réservation. */
+export const CHEF_RESPONSE_DELAY = "48 h";

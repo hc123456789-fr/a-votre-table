@@ -1,10 +1,11 @@
 import { Search, Send, CheckCircle2, UtensilsCrossed, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { CHEF_RESPONSE_DELAY } from "@/lib/services";
 
 const steps = [
   { icon: Search, title: "Choisissez votre chef", description: "Filtrez par ville et prestation, puis comparez les menus, les tarifs par personne et le nombre de convives accepté." },
   { icon: Send, title: "Envoyez votre demande", description: "Indiquez la date, l'adresse et le nombre de convives. Le montant est seulement bloqué sur votre carte." },
-  { icon: CheckCircle2, title: "Le chef confirme", description: "Le paiement n'est débité que si le chef accepte. En cas de refus ou sans réponse, le montant bloqué est libéré." },
+  { icon: CheckCircle2, title: "Le chef confirme", description: `Le chef vous répond généralement sous ${CHEF_RESPONSE_DELAY}. Le paiement n'est débité que s'il accepte. En cas de refus ou sans réponse, le montant bloqué est libéré.` },
   { icon: UtensilsCrossed, title: "Profitez du repas", description: "Le chef cuisine chez vous selon le menu choisi. Les services inclus sont précisés sur chaque fiche." },
 ];
 

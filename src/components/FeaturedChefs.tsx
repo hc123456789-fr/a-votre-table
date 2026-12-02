@@ -1,51 +1,17 @@
-import { useEffect, useState } from "react";
 import { MapPin, ArrowRight, ChefHat } from "lucide-react";
 import { Link } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import { isPresentableChef } from "@/lib/chefPresentation";
+import { usePresentableChefs } from "@/hooks/usePresentableChefs";
 
 export { isPresentableChef };
-
-type PublicChef = {
-  user_id: string;
-  location: string | null;
-  tagline: string | null;
-  specialty: string | null;
-  price_from: number | null;
-  full_name: string | null;
-  avatar_url: string | null;
-};
 
 const MAX_CHEFS = 3;
 
 const FeaturedChefs = () => {
   const { ref, style, isVisible } = useScrollFadeIn();
-  const [chefs, setChefs] = useState<PublicChef[] | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const sb = supabase as any;
-      const { data: profiles } = await sb
-        .from("chef_profiles")
-        .select("user_id, location, tagline, specialty, price_from")
-        .limit(30);
-      const list = (profiles || []) as Omit<PublicChef, "full_name" | "avatar_url">[];
-      if (!list.length) { if (!cancelled) setChefs([]); return; }
-      const { data: people } = await supabase
-        .from("profiles")
-        .select("user_id, full_name, avatar_url")
-        .in("user_id", list.map((c) => c.user_id));
-      const byId = new Map((people || []).map((p: any) => [p.user_id, p]));
-      const merged = list
-        .map((c) => ({ ...c, full_name: byId.get(c.user_id)?.full_name ?? null, avatar_url: byId.get(c.user_id)?.avatar_url ?? null }))
-        .filter(isPresentableChef)
-        .slice(0, MAX_CHEFS);
-      if (!cancelled) setChefs(merged);
-    })();
-    return () => { cancelled = true; };
-  }, []);
+  const { data, isError } = usePresentableChefs();
+  const chefs = isError ? [] : data ? data.slice(0, MAX_CHEFS) : null;
 
   return (
     <section id="chefs" className="py-20 lg:py-28 bg-background">

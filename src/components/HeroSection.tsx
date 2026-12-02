@@ -18,7 +18,7 @@ const HeroSection = () => {
         <div className="relative z-10 container mx-auto px-6 lg:px-12 min-h-[78vh] md:min-h-[86vh] flex items-end md:items-center">
           <div className="max-w-2xl py-24 md:py-28">
             <p className="eyebrow mb-6 animate-fade-in-up" style={{ animationDelay: "80ms", animationFillMode: "both" }}>
-              Chefs à domicile · À Votre Table
+              Chefs à domicile · Paris &amp; Île-de-France
             </p>
             <h1
               className="font-serif text-[2.5rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-tight animate-fade-in-up"

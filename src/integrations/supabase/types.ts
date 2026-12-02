@@ -27,6 +27,7 @@ export type Database = {
           street: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           created_at?: string
@@ -64,6 +65,7 @@ export type Database = {
           target_table: string | null
           target_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_id: string
@@ -97,6 +99,7 @@ export type Database = {
           status: Database["public"]["Enums"]["application_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           chef_notes?: string | null
           cover_note?: string | null
@@ -158,6 +161,7 @@ export type Database = {
           stripe_session_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address_id?: string | null
           address_text?: string | null
@@ -243,6 +247,7 @@ export type Database = {
           date: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           chef_id: string
@@ -269,6 +274,7 @@ export type Database = {
           name: string
           photo_url: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: Database["public"]["Enums"]["menu_category"]
           chef_id: string
@@ -310,6 +316,7 @@ export type Database = {
           verified_at: string | null
           years_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cuisine_types?: string[] | null
@@ -363,6 +370,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           created_at?: string
@@ -395,6 +403,7 @@ export type Database = {
           storage_path: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -427,6 +436,7 @@ export type Database = {
           user_id: string
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cv_url?: string | null
@@ -470,6 +480,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           chef_id: string
           created_at?: string
@@ -517,6 +528,7 @@ export type Database = {
           position: number
           storage_path: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -554,6 +566,7 @@ export type Database = {
           photo_url: string | null
           position: number
         }
+        ComputedFields: never
         Insert: {
           category?: Database["public"]["Enums"]["menu_category"]
           created_at?: string
@@ -598,6 +611,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           chef_id: string
           cover_photo_url?: string | null
@@ -637,6 +651,7 @@ export type Database = {
           receiver_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           content: string
@@ -686,6 +701,7 @@ export type Database = {
           type: Database["public"]["Enums"]["notification_type"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string
@@ -723,6 +739,7 @@ export type Database = {
           user_id: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -763,6 +780,7 @@ export type Database = {
           reviewee_id: string
           reviewer_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           comment?: string | null
@@ -821,6 +839,7 @@ export type Database = {
           stripe_payment_id: string | null
           stripe_payout_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           booking_id?: string | null
@@ -866,6 +885,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -897,9 +917,20 @@ export type Database = {
         Returns: string
       }
       get_extra_cv_url: { Args: { _extra_user_id: string }; Returns: string }
-      get_my_extra_cv_url: { Args: never; Returns: string }
-      get_my_phone: { Args: never; Returns: string }
-      get_my_stripe_account_id: { Args: never; Returns: string }
+      get_my_extra_cv_url: { Args: Record<PropertyKey, never>; Returns: string }
+      get_my_phone: { Args: Record<PropertyKey, never>; Returns: string }
+      get_my_stripe_account_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      get_public_chef_identities: {
+        Args: { _user_ids?: string[] }
+        Returns: {
+          avatar_url: string
+          full_name: string
+          user_id: string
+        }[]
+      }
       get_user_phone: { Args: { _user_id: string }; Returns: string }
       has_role: {
         Args: {

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { MapPin, Utensils, Search } from "lucide-react";
 import { SERVICE_TYPES } from "@/lib/services";
+import { usePresentableChefs } from "@/hooks/usePresentableChefs";
+import { lowestPriceFrom } from "@/lib/chefPresentation";
 
 /**
  * Home search bar.
@@ -14,6 +16,8 @@ const HomeSearchBar = () => {
   const navigate = useNavigate();
   const [ville, setVille] = useState("");
   const [service, setService] = useState("");
+  const { data: chefs } = usePresentableChefs();
+  const minPrice = chefs ? lowestPriceFrom(chefs) : null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,7 +53,7 @@ const HomeSearchBar = () => {
                 type="text"
                 inputMode="text"
                 autoComplete="address-level2"
-                placeholder="Paris, Lyon, Bordeaux…"
+                placeholder="Paris, Boulogne, Neuilly…"
                 value={ville}
                 onChange={(e) => setVille(e.target.value)}
                 className="w-full h-12 pl-9 pr-3 rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -94,6 +98,11 @@ const HomeSearchBar = () => {
             Voir les chefs
           </button>
         </form>
+        {minPrice !== null && (
+          <p className="mt-4 text-center text-sm text-muted-foreground">
+            Menus dès <span className="font-semibold text-foreground">{minPrice.toLocaleString("fr-FR")} €</span> par personne
+          </p>
+        )}
       </div>
     </section>
   );
