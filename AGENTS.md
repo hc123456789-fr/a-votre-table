@@ -9,3 +9,6 @@
 - Visitors read chef name/photo only through the `get_public_chef_identities` database function (via `fetchPublicChefIdentities`), never `profiles` directly; it mirrors `isPresentableChef` and must never return private columns.
 - Public chef bios use `get_public_chef_bio` via `fetchPublicChefBio`, gated by the existing public identity function; this adds presentation text without changing the deployed identity contract or profile access.
 - The chef response delay shown to clients comes from `CHEF_RESPONSE_DELAY` in `src/lib/services.ts`; one value keeps homepage, chef page and booking confirmation consistent.
+- `/booking/:chefId` is public; an account is required only when the visitor continues to payment (`BookingAuthStep`), because booking insert and card hold need an authenticated user.
+- The booking draft lives in sessionStorage via `src/lib/bookingDraft.ts`, which whitelists form fields and caps the restored step at the recap; card data never goes there.
+- `project_requests`: visitors may only insert (column grants + consent policy), admins read/update `statut` and `notes_admin`; form rules in `src/lib/projectRequest.ts` mirror the table constraints.

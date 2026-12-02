@@ -23,6 +23,7 @@ const Navbar = () => {
 
   const publicNav: NavItem[] = [
     { label: "Trouver un chef", to: "/chefs" },
+    { label: "Projet sur mesure", to: "/projet-sur-mesure" },
     { label: "Comment ça marche", to: "/comment-ca-marche" },
     { label: "Chefs & extras", to: "/#profils" },
   ];

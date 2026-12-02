@@ -4,8 +4,9 @@ import { useAuth } from "@/contexts/AuthContext";
 import {
   Users, Calendar, Euro, Shield, FileCheck, BarChart3, Check, X, Eye,
   Briefcase, MessageSquare, Bell, ClipboardList, TrendingUp, AlertTriangle,
-  Download, ChevronDown, RefreshCw
+  Download, ChevronDown, RefreshCw, Sparkles
 } from "lucide-react";
+import ProjectRequestsAdmin, { useProjectRequests } from "@/components/admin/ProjectRequestsAdmin";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
@@ -18,6 +19,7 @@ const tabs = [
   { key: "verifications", label: "Vérifications", icon: FileCheck },
   { key: "users", label: "Utilisateurs", icon: Users },
   { key: "bookings", label: "Réservations", icon: Calendar },
+  { key: "projects", label: "Sur mesure", icon: Sparkles },
   { key: "jobs", label: "Extras", icon: Briefcase },
   { key: "transactions", label: "Finances", icon: Euro },
   { key: "notifications", label: "Alertes", icon: Bell },
@@ -48,6 +50,8 @@ const AdminDashboard = () => {
   const [notifications, setNotifications] = useState<any[]>([]);
   const [adminLogs, setAdminLogs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const { data: projectRequests } = useProjectRequests();
+  const newProjectRequests = (projectRequests ?? []).filter(r => r.statut === "nouveau").length;
 
   // Filters
   const [userRoleFilter, setUserRoleFilter] = useState("all");
@@ -164,6 +168,9 @@ const AdminDashboard = () => {
                 <t.icon size={18} /> {t.label}
                 {t.key === "verifications" && pendingDocs.length > 0 && (
                   <span className="ml-auto bg-accent text-accent-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">{pendingDocs.length}</span>
+                )}
+                {t.key === "projects" && newProjectRequests > 0 && (
+                  <span className="ml-auto bg-accent text-accent-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">{newProjectRequests}</span>
                 )}
                 {t.key === "bookings" && pendingBookings > 0 && (
                   <span className="ml-auto bg-yellow-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">{pendingBookings}</span>
@@ -433,6 +440,11 @@ const AdminDashboard = () => {
                 )}
               </div>
             </div>
+          )}
+
+          {/* ===== PROJETS SUR MESURE ===== */}
+          {tab === "projects" && (
+            <ProjectRequestsAdmin onLog={(action, id, details) => logAction(action, id, "project_requests", details)} />
           )}
 
           {/* ===== JOBS ===== */}

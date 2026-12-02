@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,8 @@ import { ArrowLeft, ArrowRight, Check, Calendar, Users, UtensilsCrossed, User, C
 import Navbar from "@/components/Navbar";
 import { CHEF_RESPONSE_DELAY } from "@/lib/services";
 import BookingPaymentStep from "@/components/booking/BookingPaymentStep";
+import BookingAuthStep from "@/components/booking/BookingAuthStep";
+import { EMPTY_BOOKING_FORM, MAX_DRAFT_STEP, clearBookingDraft, loadBookingDraft, saveBookingDraft } from "@/lib/bookingDraft";
 
 type MenuWithItems = {
   id: string;
@@ -30,32 +32,40 @@ const occasions = [
 const BookingFlow = () => {
   const { chefId } = useParams<{ chefId: string }>();
   const { user } = useAuth();
-  const navigate = useNavigate();
   const { toast } = useToast();
-  const [step, setStep] = useState(1);
+  const [initialDraft] = useState(() => (chefId ? loadBookingDraft(chefId) : null));
+  const [step, setStep] = useState(initialDraft?.step ?? 1);
+  const [authOpen, setAuthOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [chefMenus, setChefMenus] = useState<MenuWithItems[]>([]);
   const [bookingId, setBookingId] = useState<string | null>(null);
   const [bookingAmount, setBookingAmount] = useState(0);
 
-  const [formData, setFormData] = useState({
-    date: "",
-    time: "",
-    guestCount: 4,
-    occasion: "",
-    menuId: "",
-    dietaryRequirements: "",
-    budgetPerPerson: 60,
-    firstName: "",
-    lastName: "",
-    email: user?.email || "",
-    phone: "",
-    street: "",
-    city: "",
-    postalCode: "",
-    notes: "",
-  });
+  const [formData, setFormData] = useState(() => ({
+    ...EMPTY_BOOKING_FORM,
+    ...initialDraft?.formData,
+    email: initialDraft?.formData.email || user?.email || "",
+  }));
+
+  // Keep the draft (form fields only, never card data) for this browser tab.
+  useEffect(() => {
+    if (!chefId || bookingId || step > MAX_DRAFT_STEP) return;
+    saveBookingDraft(chefId, { step, formData });
+  }, [chefId, bookingId, step, formData]);
+
+  useEffect(() => {
+    if (user?.email) setFormData(prev => (prev.email ? prev : { ...prev, email: user.email! }));
+  }, [user?.email]);
+
+  // Back to the recap once the account step produced a session.
+  useEffect(() => {
+    if (user && authOpen) {
+      setAuthOpen(false);
+      setStep(4);
+      toast({ title: "Vous êtes connecté", description: "Vérifiez votre demande puis continuez vers le paiement." });
+    }
+  }, [user, authOpen, toast]);
 
   useEffect(() => {
     if (!chefId) return;
@@ -73,7 +83,7 @@ const BookingFlow = () => {
   const update = (field: string, value: any) => setFormData(prev => ({ ...prev, [field]: value }));
 
   const handleSubmit = async () => {
-    if (!user) { navigate("/auth/login"); return; }
+    if (!user) { setAuthOpen(true); return; }
     setLoading(true);
 
     // Create address
@@ -106,6 +116,7 @@ const BookingFlow = () => {
     if (error || !created) {
       toast({ variant: "destructive", title: "Erreur", description: error?.message ?? "Erreur inconnue" });
     } else {
+      if (chefId) clearBookingDraft(chefId);
       setBookingId(created.id);
       setBookingAmount(Number(created.amount ?? 0));
       setStep(5);
@@ -287,6 +298,13 @@ const BookingFlow = () => {
                 <Input value={formData.lastName} onChange={e => update("lastName", e.target.value)} required />
               </div>
             </div>
+            {!user && (
+              <div className="space-y-2">
+                <Label htmlFor="booking-email">E-mail</Label>
+                <Input id="booking-email" type="email" autoComplete="email" value={formData.email} onChange={e => update("email", e.target.value)} placeholder="vous@exemple.fr" required />
+                <p className="text-xs text-muted-foreground">Il servira à créer votre compte avant le paiement.</p>
+              </div>
+            )}
             <div className="space-y-2">
               <Label>Adresse</Label>
               <Input placeholder="Rue" value={formData.street} onChange={e => update("street", e.target.value)} required />
@@ -311,7 +329,7 @@ const BookingFlow = () => {
             </div>
             <div className="flex gap-3">
               <Button variant="outline" onClick={() => setStep(2)} className="flex-1 rounded-lg">Retour</Button>
-              <Button onClick={() => setStep(4)} disabled={!formData.street || !formData.city || !formData.postalCode} className="flex-1 btn-brand-olive rounded-lg">
+              <Button onClick={() => setStep(4)} disabled={!formData.street || !formData.city || !formData.postalCode || (!user && !/^\S+@\S+\.\S+$/.test(formData.email.trim()))} className="flex-1 btn-brand-olive rounded-lg">
                 Récapitulatif <ArrowRight size={14} className="ml-2" />
               </Button>
             </div>
@@ -319,7 +337,16 @@ const BookingFlow = () => {
         )}
 
         {/* Step 4 */}
-        {step === 4 && (
+        {step === 4 && authOpen && !user && chefId && (
+          <BookingAuthStep
+            chefId={chefId}
+            defaultEmail={formData.email}
+            fullName={`${formData.firstName} ${formData.lastName}`.trim()}
+            onBack={() => setAuthOpen(false)}
+          />
+        )}
+
+        {step === 4 && !(authOpen && !user) && (
           <div className="space-y-6 animate-fade-in">
             <h2 className="font-serif text-xl font-medium text-foreground">Récapitulatif</h2>
             <div className="bg-card rounded-2xl border border-border/70 shadow-soft p-6 space-y-4">

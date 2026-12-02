@@ -766,6 +766,61 @@ export type Database = {
         }
         Relationships: []
       }
+      project_requests: {
+        Row: {
+          allergies: string | null
+          budget_indicatif: number | null
+          consentement: boolean
+          created_at: string
+          date_souhaitee: string | null
+          email: string
+          id: string
+          message: string | null
+          nom: string
+          nombre_convives: number
+          notes_admin: string | null
+          occasion: string
+          statut: Database["public"]["Enums"]["project_request_status"]
+          telephone: string
+          ville_ou_code_postal: string
+        }
+        ComputedFields: never
+        Insert: {
+          allergies?: string | null
+          budget_indicatif?: number | null
+          consentement?: boolean
+          created_at?: string
+          date_souhaitee?: string | null
+          email: string
+          id?: string
+          message?: string | null
+          nom: string
+          nombre_convives: number
+          notes_admin?: string | null
+          occasion: string
+          statut?: Database["public"]["Enums"]["project_request_status"]
+          telephone: string
+          ville_ou_code_postal: string
+        }
+        Update: {
+          allergies?: string | null
+          budget_indicatif?: number | null
+          consentement?: boolean
+          created_at?: string
+          date_souhaitee?: string | null
+          email?: string
+          id?: string
+          message?: string | null
+          nom?: string
+          nombre_convives?: number
+          notes_admin?: string | null
+          occasion?: string
+          statut?: Database["public"]["Enums"]["project_request_status"]
+          telephone?: string
+          ville_ou_code_postal?: string
+        }
+        Relationships: []
+      }
       reviews: {
         Row: {
           booking_id: string | null
@@ -985,6 +1040,7 @@ export type Database = {
         | "admin_alert"
         | "new_registration"
         | "dispute_opened"
+      project_request_status: "nouveau" | "contacte" | "converti" | "clos"
       transaction_status: "pending" | "completed" | "refunded" | "failed"
     }
     CompositeTypes: {
@@ -1150,6 +1206,7 @@ export const Constants = {
         "new_registration",
         "dispute_opened",
       ],
+      project_request_status: ["nouveau", "contacte", "converti", "clos"],
       transaction_status: ["pending", "completed", "refunded", "failed"],
     },
   },

@@ -28,6 +28,7 @@ const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
 const Legal = lazy(() => import("./pages/Legal"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Contact = lazy(() => import("./pages/Contact"));
+const ProjectRequest = lazy(() => import("./pages/ProjectRequest"));
 
 const queryClient = new QueryClient();
 
@@ -49,7 +50,8 @@ const App = () => (
               <Route path="/chefs/:id" element={<ChefProfile />} />
               <Route path="/extras-jobs" element={<ExtrasJobBoard />} />
               <Route path="/extras-jobs/post" element={<ProtectedRoute requiredRole="chef"><PostJobPage /></ProtectedRoute>} />
-              <Route path="/booking/:chefId" element={<ProtectedRoute><BookingFlow /></ProtectedRoute>} />
+              <Route path="/booking/:chefId" element={<BookingFlow />} />
+              <Route path="/projet-sur-mesure" element={<ProjectRequest />} />
               <Route path="/dashboard/client" element={<ProtectedRoute requiredRole="client"><ClientDashboard /></ProtectedRoute>} />
               <Route path="/dashboard/chef" element={<ProtectedRoute requiredRole="chef"><ChefDashboard /></ProtectedRoute>} />
               <Route path="/dashboard/extra" element={<ProtectedRoute requiredRole="extra"><ExtraDashboard /></ProtectedRoute>} />

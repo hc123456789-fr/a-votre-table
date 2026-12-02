@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import { isPresentableChef } from "@/lib/chefPresentation";
 import { usePresentableChefs } from "@/hooks/usePresentableChefs";
+import ProjectRequestBanner from "@/components/project/ProjectRequestBanner";
 
 export { isPresentableChef };
 
@@ -38,6 +39,7 @@ const FeaturedChefs = () => {
             <Link to="/chefs" className="btn-brand-olive mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold">
               Voir le catalogue <ArrowRight size={16} aria-hidden="true" />
             </Link>
+            <ProjectRequestBanner compact className="mt-8" />
           </div>
         ) : (
           <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">

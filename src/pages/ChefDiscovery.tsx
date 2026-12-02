@@ -24,6 +24,7 @@ import {
 } from "@/lib/services";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ProjectRequestBanner from "@/components/project/ProjectRequestBanner";
 import { cn } from "@/lib/utils";
 
 const cuisineTypes = [
@@ -433,6 +434,7 @@ const ChefDiscovery = () => {
                     Réinitialiser les filtres
                   </Button>
                 )}
+                <ProjectRequestBanner compact className="mt-10 max-w-2xl mx-auto" />
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
@@ -523,6 +525,7 @@ const ChefDiscovery = () => {
                 ))}
               </div>
             )}
+            {!loading && processedChefs.length > 0 && <ProjectRequestBanner className="mt-14" />}
           </div>
         </div>
       </main>
