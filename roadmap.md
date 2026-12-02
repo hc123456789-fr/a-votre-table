@@ -18,10 +18,10 @@
   - [x] Mutualiser les composants visuels Chef/Extra lorsque leurs présentations sont équivalentes, sans modifier leurs comportements propres
   - [x] Vérifier les états avec et sans données par inspection, puis le compte Extra réel sur ordinateur et mobile
 
-- [ ] Réduire la friction avant la demande
-  - [ ] Réservation accessible sans compte, brouillon conservé, compte demandé au paiement
-  - [ ] Signaler le doublon éventuel « Budget par personne »
-  - [ ] Table des demandes de projet sur mesure (envoi libre, lecture admin seulement)
-  - [ ] Formulaire /projet-sur-mesure + bandeaux (catalogue, états vides, menu public)
-  - [ ] Section admin des demandes (filtre, statut, notes)
-  - [ ] Page Confidentialité : traitement des demandes, conservation 6 mois
+- [x] Réduire la friction avant la demande
+  - [x] Réservation accessible sans compte, brouillon conservé, compte demandé au paiement
+  - [x] Signaler le doublon éventuel « Budget par personne »
+  - [x] Table des demandes de projet sur mesure (envoi libre, lecture admin seulement)
+  - [x] Formulaire /projet-sur-mesure + bandeaux (catalogue, états vides, menu public)
+  - [x] Section admin des demandes (filtre, statut, notes)
+  - [x] Page Confidentialité : traitement des demandes, conservation 6 mois
