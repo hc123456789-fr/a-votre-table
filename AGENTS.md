@@ -7,4 +7,5 @@
 - Public chef listings (homepage and catalogue) use the shared `isPresentableChef` rule; visitors never see placeholder chefs.
 - Booking/application status labels and tones live in `src/lib/statusStyles.ts`; dashboard navigation uses the shared `DashboardNav`.
 - Visitors read chef name/photo only through the `get_public_chef_identities` database function (via `fetchPublicChefIdentities`), never `profiles` directly; it mirrors `isPresentableChef` and must never return private columns.
+- Public chef bios use `get_public_chef_bio` via `fetchPublicChefBio`, gated by the existing public identity function; this adds presentation text without changing the deployed identity contract or profile access.
 - The chef response delay shown to clients comes from `CHEF_RESPONSE_DELAY` in `src/lib/services.ts`; one value keeps homepage, chef page and booking confirmation consistent.

@@ -923,6 +923,12 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      get_public_chef_bio: {
+        Args: { _user_id: string }
+        Returns: {
+          bio: string
+        }[]
+      }
       get_public_chef_identities: {
         Args: { _user_ids?: string[] }
         Returns: {

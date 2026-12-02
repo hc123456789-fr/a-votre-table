@@ -33,6 +33,13 @@ export const fetchPublicChefIdentities = async (
   return new Map((data || []).map((p) => [p.user_id, p]));
 };
 
+/** Only the presentation text of an already presentable chef is public. */
+export const fetchPublicChefBio = async (userId: string): Promise<string | null> => {
+  const { data, error } = await supabase.rpc("get_public_chef_bio", { _user_id: userId });
+  if (error) throw error;
+  return data?.[0]?.bio ?? null;
+};
+
 /** Lowest positive `price_from` among chefs, or null when none has a price. */
 export const lowestPriceFrom = (chefs: { price_from?: number | string | null }[]): number | null => {
   const prices = chefs.map((c) => Number(c.price_from)).filter((p) => Number.isFinite(p) && p > 0);

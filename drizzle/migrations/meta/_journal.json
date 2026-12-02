@@ -43,6 +43,13 @@
       "when": 1796231635074,
       "tag": "0005_public_chef_identities",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796232438608,
+      "tag": "0006_public_chef_bio",
+      "breakpoints": true
     }
   ]
 }
