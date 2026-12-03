@@ -26,6 +26,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProjectRequestBanner from "@/components/project/ProjectRequestBanner";
 import { cn } from "@/lib/utils";
+import Seo from "@/components/Seo";
 
 const cuisineTypes = [
   "Française", "Italienne", "Japonaise", "Méditerranéenne", "Fusion",
@@ -281,6 +282,11 @@ const ChefDiscovery = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Nos chefs à domicile à Paris et en Île-de-France — À Votre Table"
+        description="Parcourez les chefs privés disponibles à Paris et en Île-de-France : cuisine, menus, tarifs par personne et disponibilités. Réservez en quelques minutes."
+        path="/chefs"
+      />
       <Navbar />
       <main className="pt-20">
         <div className="bg-warm-cream border-b border-border">

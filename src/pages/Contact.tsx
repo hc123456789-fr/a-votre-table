@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import Seo from "@/components/Seo";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -24,6 +25,11 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Contact — À Votre Table"
+        description="Une question sur une réservation, un événement ou un partenariat ? Contactez l’équipe À Votre Table, chefs privés à domicile à Paris et en Île-de-France."
+        path="/contact"
+      />
       <Navbar />
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-6 lg:px-12 max-w-2xl">

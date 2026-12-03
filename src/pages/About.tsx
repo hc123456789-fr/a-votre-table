@@ -1,9 +1,15 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Seo from "@/components/Seo";
 
 const About = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="À propos — À Votre Table, chefs privés à domicile"
+        description="Découvrez À Votre Table : des chefs privés vérifiés qui cuisinent chez vous à Paris et en Île-de-France, pour les dîners entre proches comme pour les événements professionnels."
+        path="/a-propos"
+      />
       <Navbar />
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-6 lg:px-12">

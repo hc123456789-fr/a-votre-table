@@ -6,6 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import Seo from "@/components/Seo";
 
 const clientFaqs = [
   {
@@ -63,6 +64,11 @@ const extraFaqs = [
 const FAQ = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Questions fréquentes — À Votre Table"
+        description="Réservation, paiement, annulation, allergies, déroulé de la soirée : toutes les réponses pour recevoir un chef privé à domicile avec À Votre Table."
+        path="/faq"
+      />
       <Navbar />
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-6 lg:px-12 max-w-3xl">

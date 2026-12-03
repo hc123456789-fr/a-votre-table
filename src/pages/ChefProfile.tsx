@@ -10,6 +10,8 @@ import MenuDisplay from "@/components/chef/MenuDisplay";
 import ChefGallery from "@/components/chef/ChefGallery";
 import StickyBookingBar from "@/components/chef/StickyBookingBar";
 import { fetchPublicChefIdentities, fetchPublicChefBio } from "@/lib/chefPresentation";
+import Seo from "@/components/Seo";
+import { chefPageDescription, chefPageTitle } from "@/lib/site";
 
 const REVIEWS_INITIAL = 6;
 
@@ -115,6 +117,7 @@ const ChefProfile = () => {
   if (!chef || !profile) {
     return (
       <div className="min-h-screen bg-background">
+        <Seo title="Profil indisponible — À Votre Table" noindex />
         <Navbar />
         <div className="pt-20 flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
@@ -129,6 +132,11 @@ const ChefProfile = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title={chefPageTitle(profile.full_name, chef.location)}
+        description={chefPageDescription(profile.full_name, chef.location, chef.tagline || chef.specialty || profile.bio)}
+        path={`/chefs/${id}`}
+      />
       <Navbar />
       <main className="pt-20 pb-24 lg:pb-0">
         {/* Hero */}

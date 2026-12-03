@@ -18,6 +18,7 @@ import {
   PROJECT_OCCASIONS, ProjectRequestInput, ProjectRequestValues, isSpamSubmission,
   projectRequestSchema, toProjectRequestRow,
 } from "@/lib/projectRequest";
+import Seo from "@/components/Seo";
 
 const FieldError = ({ message }: { message?: string }) =>
   message ? <p className="text-xs text-destructive" role="alert">{message}</p> : null;
@@ -48,6 +49,11 @@ const ProjectRequest = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Projet sur mesure — Trouvez votre chef à domicile | À Votre Table"
+        description="Décrivez votre projet (occasion, date, convives, budget) : nous revenons vers vous sous 24 h avec 2 à 3 chefs adaptés, à Paris et en Île-de-France."
+        path="/projet-sur-mesure"
+      />
       <Navbar />
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-6 lg:px-12 max-w-2xl">

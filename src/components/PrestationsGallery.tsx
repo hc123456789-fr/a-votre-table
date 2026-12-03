@@ -22,7 +22,7 @@ const PrestationsGallery = () => {
           Nos prestations
         </h2>
         <p className="mt-4 text-center text-muted-foreground max-w-xl mx-auto">
-          Découvrez quelques moments capturés lors de nos événements à domicile.
+          Inspirations : l'ambiance d'un dîner à domicile
         </p>
 
         <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">

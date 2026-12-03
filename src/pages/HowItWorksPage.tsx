@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 import { CalendarDays, UserSearch, Wine, ChefHat, Briefcase, CheckCircle } from "lucide-react";
+import Seo from "@/components/Seo";
 
 const clientSteps = [
   { icon: CalendarDays, title: "Choisissez votre date", desc: "Indiquez quand vous recevez, combien vous serez, et vos envies du moment." },
@@ -18,6 +19,11 @@ const chefSteps = [
 const HowItWorksPage = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Comment ça marche — Réserver un chef à domicile | À Votre Table"
+        description="Choisissez votre chef et votre menu, votre carte est simplement bloquée, puis débitée uniquement si le chef accepte. Le fonctionnement d’À Votre Table, étape par étape."
+        path="/comment-ca-marche"
+      />
       <Navbar />
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-6 lg:px-12">
