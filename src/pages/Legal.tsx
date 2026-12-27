@@ -1,56 +1,34 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { Link } from "react-router-dom";
+import { TextPage } from "@/components/site/SiteLayout";
+import LegalSection from "@/components/site/LegalSection";
+import Seo from "@/components/Seo";
 
-const Legal = () => {
-  return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <main className="pt-24 pb-20">
-        <div className="container mx-auto px-6 lg:px-12 max-w-3xl">
-          <h1 className="text-4xl font-serif font-bold text-foreground tracking-tight">Mentions légales</h1>
-          
-          <div className="mt-10 space-y-8 text-sm text-muted-foreground leading-relaxed">
-            <section>
-              <h2 className="text-lg font-serif font-bold text-foreground mb-3">Éditeur du site</h2>
-              <p>
-                Le site À Votre Table est édité par la société À Votre Table SAS, au capital de 10 000€,
-                immatriculée au Registre du Commerce et des Sociétés de Paris.
-              </p>
-              <p className="mt-2">
-                Siège social : Paris, France<br />
-                Email : contact@avotretable.fr
-              </p>
-            </section>
+const EMAIL = "avotretable.chefadomicile@gmail.com";
 
-            <section>
-              <h2 className="text-lg font-serif font-bold text-foreground mb-3">Hébergement</h2>
-              <p>Le site est hébergé par Vercel Inc., San Francisco, Californie, États-Unis.</p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-serif font-bold text-foreground mb-3">Propriété intellectuelle</h2>
-              <p>
-                L'ensemble du contenu de ce site (textes, images, logos, visuels, marques) est protégé par le droit de la
-                propriété intellectuelle. Toute reproduction, représentation ou diffusion, totale ou partielle, est interdite
-                sans autorisation écrite préalable.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-serif font-bold text-foreground mb-3">Données personnelles</h2>
-              <p>
-                Les informations collectées sur ce site font l'objet d'un traitement informatique destiné à la gestion des
-                comptes utilisateurs et à l'amélioration de nos services. Conformément au RGPD, vous disposez d'un droit
-                d'accès, de rectification et de suppression de vos données. Pour exercer ces droits, contactez-nous à
-                contact@avotretable.fr.
-              </p>
-            </section>
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </div>
-  );
-};
+const Legal = () => (
+  <TextPage title="Mentions légales">
+    <Seo title="Mentions légales — À Votre Table" description="Éditeur, hébergeur et informations légales du site À Votre Table." path="/mentions-legales" />
+    <LegalSection title="Éditeur du site">
+      <p>Le site À Votre Table est édité par Harry Chelly, entrepreneur individuel (EI), exerçant sous le nom commercial À Votre Table.</p>
+      <p>
+        Adresse : 165 rue de Grenelle, 75007 Paris<br />
+        SIRET : 134 154 947 00011<br />
+        Immatriculation : Registre national des entreprises (RNE), n° 134 154 947<br />
+        TVA non applicable, art. 293 B du CGI<br />
+        E-mail : <a href={`mailto:${EMAIL}`} className="[overflow-wrap:anywhere]">{EMAIL}</a><br />
+        Directeur de la publication : Harry Chelly
+      </p>
+    </LegalSection>
+    <LegalSection title="Hébergement">
+      <p>Le site est hébergé par Lovable Labs Incorporated, 1 Lincoln St, Boston, MA 02111, États-Unis. Contact : <a href="mailto:support@lovable.dev">support@lovable.dev</a>.</p>
+    </LegalSection>
+    <LegalSection title="Propriété intellectuelle">
+      <p>L’ensemble du contenu de ce site (textes, images, logos, visuels, marques) est protégé par le droit de la propriété intellectuelle. Toute reproduction, représentation ou diffusion, totale ou partielle, est interdite sans autorisation écrite préalable.</p>
+    </LegalSection>
+    <LegalSection title="Données personnelles">
+      <p>Les informations envoyées par les formulaires servent uniquement à répondre à votre demande et à vous proposer un chef, un traiteur ou un extra. Vous pouvez demander à les consulter, les corriger ou les supprimer en écrivant à <a href={`mailto:${EMAIL}`} className="[overflow-wrap:anywhere]">{EMAIL}</a>. Le détail figure dans la <Link to="/confidentialite">politique de confidentialité</Link>.</p>
+    </LegalSection>
+  </TextPage>
+);
 
 export default Legal;

@@ -513,3 +513,44 @@ html {
   outline-offset: 3px;
 }
 .section-dark :where(a, button):focus-visible { outline-color: hsl(var(--primary-foreground)); }
+
+/* ─── Site vitrine : dégradés bordeaux et pourpre ─── */
+:root {
+  --lie-de-vin: 340 52% 14%;
+  --bordeaux-vif: 344 54% 25%;
+  --pourpre: 326 48% 30%;
+  --prune: 322 46% 18%;
+  --rose-poudre: 8 38% 90%;
+
+  --degrade-pourpre:
+    radial-gradient(90% 130% at 100% 0%, hsl(var(--pourpre)) 0%, transparent 58%),
+    radial-gradient(80% 120% at 0% 100%, hsl(var(--prune)) 0%, transparent 60%),
+    linear-gradient(125deg, hsl(var(--lie-de-vin)) 0%, hsl(var(--bordeaux-vif)) 60%, hsl(var(--bordeaux-vif)) 100%);
+  --degrade-bouton: linear-gradient(110deg, hsl(var(--bordeaux-vif)) 0%, hsl(var(--pourpre)) 100%);
+  --degrade-creme:
+    radial-gradient(70% 90% at 100% 0%, hsl(var(--rose-poudre)) 0%, transparent 70%),
+    linear-gradient(180deg, hsl(var(--background)) 0%, hsl(24 38% 91%) 100%);
+}
+
+@layer components {
+  .fond-pourpre { background-color: hsl(var(--bordeaux-vif)); background-image: var(--degrade-pourpre); color: hsl(var(--background)); }
+  .fond-creme { background-color: hsl(var(--background)); background-image: var(--degrade-creme); }
+  .texte-pourpre { background-image: var(--degrade-bouton); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .site-largeur { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 1.25rem; }
+  .site-section { padding-block: clamp(4rem, 8vw, 7.5rem); }
+  .site-h1 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(2.625rem, 4.6vw, 4.25rem); line-height: 1.06; letter-spacing: -0.012em; text-wrap: balance; }
+  .site-h2 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(2.125rem, 3.8vw, 3.25rem); line-height: 1.1; text-wrap: balance; }
+  .site-h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.625rem; line-height: 1.2; }
+  .site-texte { font-size: 1.125rem; line-height: 1.6; max-width: 46ch; }
+  .btn-site { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.75rem 1.625rem; border-radius: 4px; font-weight: 600; font-size: 1rem; line-height: 1.2; text-align: center; transition: filter 0.2s ease, background-color 0.2s ease; }
+  .btn-pourpre { background-color: hsl(var(--bordeaux-vif)); background-image: var(--degrade-bouton); color: hsl(var(--background)); }
+  .btn-pourpre:hover { filter: brightness(1.18); }
+  .btn-creme { background-color: hsl(var(--background)); color: hsl(var(--bordeaux-vif)); }
+  .btn-creme:hover { background-color: hsl(var(--rose-poudre)); }
+  .champ { width: 100%; min-height: 52px; border: 1px solid hsl(22 14% 48%); border-radius: 4px; background-color: hsl(40 55% 98%); color: hsl(var(--foreground)); padding: 0.75rem 0.875rem; font-size: 1rem; line-height: 1.4; }
+  .champ::placeholder { color: hsl(18 14% 38%); opacity: 1; }
+  .champ-label { display: block; margin-bottom: 0.4rem; font-size: 1rem; font-weight: 600; }
+}
+.fond-pourpre :where(a, button):focus-visible { outline-color: hsl(var(--background)); }
+[id] { scroll-margin-top: 88px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

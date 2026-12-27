@@ -19,7 +19,7 @@ const tabs = [
   { key: "verifications", label: "Vérifications", icon: FileCheck },
   { key: "users", label: "Utilisateurs", icon: Users },
   { key: "bookings", label: "Réservations", icon: Calendar },
-  { key: "projects", label: "Sur mesure", icon: Sparkles },
+  { key: "projects", label: "Demandes", icon: Sparkles },
   { key: "jobs", label: "Extras", icon: Briefcase },
   { key: "transactions", label: "Finances", icon: Euro },
   { key: "notifications", label: "Alertes", icon: Bell },

@@ -19,6 +19,11 @@ const statusTone: Record<ProjectRequestStatus, string> = {
   clos: "bg-muted text-muted-foreground",
 };
 
+const TYPE_LABELS: Record<string, string> = { particulier: "Particulier", entreprise: "Entreprise", extra: "Demande d’extra", contact: "Contact" };
+
+const detailsOf = (r: ProjectRequestRow) =>
+  Object.entries((r.details ?? {}) as Record<string, string | number>).filter(([, v]) => v !== "" && v != null);
+
 const labelOf = (s: string) => PROJECT_REQUEST_STATUSES.find(x => x.value === s)?.label ?? s;
 
 export const useProjectRequests = () =>
@@ -63,7 +68,8 @@ const RequestCard = ({ request, onLog }: { request: ProjectRequestRow; onLog: (a
           <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${statusTone[request.statut as ProjectRequestStatus]}`}>
             {labelOf(request.statut)}
           </span>
-          <h2 className="font-serif text-lg font-medium text-foreground mt-2">{request.occasion} · {request.nom}</h2>
+          <span className="ml-3 text-sm text-muted-foreground">{TYPE_LABELS[request.type_demande] ?? request.type_demande}</span>
+          <h2 className="font-serif text-lg font-medium text-foreground mt-2">{request.occasion} · {request.nom}{request.entreprise ? ` (${request.entreprise})` : ""}</h2>
           <p className="text-xs text-muted-foreground">
             Reçue le {new Date(request.created_at).toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}
           </p>
@@ -82,8 +88,10 @@ const RequestCard = ({ request, onLog }: { request: ProjectRequestRow; onLog: (a
       </div>
 
       <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-foreground">
-        <p className="flex items-center gap-2"><MapPin size={14} className="text-muted-foreground" aria-hidden="true" />{request.ville_ou_code_postal}</p>
-        <p className="flex items-center gap-2"><Users size={14} className="text-muted-foreground" aria-hidden="true" />{request.nombre_convives} convives</p>
+        <p className="flex items-center gap-2"><MapPin size={14} className="text-muted-foreground" aria-hidden="true" />{request.ville_ou_code_postal ?? "Ville non précisée"}</p>
+        {request.nombre_convives != null && (
+          <p className="flex items-center gap-2"><Users size={14} className="text-muted-foreground" aria-hidden="true" />{request.nombre_convives} convives</p>
+        )}
         <p className="flex items-center gap-2"><CalendarDays size={14} className="text-muted-foreground" aria-hidden="true" />
           {request.date_souhaitee ? new Date(request.date_souhaitee).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "Date non précisée"}
         </p>
@@ -91,7 +99,10 @@ const RequestCard = ({ request, onLog }: { request: ProjectRequestRow; onLog: (a
           {request.budget_indicatif != null ? `${Number(request.budget_indicatif)} € / pers.` : "Budget non précisé"}
         </p>
         <a href={`mailto:${request.email}`} className="flex items-center gap-2 text-accent hover:underline break-all"><Mail size={14} aria-hidden="true" />{request.email}</a>
-        <a href={`tel:${request.telephone.replace(/\s/g, "")}`} className="flex items-center gap-2 text-accent hover:underline"><Phone size={14} aria-hidden="true" />{request.telephone}</a>
+        {request.telephone && (
+          <a href={`tel:${request.telephone.replace(/\s/g, "")}`} className="flex items-center gap-2 text-accent hover:underline"><Phone size={14} aria-hidden="true" />{request.telephone}</a>
+        )}
+        {detailsOf(request).map(([k, v]) => <p key={k}><span className="text-muted-foreground">{k} : </span>{v}</p>)}
       </div>
 
       {request.allergies && <p className="text-sm"><span className="text-muted-foreground">Allergies : </span>{request.allergies}</p>}
@@ -119,7 +130,7 @@ const ProjectRequestsAdmin = ({ onLog }: { onLog: (action: string, id: string, d
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-4">
-        <h1 className="font-serif text-3xl font-medium text-foreground">Projets sur mesure ({filtered.length})</h1>
+        <h1 className="font-serif text-3xl font-medium text-foreground">Demandes reçues ({filtered.length})</h1>
         <select value={filter} onChange={e => setFilter(e.target.value as typeof filter)} aria-label="Filtrer par statut" className="text-sm border border-input bg-background rounded-lg px-3 py-2">
           <option value="all">Tous les statuts</option>
           {PROJECT_REQUEST_STATUSES.map(s => (

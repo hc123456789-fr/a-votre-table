@@ -13,3 +13,6 @@ verify_jwt = false
 
 [functions.expire-stale-bookings]
 verify_jwt = false
+
+[functions.submit-request]
+verify_jwt = false

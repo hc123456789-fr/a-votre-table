@@ -1,197 +1,73 @@
 import { useState } from "react";
-import { Menu, X, LogOut, User, Home, Search } from "lucide-react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import { LogOut, Menu, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import NotificationBell from "@/components/NotificationBell";
-import logo from "@/assets/logo-avt.png";
 
-type NavItem = { label: string; to: string };
+const LINKS = [
+  { label: "Particuliers", to: "/#particuliers" },
+  { label: "Entreprises", to: "/entreprises" },
+  { label: "Extras", to: "/extras" },
+  { label: "Comment ça marche", to: "/comment-ca-marche" },
+];
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const { user, profile, roles, signOut } = useAuth();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const isAuthPage = location.pathname.startsWith("/auth");
-
-  const getDashboardPath = () => {
-    if (roles.includes("admin")) return "/admin";
-    if (roles.includes("chef")) return "/dashboard/chef";
-    if (roles.includes("extra")) return "/dashboard/extra";
-    return "/dashboard/client";
-  };
-
-  const publicNav: NavItem[] = [
-    { label: "Trouver un chef", to: "/chefs" },
-    { label: "Projet sur mesure", to: "/projet-sur-mesure" },
-    { label: "Comment ça marche", to: "/comment-ca-marche" },
-    { label: "Chefs & extras", to: "/#profils" },
-  ];
-
-  // Role-scoped nav (existing routes only, no duplicate labels for same view)
-  const getRoleNav = (): NavItem[] => {
-    if (roles.includes("admin")) {
-      return [
-        { label: "Administration", to: "/admin" },
-        { label: "Nos Chefs", to: "/chefs" },
-        { label: "Missions Extra", to: "/extras-jobs" },
-      ];
-    }
-    if (roles.includes("chef")) {
-      return [
-        { label: "Publier une mission", to: "/extras-jobs/post" },
-        { label: "Missions Extra", to: "/extras-jobs" },
-        { label: "Contact", to: "/contact" },
-      ];
-    }
-    if (roles.includes("extra")) {
-      return [
-        { label: "Missions Extra", to: "/extras-jobs" },
-        { label: "Nos Chefs", to: "/chefs" },
-        { label: "Contact", to: "/contact" },
-      ];
-    }
-    return [
-      { label: "Nos Chefs", to: "/chefs" },
-      { label: "Comment ça marche", to: "/comment-ca-marche" },
-      { label: "Contact", to: "/contact" },
-    ];
-  };
-
-  const navItems: NavItem[] = user ? getRoleNav() : publicNav;
-
-  const handleSignOut = async () => {
-    await signOut();
-    navigate("/");
-    setIsOpen(false);
-  };
+  const [open, setOpen] = useState(false);
+  const { user, roles, signOut } = useAuth();
+  const close = () => setOpen(false);
+  const dashboard = roles.includes("admin")
+    ? "/admin"
+    : roles.includes("chef") ? "/dashboard/chef" : roles.includes("extra") ? "/dashboard/extra" : "/dashboard/client";
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur border-b border-border/60">
-      <div className="container mx-auto px-6 lg:px-12">
-        <div className="flex items-center justify-between h-16 lg:h-18">
-          <Link to="/" className="group flex items-center gap-2.5 hover:opacity-90 transition-opacity">
-            <div className="relative flex items-center">
-              <img src={logo} alt="À Votre Table" className="h-11 w-11 transition-transform duration-300 group-hover:scale-105" />
-              {isAuthPage && (
-                <Home
-                  size={16}
-                  className="absolute -left-1 -top-1 opacity-0 -translate-x-2 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 text-accent"
-                />
-              )}
-            </div>
-            <span className="font-serif text-lg font-bold tracking-tight text-foreground">
-              À Votre Table
-            </span>
-          </Link>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/95 backdrop-blur">
+      <div className="site-largeur flex min-h-[72px] items-center justify-between gap-6">
+        <Link to="/" onClick={close} className="font-serif text-[1.625rem] font-medium leading-none text-accent">
+          À Votre Table
+        </Link>
 
-          <div className="hidden lg:flex items-center gap-7">
-            {navItems.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors nav-link-underline py-1"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="hidden lg:flex items-center gap-3">
-            {user ? (
-              <>
-                <NotificationBell />
-                <Link
-                  to={getDashboardPath()}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-foreground hover:bg-muted rounded-lg transition-colors"
-                >
-                  <User size={16} />
-                  {profile?.full_name || "Mon espace"}
-                </Link>
-                <button
-                  onClick={handleSignOut}
-                  aria-label="Se déconnecter"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-lg transition-colors"
-                >
-                  <LogOut size={16} />
-                </button>
-              </>
+        <nav aria-label="Navigation principale" className="hidden items-center gap-7 lg:flex">
+          {LINKS.map((l) =>
+            l.to.includes("#") ? (
+              <Link key={l.to} to={l.to} className="py-3 font-medium hover:underline hover:underline-offset-8">{l.label}</Link>
             ) : (
-              <>
-                <Link to="/auth/login" className="inline-flex items-center min-h-[44px] text-sm font-medium text-foreground hover:text-accent transition-colors px-3">
-                  Connexion
-                </Link>
-                <Link
-                  to="/auth/signup"
-                  className="btn-brand-olive inline-flex items-center justify-center px-5 text-sm font-semibold rounded-full"
-                >
-                  Créer un compte
-                </Link>
-              </>
-            )}
-          </div>
+              <NavLink key={l.to} to={l.to} className={({ isActive }) => `py-3 font-medium hover:underline hover:underline-offset-8 ${isActive ? "underline underline-offset-8" : ""}`}>
+                {l.label}
+              </NavLink>
+            ),
+          )}
+          {user && (
+            <span className="flex items-center gap-1">
+              <NotificationBell />
+              <Link to={dashboard} className="px-2 py-3 font-medium hover:underline">Mon espace</Link>
+              <button type="button" onClick={() => signOut()} aria-label="Se déconnecter" className="inline-flex h-11 w-11 items-center justify-center">
+                <LogOut size={18} aria-hidden="true" />
+              </button>
+            </span>
+          )}
+          <Link to="/#besoin" className="btn-site btn-pourpre">Décrire mon besoin</Link>
+        </nav>
 
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden inline-flex items-center justify-center h-11 w-11 -mr-2 text-foreground"
-            aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-
-        {isOpen && (
-          <div className="lg:hidden pb-6 border-t border-border animate-fade-in">
-            <div className="flex flex-col gap-3 pt-4">
-              {!user && (
-                <Link
-                  to="/chefs"
-                  onClick={() => setIsOpen(false)}
-                  className="btn-brand-olive inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold"
-                >
-                  <Search size={14} />
-                  Trouver un chef
-                </Link>
-              )}
-              {navItems.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setIsOpen(false)}
-                  className="text-base font-medium text-foreground py-2.5 min-h-[44px] flex items-center"
-                >
-                  {item.label}
-                </Link>
-              ))}
-              {user ? (
-                <>
-                  <Link to={getDashboardPath()} onClick={() => setIsOpen(false)} className="text-sm font-semibold text-foreground pt-2">
-                    Mon espace
-                  </Link>
-                  <button onClick={handleSignOut} className="text-sm font-medium text-muted-foreground text-left">
-                    Déconnexion
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link to="/auth/login" onClick={() => setIsOpen(false)} className="text-base font-medium text-foreground min-h-[44px] flex items-center">
-                    Connexion
-                  </Link>
-                  <Link
-                    to="/auth/signup"
-                    onClick={() => setIsOpen(false)}
-                    className="inline-flex items-center justify-center min-h-[44px] px-6 text-sm font-semibold border border-foreground/30 rounded-full text-foreground"
-                  >
-                    Créer un compte
-                  </Link>
-                </>
-              )}
-            </div>
-          </div>
-        )}
+        <button type="button" onClick={() => setOpen(!open)} aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={open} className="-mr-3 inline-flex h-12 w-12 items-center justify-center lg:hidden">
+          {open ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
+        </button>
       </div>
-    </nav>
+
+      {open && (
+        <nav aria-label="Menu mobile" className="site-largeur flex flex-col pb-6 text-xl lg:hidden">
+          {LINKS.map((l) => (
+            <Link key={l.to} to={l.to} onClick={close} className="border-b border-border py-4">{l.label}</Link>
+          ))}
+          {user && (
+            <>
+              <Link to={dashboard} onClick={close} className="border-b border-border py-4">Mon espace</Link>
+              <button type="button" onClick={() => { close(); signOut(); }} className="border-b border-border py-4 text-left">Se déconnecter</button>
+            </>
+          )}
+          <Link to="/#besoin" onClick={close} className="btn-site btn-pourpre mt-6">Décrire mon besoin</Link>
+        </nav>
+      )}
+    </header>
   );
 };
 

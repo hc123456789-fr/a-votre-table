@@ -5,9 +5,9 @@
 export const SITE_URL = "https://a-votre-table.lovable.app";
 export const SITE_NAME = "À Votre Table";
 
-export const DEFAULT_TITLE = "À Votre Table — Chef privé à domicile à Paris et en Île-de-France";
+export const DEFAULT_TITLE = "À Votre Table — Chefs, traiteurs et extras à Paris";
 export const DEFAULT_DESCRIPTION =
-  "Réservez un chef privé à domicile à Paris et en Île-de-France. Menus choisis à l’avance, paiement sécurisé : rien n’est débité tant que le chef n’a pas accepté.";
+  "Un repas chez vous ou au bureau, un extra pour votre prestation : décrivez votre besoin, nous cherchons le bon chef, traiteur ou extra à Paris et en Île-de-France.";
 
 /** Share image served from public/ (1200×630). */
 export const OG_IMAGE_PATH = "/og-image.jpg";
@@ -15,13 +15,12 @@ export const OG_IMAGE_PATH = "/og-image.jpg";
 /** Public, indexable static pages listed in public/sitemap.xml. */
 export const PUBLIC_STATIC_PATHS: { path: string; changefreq: "daily" | "weekly" | "monthly" | "yearly"; priority: string }[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
-  { path: "/chefs", changefreq: "daily", priority: "0.9" },
-  { path: "/projet-sur-mesure", changefreq: "monthly", priority: "0.8" },
+  { path: "/entreprises", changefreq: "monthly", priority: "0.9" },
+  { path: "/extras", changefreq: "monthly", priority: "0.9" },
   { path: "/comment-ca-marche", changefreq: "monthly", priority: "0.7" },
   { path: "/a-propos", changefreq: "monthly", priority: "0.6" },
   { path: "/faq", changefreq: "monthly", priority: "0.6" },
   { path: "/contact", changefreq: "yearly", priority: "0.5" },
-  { path: "/extras-jobs", changefreq: "daily", priority: "0.5" },
   { path: "/mentions-legales", changefreq: "yearly", priority: "0.2" },
   { path: "/confidentialite", changefreq: "yearly", priority: "0.2" },
 ];

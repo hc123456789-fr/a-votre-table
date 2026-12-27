@@ -16,3 +16,6 @@
 - The public domain and SEO defaults live in `src/lib/site.ts` (`SITE_URL`); index.html (`__SITE_URL__` via a Vite plugin), `<Seo>` and `scripts/generate-sitemap.ts` read it, so the domain changes in one place.
 - Per-page head tags use react-helmet-async: pages render `<Seo>`, `SiteHead` sets defaults and noindex from `NOINDEX_PATH_PREFIXES`; static index.html tags carry `data-rh` so Helmet replaces rather than duplicates them.
 - `public/sitemap.xml` and the robots.txt Sitemap line are generated from `PUBLIC_STATIC_PATHS` before dev/build; edit that list, not the XML.
+- Public site is a showcase (Dec 2026): no catalogue, sign-up or online booking in public navigation; former addresses redirect in `App.tsx`. Dashboards and `/admin` stay reachable for existing accounts.
+- Every public form goes through the `submit-request` backend function, which validates, stores in `project_requests` (`type_demande`, `entreprise`, `details`) and then emails the team; an email failure never fails the form. Allergies are never written in emails.
+- Brand gradients live in `src/index.css` (`--degrade-pourpre`, `--degrade-creme`, `--degrade-bouton`); public pages use the `fond-pourpre`, `fond-creme`, `btn-pourpre`, `btn-creme` classes instead of one-off colours.

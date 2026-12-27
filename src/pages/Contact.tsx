@@ -1,95 +1,55 @@
 import { useState } from "react";
-import { Mail, Send } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
+import { useSearchParams } from "react-router-dom";
+import { useMutation } from "@tanstack/react-query";
+import { TextPage } from "@/components/site/SiteLayout";
+import { ConsentAndTrap, Field, LongText, SubmitRow } from "@/components/site/fields";
 import Seo from "@/components/Seo";
+import { sendRequest } from "@/lib/siteRequest";
+
+const EMAIL = "avotretable.chefadomicile@gmail.com";
+const SUJETS: Record<string, { occasion: string; title: string; intro: string; placeholder: string }> = {
+  chef: { occasion: "Chef ou traiteur", title: "Proposez vos services", intro: "Chef ou traiteur : présentez votre cuisine et le type de prestations que vous acceptez.", placeholder: "Votre parcours, votre cuisine, vos tarifs, les villes où vous vous déplacez…" },
+  extra: { occasion: "Extra", title: "Trouvez des missions", intro: "Présentez-vous : nous vous contactons quand une mission vous correspond.", placeholder: "Les postes que vous connaissez, votre expérience, vos disponibilités…" },
+  autre: { occasion: "Question", title: "Contactez-nous", intro: "Une question, une demande particulière ? Écrivez-nous.", placeholder: "Votre message…" },
+};
 
 const Contact = () => {
-  const { toast } = useToast();
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-
-  const email = "avotretable.chefadomicile@gmail.com";
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const subject = encodeURIComponent(`Contact depuis le site — ${form.name}`);
-    const body = encodeURIComponent(`Nom : ${form.name}\nEmail : ${form.email}\n\n${form.message}`);
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-    toast({ title: "Redirection vers votre messagerie…" });
-  };
+  const [params] = useSearchParams();
+  const key = params.get("sujet") ?? "autre";
+  const sujet = SUJETS[key] ?? SUJETS.autre;
+  const [sent, setSent] = useState(false);
+  const send = useMutation({ mutationFn: (form: HTMLFormElement) => sendRequest("contact", form), onSuccess: () => setSent(true) });
 
   return (
-    <div className="min-h-screen bg-background">
+    <TextPage title={sujet.title} intro={sujet.intro}>
       <Seo
         title="Contact — À Votre Table"
-        description="Une question sur une réservation, un événement ou un partenariat ? Contactez l’équipe À Votre Table, chefs privés à domicile à Paris et en Île-de-France."
+        description="Une question, un événement, ou envie de travailler avec nous ? Écrivez à À Votre Table, à Paris et en Île-de-France."
         path="/contact"
       />
-      <Navbar />
-      <main className="pt-24 pb-20">
-        <div className="container mx-auto px-6 lg:px-12 max-w-2xl">
-          <p className="eyebrow text-center mb-4">Contact</p>
-          <h1 className="text-4xl lg:text-5xl font-serif font-medium text-foreground tracking-tight text-center">
-            Contactez-nous
-          </h1>
-          <p className="mt-4 text-center text-muted-foreground">
-            Une question, une demande particulière ? Écrivez-nous.
-          </p>
-
-          <div className="mt-8 flex items-center justify-center gap-2 text-accent">
-            <Mail size={18} />
-            <a href={`mailto:${email}`} className="inline-flex items-center min-h-[44px] text-sm font-medium underline underline-offset-4 hover:text-foreground transition-colors">
-              {email}
-            </a>
-          </div>
-
-          <form onSubmit={handleSubmit} className="mt-12 space-y-6 bg-card rounded-2xl border border-border/70 shadow-soft p-6 sm:p-8">
-            <div className="space-y-2">
-              <Label htmlFor="name">Nom</Label>
-              <Input
-                id="name"
-                required
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="Votre nom"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                required
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="votre@email.com"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="message">Message</Label>
-              <Textarea
-                id="message"
-                required
-                rows={6}
-                value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-                placeholder="Décrivez votre demande…"
-              />
-            </div>
-            <Button type="submit" className="w-full gap-2 h-12 rounded-full bg-accent text-accent-foreground hover:bg-primary">
-              <Send size={16} />
-              Envoyer
-            </Button>
-          </form>
+      <div className="grid items-start gap-x-24 gap-y-10 lg:grid-cols-[1fr_1.4fr]">
+        <div>
+          <h2 className="site-h3">Par e-mail</h2>
+          <a href={`mailto:${EMAIL}`} className="mt-3 inline-block break-all py-2 underline underline-offset-4">{EMAIL}</a>
         </div>
-      </main>
-      <Footer />
-    </div>
+        {sent ? (
+          <div role="status">
+            <h2 className="site-h3">Message bien reçu</h2>
+            <p className="mt-3">Nous vous répondons par e-mail.</p>
+          </div>
+        ) : (
+          <form key={key} onSubmit={(e) => { e.preventDefault(); send.mutate(e.currentTarget); }} className="relative flex flex-col gap-5">
+            <input type="hidden" name="occasion" value={sujet.occasion} />
+            <Field label="Votre nom" name="nom" autoComplete="name" minLength={2} maxLength={120} required />
+            <Field label="E-mail" name="email" type="email" autoComplete="email" maxLength={255} required />
+            <Field label="Téléphone" name="telephone" type="tel" autoComplete="tel" minLength={6} maxLength={30} />
+            <LongText label="Message" name="message" rows={6} maxLength={2000} placeholder={sujet.placeholder} required />
+            <ConsentAndTrap purpose="me répondre" />
+            <SubmitRow pending={send.isPending} failed={send.isError} label="Envoyer mon message" />
+          </form>
+        )}
+      </div>
+    </TextPage>
   );
 };
 
