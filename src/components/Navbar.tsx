@@ -17,6 +17,7 @@ const LINKS = [
 const Navbar = ({ overlay = false }: { overlay?: boolean }) => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const { user, roles, signOut } = useAuth();
   const close = () => setOpen(false);
@@ -25,11 +26,17 @@ const Navbar = ({ overlay = false }: { overlay?: boolean }) => {
     : roles.includes("chef") ? "/dashboard/chef" : roles.includes("extra") ? "/dashboard/extra" : "/dashboard/client";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      // Public pages: the bar steps aside on the way down and returns on the way up.
+      if (Math.abs(y - last) > 6) { setHidden(overlay && y > last && y > 480); last = y; }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [overlay]);
 
   // While the full-screen menu is open: no page scroll, Escape closes it, and so does reaching the wide layout.
   useEffect(() => {
@@ -51,7 +58,7 @@ const Navbar = ({ overlay = false }: { overlay?: boolean }) => {
 
   return (
     <div ref={root} onBlur={(e) => { if (open && e.relatedTarget && !root.current?.contains(e.relatedTarget)) close(); }}>
-      <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${light ? "border-transparent text-background" : "border-border/60 bg-background/95 text-foreground backdrop-blur-md"}`}>
+      <header className={`fixed inset-x-0 top-0 z-50 border-b transition-[transform,color,background-color,border-color] duration-300 focus-within:translate-y-0 ${hidden && !open ? "-translate-y-full" : ""} ${light ? "border-transparent text-background" : "border-border/60 bg-background/95 text-foreground backdrop-blur-md"}`}>
         <div className="site-largeur flex min-h-[72px] items-center justify-between gap-6">
           <Link to="/" onClick={close} className={`font-serif text-[1.625rem] font-medium leading-none ${light ? "" : "text-accent"}`}>
             À Votre Table

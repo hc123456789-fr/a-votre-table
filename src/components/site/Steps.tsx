@@ -1,9 +1,11 @@
+import { Titre } from "./Mots";
+
 export interface Step { title: string; text: string }
 
 /** Ordered steps along a line that draws itself while scrolling: vertical on phones, horizontal on wide screens. */
 const Steps = ({ id, heading, steps }: { id?: string; heading: string; steps: Step[] }) => (
   <section id={id} className="site-largeur site-section">
-    <h2 className="site-h2 revele max-w-[20ch]">{heading}</h2>
+    <Titre className="max-w-[20ch]">{heading}</Titre>
     <ol className={`etapes mt-12 lg:mt-16 ${steps.length === 4 ? "etapes-4" : "etapes-3"}`}>
       {steps.map((s, i) => (
         <li key={s.title}>

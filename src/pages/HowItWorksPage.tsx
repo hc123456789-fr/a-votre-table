@@ -1,6 +1,7 @@
 import SiteLayout, { TitleBand } from "@/components/site/SiteLayout";
 import Steps from "@/components/site/Steps";
 import Cta from "@/components/site/Cta";
+import { Titre } from "@/components/site/Mots";
 import Seo from "@/components/Seo";
 
 const REPAS = [
@@ -26,7 +27,7 @@ const HowItWorksPage = () => (
     <Steps heading="Pour organiser un repas" steps={REPAS} />
     <div className="fond-creme"><Steps heading="Pour trouver un extra" steps={EXTRAS} /></div>
     <section className="site-largeur site-section flex flex-col items-start gap-7">
-      <h2 className="site-h2">Par où commencer&nbsp;?</h2>
+      <Titre>Par où commencer&nbsp;?</Titre>
       <div className="flex flex-wrap gap-4">
         <Cta to="/#besoin">Décrire mon besoin</Cta>
         <Cta to="/faq" tone="contour">Lire les questions fréquentes</Cta>

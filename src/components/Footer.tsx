@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Mots from "@/components/site/Mots";
 
 const COLUMNS = [
   { title: "Nos services", links: [["Particuliers", "/#particuliers"], ["Entreprises", "/entreprises"], ["Trouver un extra", "/extras"]] },
@@ -8,11 +9,11 @@ const COLUMNS = [
 
 const Footer = () => (
   <footer className="fond-pourpre">
-    <div className="site-largeur pb-8 pt-16">
+    <div className="site-largeur pb-8 pt-12 lg:pt-16">
+      <p className="signature mb-12 font-serif lg:mb-16"><Mots>À Votre Table</Mots></p>
       <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
         <div className="col-span-2 sm:col-span-1">
-          <p className="font-serif text-3xl font-medium">À Votre Table</p>
-          <p className="mt-3 font-serif text-lg italic">La maison sait recevoir.</p>
+          <p className="font-serif text-2xl italic">La maison sait recevoir.</p>
           <p className="mt-3">Paris et Île-de-France</p>
         </div>
         {COLUMNS.map((c) => (

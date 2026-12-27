@@ -671,37 +671,82 @@ html {
 [id] { scroll-margin-top: 72px; }
 
 /* ─── Site vitrine : mouvement. Tout reste visible sans animation (réglage du visiteur ou navigateur ancien). ─── */
+@keyframes mot-monte { from { transform: translateY(115%) rotate(4deg); } }
 @keyframes entree { from { opacity: 0; transform: translateY(28px); } }
 @keyframes photo-ouverture { from { transform: scale(1.09); } }
 @keyframes lueur-vivante { to { transform: translate(28%, 18%) scale(1.25); } }
 @keyframes menu-ouvre { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-@keyframes revele { from { opacity: 0; transform: translateY(44px); } }
-@keyframes derive { from { transform: translateY(-12%); } to { transform: translateY(0); } }
-@keyframes bande-ouvre { from { clip-path: inset(0 clamp(0.5rem, 3vw, 2.5rem) round 28px); } to { clip-path: inset(0 0 round 0); } }
-@keyframes trait { from { transform: scale(var(--trait-x, 1), var(--trait-y, 0)); } }
 
 @media (prefers-reduced-motion: no-preference) {
+  .titre-ouverture .mot > span { animation: mot-monte 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 70ms + 80ms) both; }
   .entree { animation: entree 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .entree-2 { animation-delay: 0.12s; }
-  .entree-3 { animation-delay: 0.24s; }
+  .entree-2 { animation-delay: 0.45s; }
+  .entree-3 { animation-delay: 0.6s; }
   .hero-photo img { animation: photo-ouverture 2.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .lueur-vivante::before { animation: lueur-vivante 14s ease-in-out infinite alternate; }
   .menu-plein { animation: menu-ouvre 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .question { interpolate-size: allow-keywords; }
   .question::details-content { height: 0; overflow: clip; transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.4s allow-discrete; }
   .question[open]::details-content { height: auto; }
-
-  /* Tied to the scroll position. Parents must use overflow: clip, never hidden, or the timeline stops. */
-  @supports (animation-timeline: view()) {
-    .revele { animation: revele linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
-    .cadre img { height: 114%; animation: derive linear both; animation-timeline: view(); }
-    .bande { animation: bande-ouvre linear both; animation-timeline: view(); animation-range: entry 10% cover 46%; }
-    .etapes::before { animation: trait linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    @media (min-width: 768px) { .etapes-3::before { --trait-x: 0; --trait-y: 1; } }
-    @media (min-width: 1024px) { .etapes-4::before { --trait-x: 0; --trait-y: 1; } }
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .cta *, .cta *::before, .porte::before, .tuile > img, .formule, .ligne, .bascule::before { transition: none !important; }
+}
+
+
+/* ─── Mouvement lié au défilement : --p et --t viennent de src/components/site/mouvement.ts.
+   La classe .mouvement est absente si le visiteur a demandé moins d’animations : l’état final s’affiche alors. ─── */
+.mot { display: inline-block; vertical-align: top; }
+.mot > span { display: inline-block; transform-origin: 0 100%; }
+.titre .mot, .titre-ouverture .mot, .signature .mot { overflow: hidden; padding: 0.08em 0.06em 0.2em; margin: -0.08em -0.06em -0.2em; }
+.phrase { font-family: var(--font-serif); font-size: clamp(1.875rem, 1rem + 3.6vw, 4rem); line-height: 1.22; letter-spacing: -0.012em; max-width: 22em; color: hsl(var(--bordeaux-vif)); }
+.signature { font-size: clamp(3.25rem, 14.6vw, 13rem); line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
+
+.mouvement .titre .mot > span { transform: translateY(115%) rotate(4deg); transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 55ms); }
+.mouvement .titre[data-vu] .mot > span { transform: none; }
+.mouvement .phrase .mot > span { opacity: clamp(0.14, var(--p, 0) * (var(--n) + 5) - var(--i), 1); }
+.mouvement .signature .mot > span { transform: translateY(calc(clamp(0, 1.5 - var(--p, 0) * 1.5 + var(--i) * 0.18 * (1 - var(--p, 0)), 1) * 110%)); }
+.mouvement .revele { opacity: clamp(0, var(--p, 0) * 1.4, 1); transform: translateY(calc((1 - var(--p, 0)) * 48px)); }
+/* Photos open from a round plate */
+.mouvement .cadre { clip-path: circle(calc(24% + var(--p, 0) * 48%) at 50% 50%); }
+.mouvement .cadre img { height: 116%; transform: translateY(calc((1 - var(--t, 0)) * -13.7%)) scale(calc(1.18 - var(--p, 0) * 0.18)); }
+.mouvement .bande { clip-path: inset(0 calc((1 - var(--p, 0)) * clamp(1rem, 6vw, 6rem)) round calc((1 - var(--p, 0)) * 28px)); }
+.mouvement .bande-photo { height: 122%; translate: 0 calc((1 - var(--t, 0)) * -18%); }
+.mouvement .etapes::before { transform: scaleY(var(--p, 0)); }
+@media (min-width: 768px) { .mouvement .etapes-3::before { transform: scaleX(var(--p, 0)); } }
+@media (min-width: 1024px) { .mouvement .etapes-4::before { transform: scaleX(var(--p, 0)); } }
+/* The opening photo sinks and grows while leaving (--t runs from about 0.5 to 1 there) */
+.mouvement .hero-photo { transform: translateY(calc(clamp(0, var(--t, 0.5) * 2 - 1, 1) * 16%)) scale(calc(1 + clamp(0, var(--t, 0.5) * 2 - 1, 1) * 0.1)); }
+
+/* ─── Récit de l’accueil : une scène fixe, racontée par le défilement ─── */
+.recit { --d: min(80vw, 46svh); --cx: 50vw; --cy: 37svh; position: relative; height: 480svh; }
+@media (min-width: 900px) { .recit { --d: min(42vw, 70svh); --cx: calc(50vw + min(24vw, 330px)); --cy: 50svh; } }
+.recit-scene { position: sticky; top: 0; height: 100svh; overflow: hidden; background-image: var(--degrade-pourpre);
+  /* chapters, each from 0 to 1 */
+  --ecrit: clamp(0, var(--p, 0) / 0.2, 1); --efface: clamp(0, (var(--p, 0) - 0.27) / 0.08, 1); --cherche: clamp(0, (var(--p, 0) - 0.28) / 0.12, 1);
+  --retient: clamp(0, (var(--p, 0) - 0.54) / 0.09, 1); --ouvre: clamp(0, (var(--p, 0) - 0.74) / 0.13, 1); }
+.recit-assiette { position: absolute; left: var(--cx); top: var(--cy); width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); transform: scale(calc(0.86 + var(--ecrit) * 0.14)); opacity: calc(1 - var(--ouvre) * 60); }
+.recit-fond { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, hsl(40 55% 98%) 0 62%, hsl(34 34% 86%) 63%, hsl(38 46% 95%) 66% 100%); box-shadow: 0 40px 80px -30px hsl(344 90% 3% / 0.9); }
+.recit-fond ul { display: grid; gap: calc(var(--d) * 0.028); text-align: center; font-family: var(--font-serif); font-size: calc(var(--d) * 0.056); line-height: 1.25; color: hsl(var(--bordeaux-vif)); opacity: calc(1 - var(--efface) * 0.3 - var(--retient) * 3); transform: scale(calc(1 - var(--efface) * 0.24)); }
+.recit-fond li { --l: clamp(0, var(--ecrit) * 4.6 - var(--i), 1); clip-path: inset(-10% calc((1 - var(--l)) * 100%) -20% 0); }
+.recit-anneau { position: absolute; inset: calc(var(--d) * -0.05); width: calc(var(--d) * 1.1); height: calc(var(--d) * 1.1); overflow: visible; transform: rotate(-90deg); opacity: calc(1 - var(--ouvre) * 4); }
+.recit-anneau circle { fill: none; stroke: hsl(var(--rose-poudre)); stroke-width: 0.45; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, var(--p, 0) / 0.74, 1)); }
+/* Small plates arrive from outside, turn around the big one, then leave */
+.recit-petite { --angle: calc(var(--i) * 72deg - 90deg + var(--p, 0) * 190deg); --s: clamp(0, var(--cherche) * 2.2 - var(--i) * 0.3, 1); position: absolute; inset: 0; transform: rotate(var(--angle)) translateX(calc(var(--d) * (0.44 + (1 - var(--s)) * 0.35 + var(--retient) * 0.5))) rotate(calc(var(--angle) * -1)); opacity: calc(var(--s) * (1 - var(--retient) * 2.2)); }
+.recit-petite > div { position: absolute; left: 50%; top: 50%; width: calc(var(--d) * 0.31); height: calc(var(--d) * 0.31); margin: calc(var(--d) * -0.155) 0 0 calc(var(--d) * -0.155); overflow: hidden; border: calc(var(--d) * 0.014) solid hsl(40 55% 98%); border-radius: 50%; box-shadow: 0 18px 40px -16px hsl(344 90% 3% / 0.85); }
+.recit-petite img { width: 100%; height: 100%; object-fit: cover; }
+/* The kept plate: its photo is centred on the real plate (38.8 % / 48 % of the image), then opens to the whole screen */
+.recit-table { --grand: clamp(0, var(--ouvre) * 1.7, 1); --x: calc(var(--cx) + (50vw - var(--cx)) * var(--grand)); --y: calc(var(--cy) + (50svh - var(--cy)) * var(--grand)); --w0: calc(var(--d) / 0.422); --w: calc(var(--w0) + (max(132vw, 162svh) - var(--w0)) * var(--grand)); position: absolute; inset: 0; clip-path: circle(calc(var(--retient) * var(--d) / 2 + var(--ouvre) * var(--ouvre) * var(--ouvre) * (71vw + 71svh)) at var(--x) var(--y)); }
+.recit-table img { position: absolute; left: calc(var(--x) - var(--w) * 0.388); top: calc(var(--y) - var(--w) * 0.3189); width: var(--w); max-width: none; height: auto; }
+.recit-table::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, hsl(var(--vin-noir) / 0.96) 18%, hsl(var(--vin-profond) / 0.82) 42%, hsl(var(--vin-profond) / 0.05) 72%); opacity: var(--ouvre); }
+@media (min-width: 900px) { .recit-table::after { background: linear-gradient(to right, hsl(var(--vin-noir) / 0.96) 14%, hsl(var(--vin-profond) / 0.82) 40%, hsl(var(--vin-profond) / 0) 74%); } }
+.recit-textes { position: absolute; inset: 0; left: 50%; transform: translateX(-50%); }
+.recit-titre { position: absolute; top: calc(var(--cy) + var(--d) * 0.6 + 1.5svh); left: 1.25rem; right: 1.25rem; font-family: var(--font-sans); font-weight: 500; font-size: min(1rem, 4.1vw); opacity: calc(1 - var(--ouvre) * 4); }
+.recit-textes ol { position: absolute; left: 1.25rem; right: 1.25rem; top: calc(var(--cy) + var(--d) * 0.6 + 6svh); display: grid; }
+.recit-textes li { --in: clamp(0, (var(--p, 0) - var(--a)) / 0.035, 1); --out: clamp(0, (var(--p, 0) - var(--b)) / 0.03, 1); grid-area: 1 / 1; opacity: calc(var(--in) * (1 - var(--out))); transform: translateY(calc((1 - var(--in)) * 48px - var(--out) * 48px)); }
+@media (min-width: 900px) {
+  .recit-titre { top: calc(50svh - 11rem); max-width: 24rem; font-size: 1.125rem; }
+  .recit-textes ol { top: calc(50svh - 7rem); max-width: 27rem; }
+  .recit-textes .site-h2 { font-size: clamp(3rem, 5vw, 5rem); }
 }

@@ -5,6 +5,7 @@ import Questions from "@/components/site/Questions";
 import RequestForm from "@/components/site/RequestForm";
 import Cta from "@/components/site/Cta";
 import Cadre from "@/components/site/Cadre";
+import { Titre } from "@/components/site/Mots";
 import Seo from "@/components/Seo";
 import dressage from "@/assets/site/dressage.jpg";
 import assiettes from "@/assets/site/assiettes.jpg";
@@ -50,7 +51,7 @@ const Entreprises = () => (
 
     <section className="site-largeur site-section grid items-start gap-x-12 gap-y-11 md:grid-cols-2 lg:gap-x-24">
       <div>
-        <h2 className="site-h2">Du déjeuner d’équipe à la réception de clients</h2>
+        <Titre>Du déjeuner d’équipe à la réception de clients</Titre>
         <ul className="mt-9 border-b border-foreground/25">
           {FORMATS.map((f) => (
             <li key={f.title} className="ligne border-t border-foreground/20 py-5">
@@ -67,7 +68,7 @@ const Entreprises = () => (
       <div className="site-largeur site-section grid items-center gap-x-24 gap-y-6 lg:grid-cols-[auto_1fr]">
         <p className="whitespace-nowrap font-serif text-[clamp(6rem,14vw,11rem)] font-medium leading-none lining-nums">0 €</p>
         <div>
-          <h2 className="site-h2">de frais de mise en relation pour votre entreprise</h2>
+          <Titre>de frais de mise en relation pour votre entreprise</Titre>
           <p className="site-texte mt-5">Vous payez la prestation du chef ou du traiteur. Notre commission est à la charge du chef&nbsp;: elle ne s’ajoute pas à votre facture.</p>
         </div>
       </div>
@@ -78,7 +79,7 @@ const Entreprises = () => (
     <section id="demande" className="fond-creme">
       <div className="site-largeur site-section grid items-start gap-x-24 gap-y-9 lg:grid-cols-2">
         <div>
-          <h2 className="site-h2">Parlez-nous de votre événement</h2>
+          <Titre>Parlez-nous de votre événement</Titre>
           <p className="site-texte mt-5">Plus votre demande est précise, plus les chefs proposés seront adaptés.</p>
           <h3 className="mt-8 font-sans text-lg font-semibold">À préparer si vous le pouvez</h3>
           <ul className="mt-3 max-w-[46ch] list-disc space-y-2 pl-5">
@@ -92,7 +93,7 @@ const Entreprises = () => (
     </section>
 
     <section className="site-largeur site-section grid items-start gap-x-24 gap-y-9 lg:grid-cols-2">
-      <h2 className="site-h2">Vos questions</h2>
+      <Titre>Vos questions</Titre>
       <Questions items={QUESTIONS} />
     </section>
   </SiteLayout>

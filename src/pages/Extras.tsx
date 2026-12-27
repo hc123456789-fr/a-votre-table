@@ -7,6 +7,7 @@ import Questions from "@/components/site/Questions";
 import RequestForm from "@/components/site/RequestForm";
 import Cta from "@/components/site/Cta";
 import Cadre from "@/components/site/Cadre";
+import { Titre } from "@/components/site/Mots";
 import Seo from "@/components/Seo";
 import { extrasPricing } from "@/lib/extrasPricing";
 import brigade from "@/assets/site/brigade.jpg";
@@ -65,7 +66,7 @@ const Extras = () => {
       <section className="site-largeur site-section grid items-start gap-x-12 gap-y-11 md:grid-cols-2 lg:gap-x-24">
         <Cadre src={commis} alt="Un cuisinier en tablier rayé émince des oignons" ratio="aspect-[5/6]" />
         <div>
-          <h2 className="site-h2">En cuisine, en salle ou à la plonge</h2>
+          <Titre>En cuisine, en salle ou à la plonge</Titre>
           <ul className="mt-9 border-b border-foreground/25">
             {POSTES.map((p) => (
               <li key={p.title} className="ligne grid gap-x-8 gap-y-1 border-t border-foreground/20 py-5 lg:grid-cols-2">
@@ -79,7 +80,7 @@ const Extras = () => {
 
       <section id="tarif" className="fond-pourpre">
         <div className="site-largeur site-section">
-          <h2 className="site-h2 max-w-[18ch]">Un besoin ponctuel ou des extras toute l’année</h2>
+          <Titre className="max-w-[18ch]">Un besoin ponctuel ou des extras toute l’année</Titre>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {FORMULES.map((f, i) => (
               <div key={f.title} className={`formule ${i ? "" : "formule-principale"}`}>
@@ -99,7 +100,7 @@ const Extras = () => {
       <section id="demande" className="fond-creme">
         <div className="site-largeur site-section grid items-start gap-x-24 gap-y-9 lg:grid-cols-2">
           <div>
-            <h2 className="site-h2">Demandez un extra</h2>
+            <Titre>Demandez un extra</Titre>
             <p className="site-texte mt-5">Décrivez votre besoin. Vous n’avez pas besoin de créer un compte.</p>
             <div aria-live="polite" className="mt-9 max-w-[440px] border-b border-foreground/25">
               <p className="pb-4 font-semibold">Pour {n} extra{n > 1 ? "s" : ""} dans le mois</p>
@@ -114,7 +115,7 @@ const Extras = () => {
 
       <section className="site-largeur site-section grid items-start gap-x-24 gap-y-9 lg:grid-cols-2">
         <div>
-          <h2 className="site-h2">Vos questions</h2>
+          <Titre>Vos questions</Titre>
           <p className="site-texte mt-6">Vous êtes extra&nbsp;? <Link to="/devenir-extra" className="font-semibold underline underline-offset-4">Proposez votre candidature</Link> : nous vous contactons quand une mission vous correspond.</p>
         </div>
         <Questions items={QUESTIONS} />
