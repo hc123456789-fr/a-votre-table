@@ -13,10 +13,10 @@ const Legal = () => (
       <p>
         Adresse : 165 rue de Grenelle, 75007 Paris<br />
         SIRET : 134 154 947 00011<br />
-        Immatriculation : Registre national des entreprises (RNE), n° 134 154 947<br />
+        Immatriculation&nbsp;: Registre national des entreprises (RNE), n° 134 154 947<br />
         TVA non applicable, art. 293 B du CGI<br />
         E-mail : <a href={`mailto:${EMAIL}`} className="[overflow-wrap:anywhere]">{EMAIL}</a><br />
-        Directeur de la publication : Harry Chelly
+        Directeur de la publication&nbsp;: Harry Chelly
       </p>
     </LegalSection>
     <LegalSection title="Hébergement">

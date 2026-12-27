@@ -5,11 +5,15 @@ import SiteLayout from "@/components/site/SiteLayout";
 import PageHero from "@/components/site/PageHero";
 import Steps from "@/components/site/Steps";
 import RequestForm from "@/components/site/RequestForm";
+import Cadre from "@/components/site/Cadre";
+import Cta from "@/components/site/Cta";
 import Seo from "@/components/Seo";
 import type { Profil } from "@/lib/siteRequest";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_IMAGE_PATH, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
+import assiettes from "@/assets/site/assiettes.jpg";
 import brigade from "@/assets/site/brigade.jpg";
 import chezSoi from "@/assets/site/chez-soi.jpg";
+import commis from "@/assets/site/commis.jpg";
 import dressage from "@/assets/site/dressage.jpg";
 import renfort from "@/assets/site/renfort.jpg";
 
@@ -30,7 +34,7 @@ const ORGANIZATION_JSON_LD = {
 const DOORS = [
   { to: "/#particuliers", title: "Je reçois chez moi", text: "Un chef pour un dîner, un anniversaire, une fête." },
   { to: "/entreprises", title: "Je reçois au travail", text: "Déjeuner d’équipe, repas client, cocktail." },
-  { to: "/extras", title: "Je cherche des extras", text: "Cuisine, service, bar : du renfort pour vos prestations." },
+  { to: "/extras", title: "Je cherche des extras", text: "Cuisine, service, bar : du renfort pour vos prestations." },
 ];
 
 const STEPS = [
@@ -47,86 +51,94 @@ const Index = () => {
 
       <PageHero
         title={<>Le bon chef,<br />le bon extra,<br /><span className="whitespace-nowrap">trouvé pour vous</span></>}
-        text="Un repas à organiser ou une équipe à compléter, à Paris et en Île-de-France : dites-nous ce qu’il vous faut, nous cherchons."
+        text="Un repas à organiser ou une équipe à compléter, à Paris et en Île-de-France : dites-nous ce qu’il vous faut, nous cherchons."
         image={brigade}
         alt="Une brigade en tablier penchée sur le passe pendant un service"
         imagePosition="18% 50%"
       >
-        <Link to="/#besoin" className="btn-site btn-creme">Décrire mon besoin</Link>
+        <Cta to="/#besoin" tone="creme">Décrire mon besoin</Cta>
       </PageHero>
 
-      <section aria-label="Votre situation" className="fond-creme">
-        <div className="site-largeur grid lg:grid-cols-3 lg:gap-x-12">
-          {DOORS.map((d, i) => (
-            <Link key={d.to} to={d.to} className={`group flex items-start justify-between gap-4 py-8 ${i ? "border-t border-foreground/20 lg:border-t-0" : ""}`}>
+      <section aria-label="Votre situation" className="site-largeur">
+        <div className="portes">
+          {DOORS.map((d) => (
+            <Link key={d.to} to={d.to} className="porte">
               <span>
-                <span className="site-h3 texte-pourpre block">{d.title}</span>
+                <span className="site-h3 block">{d.title}</span>
                 <span className="mt-2 block text-[1.0625rem] leading-normal">{d.text}</span>
               </span>
-              <ArrowRight aria-hidden="true" strokeWidth={1.5} className="mt-1 shrink-0 text-accent transition-transform group-hover:translate-x-1" />
+              <ArrowRight aria-hidden="true" strokeWidth={1.5} />
             </Link>
           ))}
         </div>
       </section>
 
-      <section id="particuliers" className="site-largeur site-section grid items-center gap-x-24 gap-y-11 lg:grid-cols-2">
-        <img src={chezSoi} alt="Un chef en tablier rayé verse un filet d’huile sur une burrata" loading="lazy" className="aspect-[5/6] w-full object-cover" />
-        <div className="flex flex-col items-start gap-6">
+      <section id="particuliers" className="site-largeur site-section grid items-center gap-x-12 gap-y-11 md:grid-cols-2 lg:grid-cols-[1.15fr_1fr] lg:gap-x-24">
+        <Cadre src={chezSoi} alt="Un chef en tablier rayé verse un filet d’huile sur une burrata" ratio="aspect-[5/6]" />
+        <div className="revele flex flex-col items-start gap-6">
           <h2 className="site-h2">Chez vous, vous restez à table</h2>
-          <p className="site-texte">Le chef vient cuisiner chez vous un repas décidé ensemble : le nombre de convives, les goûts, les allergies, le budget.</p>
+          <p className="site-texte">Le chef vient cuisiner chez vous un repas décidé ensemble&nbsp;: le nombre de convives, les goûts, les allergies, le budget.</p>
           <p className="site-texte">Vous ne payez aucuns frais de mise en relation.</p>
-          <Link to="/#besoin" onClick={() => setProfil("particulier")} className="btn-site btn-pourpre">Organiser un repas</Link>
+          <Cta to="/#besoin" onClick={() => setProfil("particulier")} className="mt-2">Organiser un repas</Cta>
         </div>
       </section>
 
-      <section className="fond-creme">
-        <div className="site-largeur site-section grid items-center gap-x-24 gap-y-11 lg:grid-cols-2">
-          <div className="flex flex-col items-start gap-6">
+      <section className="bande">
+        <img src={dressage} alt="Un chef dresse une série d’assiettes de homard" loading="lazy" className="bande-photo -scale-x-100 object-[50%_78%]" />
+        <div className="site-largeur flex min-h-[640px] items-end pb-14 pt-72 md:min-h-[620px] md:items-center md:py-24 lg:min-h-[760px]">
+          <div className="flex flex-col items-start gap-6 px-5 xl:px-0 md:max-w-[480px] lg:max-w-[540px]">
             <h2 className="site-h2">Au bureau, un repas dont on reparle</h2>
-            <p className="site-texte">Un déjeuner d’équipe, un dîner avec des clients, un cocktail : nous cherchons le chef ou le traiteur qui correspond à votre lieu, votre date et votre budget.</p>
-            <Link to="/entreprises" className="btn-site btn-pourpre">Organiser un repas d’entreprise</Link>
+            <p className="site-texte">Un déjeuner d’équipe, un dîner avec des clients, un cocktail&nbsp;: nous cherchons le chef ou le traiteur qui correspond à votre lieu, votre date et votre budget.</p>
+            <Cta to="/entreprises" tone="creme" className="mt-2">Organiser un repas d’entreprise</Cta>
           </div>
-          <img src={dressage} alt="Un chef dresse une série d’assiettes de homard" loading="lazy" className="aspect-square w-full object-cover object-[40%_70%]" />
         </div>
       </section>
 
-      <section className="fond-pourpre">
-        <div className="site-largeur site-section grid items-center gap-x-24 gap-y-12 lg:grid-cols-2">
+      <Steps heading="Un message, et nous cherchons pour vous" steps={STEPS} />
+
+      <section className="fond-pourpre lueur-vivante">
+        <div className="site-largeur site-section relative grid items-center gap-x-12 gap-y-12 md:grid-cols-2 lg:gap-x-24">
           <div className="flex flex-col items-start gap-6">
-            <h2 className="site-h2">Il vous manque quelqu’un pour un service ?</h2>
-            <p className="site-texte">Chefs, traiteurs : donnez-nous la date, le lieu et le poste. Nous cherchons les profils, vous payez l’extra directement.</p>
+            <h2 className="site-h2">Il vous manque quelqu’un pour un service&nbsp;?</h2>
+            <p className="site-texte">Chefs, traiteurs&nbsp;: donnez-nous la date, le lieu et le poste. Nous cherchons les profils, vous payez l’extra directement.</p>
             <div className="w-full border-y border-background/35 py-6">
               <p className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                <strong className="whitespace-nowrap font-serif text-[clamp(3.75rem,7vw,5.75rem)] font-medium leading-none lining-nums">39 € HT</strong>
+                <strong className="whitespace-nowrap font-serif text-[clamp(3.75rem,8vw,7rem)] font-medium leading-none lining-nums">39 € HT</strong>
                 <span className="text-xl">par extra</span>
               </p>
-              <p className="mt-3">Besoins réguliers : pack et abonnement sur demande.</p>
+              <p className="mt-3">Besoins réguliers&nbsp;: pack et abonnement sur demande.</p>
             </div>
-            <Link to="/extras" className="btn-site btn-creme">Demander un extra</Link>
+            <Cta to="/extras" tone="creme" className="mt-2">Demander un extra</Cta>
           </div>
-          <img src={renfort} alt="Un cuisinier tatoué, en bonnet et tablier, travaille sur une planche à découper" loading="lazy" className="aspect-[5/6] w-full object-cover object-[50%_30%]" />
+          <Cadre src={renfort} alt="Un cuisinier tatoué, en bonnet et tablier, travaille sur une planche à découper" ratio="aspect-[5/6]" position="50% 30%" />
         </div>
       </section>
 
-      <section className="site-largeur site-section grid items-end gap-x-24 gap-y-7 lg:grid-cols-2">
-        <div>
-          <h2 className="site-h2">Vous cherchez des missions ?</h2>
-          <p className="site-texte mt-5">Commis, service, bar, plonge : présentez-vous une fois, nous vous contactons quand une mission peut vous correspondre.</p>
-        </div>
-        <div className="lg:justify-self-end">
-          <Link to="/devenir-extra" className="btn-site btn-pourpre">Devenir extra</Link>
+      <section className="site-largeur site-section">
+        <h2 className="site-h2 revele">Travailler avec nous</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-14">
+          <article className="tuile">
+            <img src={assiettes} alt="" loading="lazy" />
+            <h3 className="font-serif text-[2rem] font-medium leading-tight">Vous êtes chef à domicile</h3>
+            <p className="max-w-[40ch]">Présentez votre activité, vos spécialités et ce dont vous avez besoin pour avancer.</p>
+            <Cta to="/devenir-chef" tone="creme" className="mt-3">Nous rejoindre</Cta>
+          </article>
+          <article className="tuile">
+            <img src={commis} alt="" loading="lazy" className="object-[50%_20%]" />
+            <h3 className="font-serif text-[2rem] font-medium leading-tight">Vous cherchez des missions</h3>
+            <p className="max-w-[40ch]">Commis, service, bar, plonge&nbsp;: présentez-vous une fois, nous vous contactons quand une mission peut vous correspondre.</p>
+            <Cta to="/devenir-extra" tone="creme" className="mt-3">Devenir extra</Cta>
+          </article>
         </div>
       </section>
 
-      <div className="fond-creme"><Steps heading="Un message, et nous cherchons pour vous" steps={STEPS} /></div>
-
-      <section id="besoin">
-        <div className="site-largeur site-section grid items-start gap-x-24 gap-y-9 lg:grid-cols-2">
+      <section id="besoin" className="fond-creme">
+        <div className="site-largeur site-section grid items-start gap-x-16 gap-y-9 lg:grid-cols-[1fr_1.35fr]">
           <div>
             <h2 className="site-h2">Décrivez votre besoin</h2>
             <p className="site-texte mt-5">Quelques lignes suffisent. Vous n’avez pas besoin de créer un compte.</p>
           </div>
-          <RequestForm profil={profil} onProfilChange={setProfil} />
+          <div className="carte-form"><RequestForm profil={profil} onProfilChange={setProfil} /></div>
         </div>
       </section>
     </SiteLayout>

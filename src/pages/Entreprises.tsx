@@ -1,9 +1,10 @@
-import { Link } from "react-router-dom";
 import SiteLayout from "@/components/site/SiteLayout";
 import PageHero from "@/components/site/PageHero";
 import Steps from "@/components/site/Steps";
 import Questions from "@/components/site/Questions";
 import RequestForm from "@/components/site/RequestForm";
+import Cta from "@/components/site/Cta";
+import Cadre from "@/components/site/Cadre";
 import Seo from "@/components/Seo";
 import dressage from "@/assets/site/dressage.jpg";
 import assiettes from "@/assets/site/assiettes.jpg";
@@ -24,42 +25,42 @@ const STEPS = [
 ];
 
 const QUESTIONS = [
-  { q: "Mon entreprise paie-t-elle des frais à À Votre Table ?", a: "Non. La mise en relation est sans frais pour vous. Notre commission est facturée au chef ou au traiteur." },
-  { q: "Où intervenez-vous ?", a: "À Paris et en Île-de-France." },
-  { q: "Nos bureaux n’ont pas de cuisine. Est-ce possible ?", a: "Précisez-le dans votre demande. Nous en tenons compte dans le choix des chefs et du format de repas." },
-  { q: "Pouvez-vous tenir compte des régimes alimentaires ?", a: "Oui, indiquez-les dès la demande pour que le chef les intègre à son menu : végétarien, vegan, sans gluten, sans lactose, halal ou casher." },
+  { q: "Mon entreprise paie-t-elle des frais à À Votre Table ?", a: "Non. La mise en relation est sans frais pour vous. Notre commission est facturée au chef ou au traiteur." },
+  { q: "Où intervenez-vous ?", a: "À Paris et en Île-de-France." },
+  { q: "Nos bureaux n’ont pas de cuisine. Est-ce possible ?", a: "Précisez-le dans votre demande. Nous en tenons compte dans le choix des chefs et du format de repas." },
+  { q: "Pouvez-vous tenir compte des régimes alimentaires ?", a: "Oui, indiquez-les dès la demande pour que le chef les intègre à son menu : végétarien, vegan, sans gluten, sans lactose, halal ou casher." },
 ];
 
 const Entreprises = () => (
   <SiteLayout>
     <Seo
       title="Chef et traiteur pour entreprises à Paris — À Votre Table"
-      description="Déjeuner d’équipe, cocktail, séminaire ou réception de clients : décrivez votre événement, nous cherchons le chef ou le traiteur qui convient, à Paris et en Île-de-France."
+      description="Déjeuner d’équipe, cocktail, séminaire ou réception de clients : décrivez votre événement, nous cherchons le chef ou le traiteur qui convient, à Paris et en Île-de-France."
       path="/entreprises"
     />
     <PageHero
       title="Un chef pour vos événements professionnels"
-      text="Déjeuner de direction, cocktail ou séminaire : décrivez-nous votre événement. Nous cherchons le chef ou le traiteur qui convient."
+      text="Déjeuner de direction, cocktail ou séminaire : décrivez-nous votre événement. Nous cherchons le chef ou le traiteur qui convient."
       image={dressage}
       alt="Un chef dresse une série d’assiettes de homard"
       imagePosition="40% 65%"
     >
-      <Link to="/entreprises#demande" className="btn-site btn-creme">Décrire mon événement</Link>
+      <Cta to="/entreprises#demande" tone="creme">Décrire mon événement</Cta>
     </PageHero>
 
-    <section className="site-largeur site-section grid items-start gap-x-24 gap-y-11 lg:grid-cols-2">
+    <section className="site-largeur site-section grid items-start gap-x-12 gap-y-11 md:grid-cols-2 lg:gap-x-24">
       <div>
         <h2 className="site-h2">Du déjeuner d’équipe à la réception de clients</h2>
         <ul className="mt-9 border-b border-foreground/25">
           {FORMATS.map((f) => (
-            <li key={f.title} className="border-t border-foreground/25 py-5">
+            <li key={f.title} className="ligne border-t border-foreground/20 py-5">
               <h3 className="site-h3">{f.title}</h3>
               <p className="mt-1">{f.text}</p>
             </li>
           ))}
         </ul>
       </div>
-      <img src={assiettes} alt="Une main gantée termine le dressage d’une assiette" loading="lazy" className="aspect-[5/6] w-full object-cover lg:sticky lg:top-24" />
+      <Cadre src={assiettes} alt="Une main gantée termine le dressage d’une assiette" ratio="aspect-[5/6]" className="lg:sticky lg:top-24" />
     </section>
 
     <section className="fond-pourpre">
@@ -67,7 +68,7 @@ const Entreprises = () => (
         <p className="whitespace-nowrap font-serif text-[clamp(6rem,14vw,11rem)] font-medium leading-none lining-nums">0 €</p>
         <div>
           <h2 className="site-h2">de frais de mise en relation pour votre entreprise</h2>
-          <p className="site-texte mt-5">Vous payez la prestation du chef ou du traiteur. Notre commission est à la charge du chef : elle ne s’ajoute pas à votre facture.</p>
+          <p className="site-texte mt-5">Vous payez la prestation du chef ou du traiteur. Notre commission est à la charge du chef&nbsp;: elle ne s’ajoute pas à votre facture.</p>
         </div>
       </div>
     </section>
@@ -81,12 +82,12 @@ const Entreprises = () => (
           <p className="site-texte mt-5">Plus votre demande est précise, plus les chefs proposés seront adaptés.</p>
           <h3 className="mt-8 font-sans text-lg font-semibold">À préparer si vous le pouvez</h3>
           <ul className="mt-3 max-w-[46ch] list-disc space-y-2 pl-5">
-            <li>Une cuisine ou un point d’eau est-il disponible sur place ?</li>
-            <li>Faut-il prévoir le service, la vaisselle ou les boissons ?</li>
-            <li>Y a-t-il des horaires ou des règles d’accès au bâtiment ?</li>
+            <li>Une cuisine ou un point d’eau est-il disponible sur place&nbsp;?</li>
+            <li>Faut-il prévoir le service, la vaisselle ou les boissons&nbsp;?</li>
+            <li>Y a-t-il des horaires ou des règles d’accès au bâtiment&nbsp;?</li>
           </ul>
         </div>
-        <RequestForm profil="entreprise" />
+        <div className="carte-form"><RequestForm profil="entreprise" /></div>
       </div>
     </section>
 

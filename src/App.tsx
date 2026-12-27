@@ -20,6 +20,7 @@ const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
 const Entreprises = lazy(() => import("./pages/Entreprises"));
 const Extras = lazy(() => import("./pages/Extras"));
 const DevenirExtra = lazy(() => import("./pages/DevenirExtra"));
+const DevenirChef = lazy(() => import("./pages/DevenirChef"));
 const About = lazy(() => import("./pages/About"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
@@ -50,6 +51,7 @@ const App = () => (
               <Route path="/entreprises" element={<Entreprises />} />
               <Route path="/extras" element={<Extras />} />
               <Route path="/devenir-extra" element={<DevenirExtra />} />
+              <Route path="/devenir-chef" element={<DevenirChef />} />
               <Route path="/a-propos" element={<About />} />
               <Route path="/faq" element={<FAQ />} />
               <Route path="/comment-ca-marche" element={<HowItWorksPage />} />

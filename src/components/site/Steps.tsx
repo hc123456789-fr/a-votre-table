@@ -1,14 +1,17 @@
 export interface Step { title: string; text: string }
 
-/** Ordered steps as a ruled list; the title sits beside it on wide screens. */
+/** Ordered steps along a line that draws itself while scrolling: vertical on phones, horizontal on wide screens. */
 const Steps = ({ id, heading, steps }: { id?: string; heading: string; steps: Step[] }) => (
-  <section id={id} className="site-largeur site-section grid gap-x-24 gap-y-9 lg:grid-cols-2">
-    <h2 className="site-h2">{heading}</h2>
-    <ol className="border-b border-foreground/25">
-      {steps.map((s) => (
-        <li key={s.title} className="grid gap-x-10 gap-y-1 border-t border-foreground/25 py-6 sm:grid-cols-2">
-          <h3 className="site-h3">{s.title}</h3>
-          <p>{s.text}</p>
+  <section id={id} className="site-largeur site-section">
+    <h2 className="site-h2 revele max-w-[20ch]">{heading}</h2>
+    <ol className={`etapes mt-12 lg:mt-16 ${steps.length === 4 ? "etapes-4" : "etapes-3"}`}>
+      {steps.map((s, i) => (
+        <li key={s.title}>
+          <span className="etape-numero" aria-hidden="true">{i + 1}</span>
+          <div>
+            <h3 className="site-h3">{s.title}</h3>
+            <p className="mt-2 max-w-[34ch]">{s.text}</p>
+          </div>
         </li>
       ))}
     </ol>

@@ -2,15 +2,15 @@ import { Link } from "react-router-dom";
 
 const COLUMNS = [
   { title: "Nos services", links: [["Particuliers", "/#particuliers"], ["Entreprises", "/entreprises"], ["Trouver un extra", "/extras"]] },
-  { title: "Nous rejoindre", links: [["Je suis chef ou traiteur", "/contact?sujet=chef"], ["Devenir extra", "/devenir-extra"]] },
+  { title: "Nous rejoindre", links: [["Chef à domicile", "/devenir-chef"], ["Traiteur", "/contact?sujet=chef"], ["Devenir extra", "/devenir-extra"]] },
   { title: "Infos", links: [["Comment ça marche", "/comment-ca-marche"], ["Questions fréquentes", "/faq"], ["À propos", "/a-propos"], ["Contact", "/contact"]] },
 ] as const;
 
 const Footer = () => (
   <footer className="fond-pourpre">
     <div className="site-largeur pb-8 pt-16">
-      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
+      <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+        <div className="col-span-2 sm:col-span-1">
           <p className="font-serif text-3xl font-medium">À Votre Table</p>
           <p className="mt-3 font-serif text-lg italic">La maison sait recevoir.</p>
           <p className="mt-3">Paris et Île-de-France</p>
@@ -20,7 +20,7 @@ const Footer = () => (
             <p className="font-semibold">{c.title}</p>
             <ul className="mt-2">
               {c.links.map(([label, to]) => (
-                <li key={to}><Link to={to} className="inline-block py-2 hover:underline hover:underline-offset-4">{label}</Link></li>
+                <li key={to}><Link to={to} className="lien-nav inline-block !py-2 !font-normal">{label}</Link></li>
               ))}
             </ul>
           </div>

@@ -5,6 +5,8 @@ import PageHero from "@/components/site/PageHero";
 import Steps from "@/components/site/Steps";
 import Questions from "@/components/site/Questions";
 import RequestForm from "@/components/site/RequestForm";
+import Cta from "@/components/site/Cta";
+import Cadre from "@/components/site/Cadre";
 import Seo from "@/components/Seo";
 import { extrasPricing } from "@/lib/extrasPricing";
 import brigade from "@/assets/site/brigade.jpg";
@@ -32,9 +34,9 @@ const FORMULES = [
 ];
 
 const QUESTIONS = [
-  { q: "Quand suis-je facturé ?", a: "À l’unité, une fois la mission réalisée. Pour un pack ou un abonnement, nous convenons des modalités avec vous." },
-  { q: "Qui paie l’extra ?", a: "Vous, directement, au montant convenu ensemble avant la mission." },
-  { q: "Dans quelle zone cherchez-vous des extras ?", a: "À Paris et en Île-de-France. Indiquez la ville de la mission dans votre demande." },
+  { q: "Quand suis-je facturé ?", a: "À l’unité, une fois la mission réalisée. Pour un pack ou un abonnement, nous convenons des modalités avec vous." },
+  { q: "Qui paie l’extra ?", a: "Vous, directement, au montant convenu ensemble avant la mission." },
+  { q: "Dans quelle zone cherchez-vous des extras ?", a: "À Paris et en Île-de-France. Indiquez la ville de la mission dans votre demande." },
 ];
 
 const euros = (n: number) => `${n.toLocaleString("fr-FR")} € HT`;
@@ -46,27 +48,27 @@ const Extras = () => {
     <SiteLayout>
       <Seo
         title="Trouver un extra en cuisine ou en salle à Paris — À Votre Table"
-        description="Commis, service, bar ou plonge : décrivez votre mission, nous cherchons l’extra. 39 € HT par extra et par mission, à Paris et en Île-de-France."
+        description="Commis, service, bar ou plonge : décrivez votre mission, nous cherchons l’extra. 39 € HT par extra et par mission, à Paris et en Île-de-France."
         path="/extras"
       />
       <PageHero
         title="Du renfort pour votre prochaine prestation"
-        text="Il vous manque un commis, un serveur ou un plongeur ? Dites-nous quand et où, nous cherchons l’extra qu’il vous faut."
+        text="Il vous manque un commis, un serveur ou un plongeur ? Dites-nous quand et où, nous cherchons l’extra qu’il vous faut."
         image={brigade}
         alt="Une brigade en tablier penchée sur le passe pendant un service"
         imagePosition="18% 50%"
       >
-        <Link to="/extras#demande" className="btn-site btn-creme">Demander un extra</Link>
-        <Link to="/extras#tarif" className="py-3 font-semibold underline underline-offset-8">Voir les tarifs</Link>
+        <Cta to="/extras#demande" tone="creme">Demander un extra</Cta>
+        <Link to="/extras#tarif" className="lien-trace">Voir les tarifs</Link>
       </PageHero>
 
-      <section className="site-largeur site-section grid items-start gap-x-24 gap-y-11 lg:grid-cols-2">
-        <img src={commis} alt="Un cuisinier en tablier rayé émince des oignons" loading="lazy" className="aspect-[5/6] w-full object-cover" />
+      <section className="site-largeur site-section grid items-start gap-x-12 gap-y-11 md:grid-cols-2 lg:gap-x-24">
+        <Cadre src={commis} alt="Un cuisinier en tablier rayé émince des oignons" ratio="aspect-[5/6]" />
         <div>
           <h2 className="site-h2">En cuisine, en salle ou à la plonge</h2>
           <ul className="mt-9 border-b border-foreground/25">
             {POSTES.map((p) => (
-              <li key={p.title} className="grid gap-x-10 gap-y-1 border-t border-foreground/25 py-5 sm:grid-cols-2">
+              <li key={p.title} className="ligne grid gap-x-8 gap-y-1 border-t border-foreground/20 py-5 lg:grid-cols-2">
                 <h3 className="site-h3">{p.title}</h3>
                 <p>{p.text}</p>
               </li>
@@ -78,11 +80,11 @@ const Extras = () => {
       <section id="tarif" className="fond-pourpre">
         <div className="site-largeur site-section">
           <h2 className="site-h2 max-w-[18ch]">Un besoin ponctuel ou des extras toute l’année</h2>
-          <div className="mt-12 grid gap-y-10 lg:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
             {FORMULES.map((f, i) => (
-              <div key={f.title} className={`border-t border-background/35 pt-7 lg:border-t-0 lg:pt-0 ${i ? "lg:border-l lg:border-background/35 lg:pl-10" : ""} lg:pr-10`}>
+              <div key={f.title} className={`formule ${i ? "" : "formule-principale"}`}>
                 <h3 className="text-xl font-semibold !font-sans">{f.title}</h3>
-                <p className="mt-5 whitespace-nowrap font-serif text-[clamp(3rem,4.6vw,4.25rem)] font-medium leading-none lining-nums">{f.price}</p>
+                <p className="mt-5 whitespace-nowrap font-serif text-[clamp(2.5rem,4.6vw,4.25rem)] font-medium leading-none lining-nums">{f.price}</p>
                 <p className="mt-3 text-xl">{f.unit}</p>
                 <p className="mt-5">{f.text}</p>
               </div>
@@ -106,14 +108,14 @@ const Extras = () => {
             </div>
             <p className="mt-4 max-w-[440px] text-base">Hors rémunération des extras. Le pack se chiffre avec vous.</p>
           </div>
-          <RequestForm profil="extra" onExtrasChange={setN} />
+          <div className="carte-form"><RequestForm profil="extra" onExtrasChange={setN} /></div>
         </div>
       </section>
 
       <section className="site-largeur site-section grid items-start gap-x-24 gap-y-9 lg:grid-cols-2">
         <div>
           <h2 className="site-h2">Vos questions</h2>
-          <p className="site-texte mt-6">Vous êtes extra ? <Link to="/devenir-extra" className="font-semibold underline underline-offset-4">Proposez votre candidature</Link> : nous vous contactons quand une mission vous correspond.</p>
+          <p className="site-texte mt-6">Vous êtes extra&nbsp;? <Link to="/devenir-extra" className="font-semibold underline underline-offset-4">Proposez votre candidature</Link> : nous vous contactons quand une mission vous correspond.</p>
         </div>
         <Questions items={QUESTIONS} />
       </section>

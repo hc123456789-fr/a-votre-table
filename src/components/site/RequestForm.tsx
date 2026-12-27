@@ -1,7 +1,8 @@
-import { useState, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { EVENEMENTS_ENTREPRISE, FORMULES, OCCASIONS, POSTES, sendRequest, type Profil } from "@/lib/siteRequest";
 import { Choice, ConsentAndTrap, Field, LongText, Row, SubmitRow } from "./fields";
+import { CtaButton } from "./Cta";
 
 const PROFILS: { value: Profil; label: string }[] = [
   { value: "particulier", label: "Particulier" },
@@ -23,10 +24,10 @@ const RequestForm = ({ profil, onProfilChange, onExtrasChange }: RequestFormProp
 
   if (sent) {
     return (
-      <div role="status" className="border-t border-foreground/25 py-10">
+      <div role="status" className="py-6">
         <h3 className="site-h3">Demande bien reçue</h3>
         <p className="mt-3">Nous l’étudions et revenons vers vous par e-mail ou par téléphone.</p>
-        <button type="button" onClick={() => { setSent(false); send.reset(); }} className="btn-site mt-6 border border-accent text-accent">Envoyer une autre demande</button>
+        <CtaButton type="button" tone="contour" onClick={() => { setSent(false); send.reset(); }} className="mt-6">Envoyer une autre demande</CtaButton>
       </div>
     );
   }
@@ -37,14 +38,13 @@ const RequestForm = ({ profil, onProfilChange, onExtrasChange }: RequestFormProp
   return (
     <div className="flex flex-col gap-6">
       {onProfilChange && (
-        <div role="group" aria-label="Votre situation" className="flex flex-wrap gap-2.5">
+        <div role="group" aria-label="Votre situation" className="bascule" style={{ "--choix": PROFILS.findIndex((p) => p.value === profil) } as CSSProperties}>
           {PROFILS.map((p) => (
             <button
               key={p.value}
               type="button"
               aria-pressed={p.value === profil}
               onClick={() => onProfilChange(p.value)}
-              className={`btn-site flex-[1_1_150px] border border-accent ${p.value === profil ? "btn-pourpre" : "bg-card text-accent"}`}
             >
               {p.label}
             </button>

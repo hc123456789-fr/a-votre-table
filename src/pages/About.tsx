@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
 import { TextPage } from "@/components/site/SiteLayout";
+import Cta from "@/components/site/Cta";
 import Seo from "@/components/Seo";
 
 const About = () => (
@@ -10,13 +10,13 @@ const About = () => (
       path="/a-propos"
     />
     <div className="max-w-[62ch] space-y-6 text-xl">
-      <p>Organiser un repas peut vite devenir compliqué : chercher des idées de menu, passer des heures en cuisine, et ne pas profiter de ses invités.</p>
-      <p>À Votre Table cherche pour vous le chef ou le traiteur qui convient, chez vous comme au bureau : dîner entre amis, anniversaire, repas de famille, déjeuner d’équipe ou réception de clients.</p>
+      <p>Organiser un repas peut vite devenir compliqué&nbsp;: chercher des idées de menu, passer des heures en cuisine, et ne pas profiter de ses invités.</p>
+      <p>À Votre Table cherche pour vous le chef ou le traiteur qui convient, chez vous comme au bureau&nbsp;: dîner entre amis, anniversaire, repas de famille, déjeuner d’équipe ou réception de clients.</p>
       <p>Nous aidons aussi les chefs et les traiteurs à compléter leur équipe, en leur trouvant des extras pour leurs prestations.</p>
       <p>Nous pensons que la gastronomie ne devrait pas être réservée aux restaurants.</p>
       <p className="font-serif text-2xl italic">La maison sait recevoir.</p>
     </div>
-    <Link to="/#besoin" className="btn-site btn-pourpre mt-10">Décrire mon besoin</Link>
+    <Cta to="/#besoin" className="mt-10">Décrire mon besoin</Cta>
   </TextPage>
 );
 

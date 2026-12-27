@@ -1,11 +1,14 @@
 export interface Question { q: string; a: string }
 
 const Questions = ({ items }: { items: Question[] }) => (
-  <div className="border-b border-foreground/25">
+  <div className="border-b border-foreground/20">
     {items.map((item, i) => (
-      <details key={item.q} open={i === 0} className="border-t border-foreground/25">
-        <summary className="cursor-pointer py-5 font-semibold">{item.q}</summary>
-        <p className="max-w-[62ch] pb-6">{item.a}</p>
+      <details key={item.q} open={i === 0} className="question border-t border-foreground/20">
+        <summary>
+          {item.q}
+          <span className="question-signe" aria-hidden="true" />
+        </summary>
+        <p className="max-w-[62ch] pb-7 pr-12">{item.a}</p>
       </details>
     ))}
   </div>

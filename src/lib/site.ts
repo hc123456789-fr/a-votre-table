@@ -18,6 +18,7 @@ export const PUBLIC_STATIC_PATHS: { path: string; changefreq: "daily" | "weekly"
   { path: "/entreprises", changefreq: "monthly", priority: "0.9" },
   { path: "/extras", changefreq: "monthly", priority: "0.9" },
   { path: "/devenir-extra", changefreq: "monthly", priority: "0.8" },
+  { path: "/devenir-chef", changefreq: "monthly", priority: "0.8" },
   { path: "/comment-ca-marche", changefreq: "monthly", priority: "0.7" },
   { path: "/a-propos", changefreq: "monthly", priority: "0.6" },
   { path: "/faq", changefreq: "monthly", priority: "0.6" },
