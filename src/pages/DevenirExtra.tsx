@@ -7,7 +7,7 @@ import TallyForm from "@/components/site/TallyForm";
 import Cta from "@/components/site/Cta";
 import { Titre } from "@/components/site/Mots";
 import Seo from "@/components/Seo";
-import renfort from "@/assets/site/renfort.jpg";
+import renfort from "@/assets/site/renfort-large.jpg";
 
 const STEPS = [
   { title: "Présentez-vous", text: "Vos métiers, votre expérience, vos disponibilités et le secteur où vous pouvez travailler." },
@@ -34,7 +34,7 @@ const DevenirExtra = () => (
       text="Rejoignez les équipes de chefs et de traiteurs pour des dîners privés, des réceptions et des événements, à Paris et en Île-de-France."
       image={renfort}
       alt="Un cuisinier tatoué, en bonnet et tablier, travaille sur une planche à découper"
-      imagePosition="50% 28%"
+      framing={["50% 22%", "50% 28%"]}
     >
       <Cta to="/devenir-extra#candidature" tone="creme">Proposer ma candidature</Cta>
     </PageHero>

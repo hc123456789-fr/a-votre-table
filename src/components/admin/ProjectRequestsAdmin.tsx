@@ -14,7 +14,7 @@ import type { Tables } from "@/integrations/supabase/types";
 
 type ProjectRequestRow = Tables<"project_requests">;
 
-export const PROJECT_REQUESTS_KEY = ["admin", "project_requests"] as const;
+const PROJECT_REQUESTS_KEY = ["admin", "project_requests"] as const;
 
 const statusTone: Record<ProjectRequestStatus, string> = {
   nouveau: "bg-accent/10 text-accent",
@@ -34,7 +34,7 @@ const detailsOf = (r: ProjectRequestRow) =>
 
 const labelOf = (s: string) => PROJECT_REQUEST_STATUSES.find(x => x.value === s)?.label ?? s;
 
-export const useProjectRequests = () =>
+const useProjectRequests = () =>
   useQuery({
     queryKey: PROJECT_REQUESTS_KEY,
     queryFn: async () => {
@@ -48,7 +48,7 @@ export const useProjectRequests = () =>
     },
   });
 
-const RequestCard = ({ request, onLog }: { request: ProjectRequestRow; onLog: (action: string, id: string, details?: unknown) => Promise<void> }) => {
+const RequestCard = ({ request }: { request: ProjectRequestRow }) => {
   const queryClient = useQueryClient();
   const { toast } = useToast();
   const [notes, setNotes] = useState(request.notes_admin ?? "");
@@ -58,7 +58,6 @@ const RequestCard = ({ request, onLog }: { request: ProjectRequestRow; onLog: (a
     mutationFn: async (patch: { statut?: ProjectRequestStatus; notes_admin?: string | null }) => {
       const { error } = await supabase.from("project_requests").update(patch).eq("id", request.id);
       if (error) throw error;
-      await onLog(patch.statut ? `project_request_${patch.statut}` : "project_request_notes", request.id, patch.statut ? { statut: patch.statut } : undefined);
     },
     onSuccess: (_d, patch) => {
       queryClient.invalidateQueries({ queryKey: PROJECT_REQUESTS_KEY });
@@ -73,7 +72,6 @@ const RequestCard = ({ request, onLog }: { request: ProjectRequestRow; onLog: (a
       const { data, error } = await supabase.from("project_requests").delete().eq("id", request.id).select("id");
       if (error) throw error;
       if (!data.length) throw new Error("La demande n’a pas été supprimée.");
-      await onLog("project_request_deleted", request.id);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: PROJECT_REQUESTS_KEY });
@@ -163,7 +161,7 @@ const RequestCard = ({ request, onLog }: { request: ProjectRequestRow; onLog: (a
   );
 };
 
-const ProjectRequestsAdmin = ({ onLog }: { onLog: (action: string, id: string, details?: unknown) => Promise<void> }) => {
+const ProjectRequestsAdmin = () => {
   const { data, isLoading, isError } = useProjectRequests();
   const [filter, setFilter] = useState<"all" | ProjectRequestStatus>("all");
   const [type, setType] = useState("all");
@@ -197,7 +195,7 @@ const ProjectRequestsAdmin = ({ onLog }: { onLog: (action: string, id: string, d
           <p className="text-muted-foreground">{filter === "all" && type === "all" ? "Aucune demande pour le moment." : "Aucune demande avec ces filtres."}</p>
         </div>
       ) : (
-        <div className="space-y-4">{filtered.map(r => <RequestCard key={r.id} request={r} onLog={onLog} />)}</div>
+        <div className="space-y-4">{filtered.map(r => <RequestCard key={r.id} request={r} />)}</div>
       )}
     </div>
   );

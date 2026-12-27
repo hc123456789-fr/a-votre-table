@@ -44,7 +44,7 @@ const Entreprises = () => (
       text="Déjeuner de direction, cocktail ou séminaire : décrivez-nous votre événement. Nous cherchons le chef ou le traiteur qui convient."
       image={dressage}
       alt="Un chef dresse une série d’assiettes de homard"
-      imagePosition="40% 65%"
+      framing={["50% 60%", "40% 65%"]}
     >
       <Cta to="/entreprises#demande" tone="creme">Décrire mon événement</Cta>
     </PageHero>

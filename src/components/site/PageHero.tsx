@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Mots from "@/components/site/Mots";
 
 interface PageHeroProps {
@@ -7,17 +7,22 @@ interface PageHeroProps {
   text: string;
   image: string;
   alt: string;
-  imagePosition?: string;
+  /** Photo framing (object-position) on wide screens, then on phones and tablets. */
+  framing?: [string, string];
+  /** Wide screens: "releve" lifts the photo over its black foot, "droite" keeps the subject beside the text. */
+  placement?: "releve" | "droite";
   children: ReactNode;
 }
 
-/** Full-height opening: the gradient fades into the photo, and the header sits on top. */
-const PageHero = ({ title, text, image, alt, imagePosition = "50% 50%", children }: PageHeroProps) => (
-  <section className="fond-pourpre lueur-vivante lg:flex lg:min-h-[min(100svh,860px)] lg:items-center">
-    <div className="hero-photo">
-      <img src={image} alt={alt} fetchPriority="high" style={{ objectPosition: imagePosition }} />
+const PLACEMENTS = { releve: "hero-releve", droite: "hero-droite" };
+
+/** Full-height opening: the photo fills the screen and the header sits on top. */
+const PageHero = ({ title, text, image, alt, framing = ["50% 50%", "50% 50%"], placement, children }: PageHeroProps) => (
+  <section className="hero" style={{ "--cadrage": framing[0], "--cadrage-mobile": framing[1] } as CSSProperties}>
+    <div className={`hero-photo ${placement ? PLACEMENTS[placement] : ""}`}>
+      <img src={image} alt={alt} fetchPriority="high" />
     </div>
-    <div className="site-largeur relative -mt-16 pb-24 md:-mt-24 md:pb-28 lg:mt-0 lg:pb-32 lg:pt-32">
+    <div className="site-largeur relative pb-20 pt-72 md:pb-24">
       <div className="flex flex-col items-start gap-6 md:max-w-[640px] lg:max-w-[600px]">
         <h1 className="site-h1 titre-ouverture">
           {Array.isArray(title)

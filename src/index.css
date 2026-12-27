@@ -39,70 +39,11 @@
 
     --status-pending: 36 70% 45%;
     --status-pending-foreground: 30 60% 24%;
-    --status-success: 150 30% 28%;
-
-    /* Brand-aligned tokens (legacy names kept, remapped to the new identity) */
-    --warm-cream: 36 40% 90%;
-    --warm-sand: 32 28% 85%;
-    --warm-beige: 26 18% 75%;
-    --olive: 346 80% 18%;
-    --olive-light: 358 30% 38%;
-    --terracotta: 9 29% 14%;
-    --terracotta-light: 358 30% 38%;
-    --terracotta-dark: 9 32% 9%;
-    --charcoal: 9 29% 14%;
-    --charcoal-light: 12 18% 26%;
-    --taupe: 22 12% 48%;
-    --bordeaux: 346 80% 18%;
-    --overlay: 9 35% 8%;
-    --forest: 346 80% 15%;
-    --forest-light: 358 30% 36%;
 
     --font-serif: 'Playfair Display', Georgia, serif;
     --font-sans: 'DM Sans', system-ui, sans-serif;
 
     --shadow-soft: 0 2px 20px -4px hsl(9 29% 14% / 0.06);
-    --shadow-card: 0 6px 30px -10px hsl(9 29% 14% / 0.14);
-    --shadow-elevated: 0 14px 40px -14px hsl(9 29% 14% / 0.28);
-
-    --sidebar-background: 9 29% 14%;
-    --sidebar-foreground: 37 40% 90%;
-    --sidebar-primary: 37 47% 94%;
-    --sidebar-primary-foreground: 9 29% 14%;
-    --sidebar-accent: 346 80% 18%;
-    --sidebar-accent-foreground: 37 47% 94%;
-    --sidebar-border: 9 20% 22%;
-    --sidebar-ring: 37 47% 80%;
-  }
-
-  .dark {
-    --background: 20 12% 7%;
-    --foreground: 30 10% 90%;
-    --card: 20 12% 10%;
-    --card-foreground: 30 10% 90%;
-    --popover: 20 12% 10%;
-    --popover-foreground: 30 10% 90%;
-    --primary: 358 25% 45%;
-    --primary-foreground: 20 12% 7%;
-    --secondary: 20 8% 15%;
-    --secondary-foreground: 30 10% 90%;
-    --muted: 20 8% 15%;
-    --muted-foreground: 20 6% 50%;
-    --accent: 358 30% 38%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 62% 40%;
-    --destructive-foreground: 30 10% 90%;
-    --border: 20 8% 18%;
-    --input: 20 8% 18%;
-    --ring: 358 30% 38%;
-    --sidebar-background: 20 12% 5%;
-    --sidebar-foreground: 30 10% 90%;
-    --sidebar-primary: 358 25% 45%;
-    --sidebar-primary-foreground: 20 12% 5%;
-    --sidebar-accent: 20 8% 12%;
-    --sidebar-accent-foreground: 30 10% 90%;
-    --sidebar-border: 20 8% 16%;
-    --sidebar-ring: 358 30% 38%;
   }
 }
 
@@ -126,20 +67,8 @@
   .font-sans {
     font-family: var(--font-sans);
   }
-  .text-warm {
-    color: hsl(var(--muted-foreground));
-  }
-  .bg-warm-cream {
-    background-color: hsl(var(--warm-cream));
-  }
   .shadow-soft {
     box-shadow: var(--shadow-soft);
-  }
-  .shadow-card {
-    box-shadow: var(--shadow-card);
-  }
-  .shadow-elevated {
-    box-shadow: var(--shadow-elevated);
   }
 }
 
@@ -148,371 +77,10 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Animation utilities */
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slide-in-right {
-  from { opacity: 0; transform: translateX(20px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.8s ease-out forwards;
-}
-
-.animate-fade-in {
-  animation: fade-in 0.6s ease-out forwards;
-}
-
-.animate-slide-in-right {
-  animation: slide-in-right 0.5s ease-out forwards;
-}
-
-/* Very subtle Ken Burns for full-bleed photography panels */
-@keyframes ken-burns {
-  from { transform: scale(1); }
-  to { transform: scale(1.08); }
-}
-
-.animate-ken-burns {
-  animation: ken-burns 24s ease-out forwards;
-}
-
-.animate-delay-100 { animation-delay: 0.1s; }
-.animate-delay-200 { animation-delay: 0.2s; }
-.animate-delay-300 { animation-delay: 0.3s; }
-.animate-delay-400 { animation-delay: 0.4s; }
-
-/* ─── Brand interactive transitions: green base → red accent ─── */
-
-/* Button: olive green base → terracotta red on hover/active */
-.btn-brand-olive {
-  background-color: hsl(var(--olive));
-  color: hsl(var(--primary-foreground));
-  min-height: 44px;
-  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
-}
-
-.btn-brand-olive:hover {
-  background-color: hsl(var(--terracotta));
-  box-shadow: 0 6px 24px -6px hsl(9 29% 14% / 0.30);
-  transform: translateY(-2px);
-}
-
-.btn-brand-olive:active {
-  background-color: hsl(var(--terracotta-dark));
-  transform: translateY(0);
-  box-shadow: 0 2px 8px -2px hsl(9 29% 14% / 0.20);
-}
-
-.btn-brand-olive:focus-visible {
-  outline: 2px solid hsl(var(--terracotta));
-  outline-offset: 3px;
-}
-
-/* Outline button: white bg + olive border → red fill on hover */
-.btn-outline-olive {
-  background-color: transparent;
-  color: hsl(var(--olive));
-  border: 1.5px solid hsl(var(--olive));
-  transition: all 0.3s ease;
-}
-
-.btn-outline-olive:hover {
-  background-color: hsl(var(--terracotta));
-  border-color: hsl(var(--terracotta));
-  color: hsl(var(--primary-foreground));
-  box-shadow: 0 6px 24px -6px hsl(9 29% 14% / 0.25);
-  transform: translateY(-2px);
-}
-
-.btn-outline-olive:active {
-  background-color: hsl(var(--terracotta-dark));
-  border-color: hsl(var(--terracotta-dark));
-  transform: translateY(0);
-}
-
-.btn-outline-olive:focus-visible {
-  outline: 2px solid hsl(var(--terracotta));
-  outline-offset: 3px;
-}
-
-/* Icon: olive green → terracotta red on hover */
-.icon-brand-olive {
-  color: hsl(var(--olive));
-  transition: color 0.25s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.icon-brand-olive:hover {
-  color: hsl(var(--terracotta));
-  transform: scale(1.15);
-}
-
-.icon-brand-olive:active {
-  color: hsl(var(--terracotta-dark));
-  transform: scale(0.92);
-}
-
-/* Trigger red transition when a parent .group is hovered */
-.group:hover .icon-brand-olive {
-  color: hsl(var(--terracotta));
-  transform: scale(1.15);
-}
-
-/* Link with animated underline in red accent */
-.link-brand-olive {
-  position: relative;
-  color: hsl(var(--olive));
-  transition: color 0.25s ease;
-}
-
-.link-brand-olive::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background-color: hsl(var(--terracotta));
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.link-brand-olive:hover {
-  color: hsl(var(--terracotta));
-}
-
-.link-brand-olive:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* Red accent pulse animation for badges / notifications */
-@keyframes pulse-red {
-  0%, 100% {
-    box-shadow: 0 0 0 0 hsl(346 80% 18% / 0.45);
-  }
-  50% {
-    box-shadow: 0 0 0 10px hsl(346 80% 18% / 0);
-  }
-}
-
-.animate-pulse-red {
-  animation: pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-/* Red glow for critical action buttons */
-@keyframes glow-red {
-  0%, 100% {
-    box-shadow: 0 0 12px -4px hsl(9 29% 14% / 0.20);
-  }
-  50% {
-    box-shadow: 0 0 20px 0px hsl(346 80% 18% / 0.45);
-  }
-}
-
-.animate-glow-red {
-  animation: glow-red 2.5s ease-in-out infinite;
-}
-
-/* Background transition green → red (utility for any element) */
-.bg-transition-olive-red {
-  background-color: hsl(var(--olive));
-  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
-}
-
-.bg-transition-olive-red:hover {
-  background-color: hsl(var(--terracotta));
-  box-shadow: 0 6px 24px -6px hsl(9 29% 14% / 0.30);
-  transform: translateY(-2px);
-}
-
-/* Text transition green → red */
-.text-transition-olive-red {
-  color: hsl(var(--olive));
-  transition: color 0.25s ease, transform 0.2s ease;
-}
-
-.text-transition-olive-red:hover {
-  color: hsl(var(--terracotta));
-  transform: scale(1.08);
-}
-
-/* Border transition green → red */
-.border-transition-olive-red {
-  border-color: hsl(var(--olive));
-  transition: border-color 0.25s ease, color 0.25s ease;
-}
-
-.border-transition-olive-red:hover {
-  border-color: hsl(var(--terracotta));
-  color: hsl(var(--terracotta));
-}
-
-/* ─── Extra motion & micro-interactions ─── */
-
-/* Smooth lift on cards / interactive blocks */
-.hover-lift {
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-card);
-}
-
-/* Gentle floating animation for badges / emphasis */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-/* Shimmer reveal for hero overlays / CTAs */
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.animate-shimmer {
-  background: linear-gradient(90deg, transparent 0%, hsl(0 0% 100% / 0.12) 50%, transparent 100%);
-  background-size: 200% 100%;
-  animation: shimmer 2.5s ease-in-out infinite;
-}
-
-/* Nav link animated underline */
-.nav-link-underline {
-  position: relative;
-}
-
-.nav-link-underline::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background-color: hsl(var(--terracotta));
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.nav-link-underline:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* Image zoom container */
-.img-zoom {
-  overflow: hidden;
-}
-
-.img-zoom img {
-  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.img-zoom:hover img {
-  transform: scale(1.08);
-}
-
-/* Stagger delays for children (used with JS visibility toggles) */
-.stagger-1 { animation-delay: 0ms !important; }
-.stagger-2 { animation-delay: 100ms !important; }
-.stagger-3 { animation-delay: 200ms !important; }
-.stagger-4 { animation-delay: 300ms !important; }
-.stagger-5 { animation-delay: 400ms !important; }
-.stagger-6 { animation-delay: 500ms !important; }
-
-/* Reveal mask for text / images */
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-.animate-reveal-up {
-  animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Rotate icon on hover within a group */
-.group:hover .rotate-on-hover {
-  transform: rotate(15deg) scale(1.1);
-}
-
-.rotate-on-hover {
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-/* Button icon slide */
-.btn-icon-slide .slide-icon {
-  transition: transform 0.3s ease;
-}
-
-.btn-icon-slide:hover .slide-icon {
-  transform: translateX(3px);
-}
-
-/* ─── Instagram-inspired editorial helpers ─── */
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: hsl(var(--accent));
-}
-.section-dark {
-  background-color: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-}
-.section-dark .eyebrow { color: hsl(var(--primary-foreground) / 0.75); }
-.btn-cream {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  min-height: 44px;
-  background-color: hsl(var(--primary-foreground));
-  color: hsl(var(--primary));
-  transition: background-color 0.3s ease, transform 0.2s ease;
-}
-.btn-cream:hover { background-color: hsl(36 40% 86%); transform: translateY(-2px); }
-.btn-ghost-cream {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  min-height: 44px;
-  border: 1px solid hsl(var(--primary-foreground) / 0.45);
-  color: hsl(var(--primary-foreground));
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-.btn-ghost-cream:hover { background-color: hsl(var(--primary-foreground) / 0.1); border-color: hsl(var(--primary-foreground) / 0.8); }
 :where(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
   outline: 2px solid hsl(var(--ring));
   outline-offset: 3px;
 }
-.section-dark :where(a, button):focus-visible { outline-color: hsl(var(--primary-foreground)); }
 
 /* ─── Site vitrine : dégradés bordeaux, teintes relevées sur les fonds Canva de la marque ─── */
 :root {
@@ -573,11 +141,20 @@ html {
   .lien-trace { padding-block: 0.75rem; font-weight: 600; }
   .lien-trace:hover { background-position-x: 100%; background-size: 0 1.5px; }
 
-  /* Opening photo */
-  .hero-photo { position: relative; height: clamp(320px, 56svh, 560px); overflow: clip; mask-image: linear-gradient(to bottom, #000 52%, transparent); }
-  .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
-  .hero-photo::after { content: ""; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(hsl(var(--vin-noir) / 0.85), transparent); }
-  @media (min-width: 1024px) { .hero-photo { position: absolute; inset: 0 0 0 auto; width: 62%; height: auto; mask-image: linear-gradient(to right, transparent, #000 46%); } }
+  /* Opening photo: full width, true colours. A neutral shade sits only behind the menu and the text. */
+  .hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: min(100svh, 900px); overflow: clip; background-color: hsl(20 14% 7%); color: hsl(var(--background)); }
+  .hero-photo { position: absolute; inset: 0; z-index: -1; overflow: clip; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--cadrage-mobile); }
+  .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(hsl(20 14% 5% / 0.68), transparent 130px), linear-gradient(to top, hsl(20 14% 5% / 0.9) 0%, hsl(20 14% 5% / 0.78) 38%, hsl(20 14% 5% / 0.62) 57%, transparent 80%); }
+  @media (min-width: 1024px) {
+    .hero-photo img { position: absolute; object-position: var(--cadrage); }
+    .hero-photo::after { background: linear-gradient(hsl(20 14% 5% / 0.62), transparent 130px), radial-gradient(78% 100% at 0% 100%, hsl(20 14% 5% / 0.9) 0%, hsl(20 14% 5% / 0.8) 54%, transparent 100%); }
+    /* The foot of this photo is black: raised, it leaves the faces clear of the text. */
+    .hero-releve { background-color: hsl(20 14% 1%); }
+    .hero-releve img { top: -12%; }
+    /* Dark wall on the left of this photo: it simply continues under the text. */
+    .hero-droite img { left: auto; right: 0; width: 74%; mask-image: linear-gradient(to right, transparent, #000 26%); }
+  }
 
   /* Slow breathing glow behind the dark openings */
   .lueur-vivante { position: relative; overflow: clip; }
@@ -667,7 +244,7 @@ html {
   input.champ[type="date"], input.champ[type="time"] { appearance: none; text-align: left; }
   .champ-label { display: block; margin-bottom: 0.4rem; font-size: 1rem; font-weight: 600; }
 }
-.fond-pourpre :where(a, button):focus-visible { outline-color: hsl(var(--background)); }
+.fond-pourpre :where(a, button):focus-visible, .hero :where(a, button):focus-visible { outline-color: hsl(var(--background)); }
 [id] { scroll-margin-top: 72px; }
 
 /* ─── Site vitrine : mouvement. Tout reste visible sans animation (réglage du visiteur ou navigateur ancien). ─── */

@@ -12,7 +12,7 @@ import { Phrase, Titre } from "@/components/site/Mots";
 import Seo from "@/components/Seo";
 import type { Profil } from "@/lib/siteRequest";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_IMAGE_PATH, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
-import brigade from "@/assets/site/brigade.jpg";
+import brigade from "@/assets/site/brigade-large.jpg";
 import chezSoi from "@/assets/site/chez-soi.jpg";
 import commis from "@/assets/site/commis.jpg";
 import dressage from "@/assets/site/dressage.jpg";
@@ -56,7 +56,8 @@ const Index = () => {
         text="Un repas à organiser ou une équipe à compléter, à Paris et en Île-de-France : dites-nous ce qu’il vous faut, nous cherchons."
         image={brigade}
         alt="Une brigade en tablier penchée sur le passe pendant un service"
-        imagePosition="18% 50%"
+        framing={["50% 30%", "24% 50%"]}
+        placement="releve"
       >
         <Cta to="/#besoin" tone="creme">Décrire mon besoin</Cta>
       </PageHero>

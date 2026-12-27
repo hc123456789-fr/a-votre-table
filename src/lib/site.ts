@@ -27,8 +27,8 @@ export const PUBLIC_STATIC_PATHS: { path: string; changefreq: "daily" | "weekly"
   { path: "/confidentialite", changefreq: "yearly", priority: "0.2" },
 ];
 
-/** Private or transactional pages that must never be indexed. */
-export const NOINDEX_PATH_PREFIXES = ["/auth/", "/reset-password", "/dashboard/", "/admin", "/booking/", "/extras-jobs/post"];
+/** Team pages that must never be indexed. */
+export const NOINDEX_PATH_PREFIXES = ["/auth/", "/reset-password", "/admin"];
 
 export const absoluteUrl = (path: string) => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
@@ -38,26 +38,3 @@ export const isNoIndexPath = (pathname: string) =>
       ? pathname.startsWith(prefix) || pathname === prefix.slice(0, -1)
       : pathname === prefix || pathname.startsWith(`${prefix}/`),
   );
-
-/** "Prénom, chef à domicile à [ville] — À Votre Table" */
-export const chefPageTitle = (fullName?: string | null, location?: string | null) => {
-  const firstName = (fullName || "").trim().split(/\s+/)[0] || "Chef";
-  const city = (location || "").trim();
-  return city
-    ? `${firstName}, chef à domicile à ${city} — ${SITE_NAME}`
-    : `${firstName}, chef à domicile — ${SITE_NAME}`;
-};
-
-export const chefPageDescription = (
-  fullName?: string | null,
-  location?: string | null,
-  summary?: string | null,
-) => {
-  const firstName = (fullName || "").trim().split(/\s+/)[0] || "Ce chef";
-  const city = (location || "").trim();
-  const intro = `Réservez ${firstName}, chef privé à domicile${city ? ` à ${city}` : ""} : menus, tarifs et disponibilités.`;
-  const text = (summary || "").replace(/\s+/g, " ").trim();
-  const sentence = text ? `${text.charAt(0).toUpperCase()}${text.slice(1)}` : "";
-  const full = sentence ? `${intro} ${sentence}` : intro;
-  return full.length > 160 ? `${full.slice(0, 157).trimEnd()}…` : full;
-};

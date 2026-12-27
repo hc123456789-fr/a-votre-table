@@ -10,7 +10,7 @@ import Cadre from "@/components/site/Cadre";
 import { Titre } from "@/components/site/Mots";
 import Seo from "@/components/Seo";
 import { extrasPricing } from "@/lib/extrasPricing";
-import brigade from "@/assets/site/brigade.jpg";
+import brigade from "@/assets/site/brigade-large.jpg";
 import commis from "@/assets/site/commis.jpg";
 
 const POSTES = [
@@ -57,7 +57,8 @@ const Extras = () => {
         text="Il vous manque un commis, un serveur ou un plongeur ? Dites-nous quand et où, nous cherchons l’extra qu’il vous faut."
         image={brigade}
         alt="Une brigade en tablier penchée sur le passe pendant un service"
-        imagePosition="18% 50%"
+        framing={["50% 30%", "24% 50%"]}
+        placement="releve"
       >
         <Cta to="/extras#demande" tone="creme">Demander un extra</Cta>
         <Link to="/extras#tarif" className="lien-trace">Voir les tarifs</Link>

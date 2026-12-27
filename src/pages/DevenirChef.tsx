@@ -7,7 +7,7 @@ import TallyForm from "@/components/site/TallyForm";
 import Cta from "@/components/site/Cta";
 import { Titre } from "@/components/site/Mots";
 import Seo from "@/components/Seo";
-import chezSoi from "@/assets/site/chez-soi.jpg";
+import chezSoi from "@/assets/site/burrata-large.jpg";
 
 const STEPS = [
   { title: "Présentez-vous", text: "Votre activité, vos spécialités, votre ville et ce que vous aimeriez déléguer." },
@@ -33,7 +33,8 @@ const DevenirChef = () => (
       text="Nous cherchons des clients et des extras pour les chefs, à Paris et en Île-de-France. Présentez-nous votre activité."
       image={chezSoi}
       alt="Un chef en tablier rayé verse un filet d’huile sur une burrata"
-      imagePosition="50% 20%"
+      framing={["50% 38%", "50% 20%"]}
+      placement="droite"
     >
       <Cta to="/devenir-chef#candidature" tone="creme">Présenter mon activité</Cta>
     </PageHero>

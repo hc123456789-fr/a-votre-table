@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { LogOut, Menu, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import NotificationBell from "@/components/NotificationBell";
 import Cta from "@/components/site/Cta";
 
 const LINKS = [
@@ -19,11 +18,8 @@ const Navbar = ({ overlay = false }: { overlay?: boolean }) => {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const root = useRef<HTMLDivElement>(null);
-  const { user, roles, signOut } = useAuth();
+  const { isAdmin, signOut } = useAuth();
   const close = () => setOpen(false);
-  const dashboard = roles.includes("admin")
-    ? "/admin"
-    : roles.includes("chef") ? "/dashboard/chef" : roles.includes("extra") ? "/dashboard/extra" : "/dashboard/client";
 
   useEffect(() => {
     let last = window.scrollY;
@@ -60,7 +56,7 @@ const Navbar = ({ overlay = false }: { overlay?: boolean }) => {
     <div ref={root} onBlur={(e) => { if (open && e.relatedTarget && !root.current?.contains(e.relatedTarget)) close(); }}>
       <header className={`fixed inset-x-0 top-0 z-50 border-b transition-[transform,color,background-color,border-color] duration-300 focus-within:translate-y-0 ${hidden && !open ? "-translate-y-full" : ""} ${light ? "border-transparent text-background" : "border-border/60 bg-background/95 text-foreground backdrop-blur-md"}`}>
         <div className="site-largeur flex min-h-[72px] items-center justify-between gap-6">
-          <Link to="/" onClick={close} className={`font-serif text-[1.625rem] font-medium leading-none ${light ? "" : "text-accent"}`}>
+          <Link to="/" onClick={close} className={`whitespace-nowrap font-serif text-[1.625rem] font-medium leading-none ${light ? "" : "text-accent"}`}>
             À Votre Table
           </Link>
 
@@ -72,16 +68,15 @@ const Navbar = ({ overlay = false }: { overlay?: boolean }) => {
                 <NavLink key={l.to} to={l.to} className="lien-nav">{l.label}</NavLink>
               ),
             )}
-            {user && (
+            {isAdmin && (
               <span className="flex items-center gap-1">
-                <NotificationBell />
-                <Link to={dashboard} className="lien-nav mx-2">Mon espace</Link>
+                <Link to="/admin" className="lien-nav mx-2">Administration</Link>
                 <button type="button" onClick={() => signOut()} aria-label="Se déconnecter" className="inline-flex h-11 w-11 items-center justify-center">
                   <LogOut size={18} aria-hidden="true" />
                 </button>
               </span>
             )}
-            <Cta to="/#besoin" small tone={light ? "creme" : "pourpre"}>Décrire mon besoin</Cta>
+            {!isAdmin && <Cta to="/#besoin" small tone={light ? "creme" : "pourpre"}>Décrire mon besoin</Cta>}
           </nav>
 
           <div className="flex items-center gap-4 xl:hidden">
@@ -99,9 +94,9 @@ const Navbar = ({ overlay = false }: { overlay?: boolean }) => {
             {LINKS.map((l) => (
               <Link key={l.to} to={l.to} onClick={close} className="menu-lien">{l.label}</Link>
             ))}
-            {user && (
+            {isAdmin && (
               <>
-                <Link to={dashboard} onClick={close} className="menu-lien">Mon espace</Link>
+                <Link to="/admin" onClick={close} className="menu-lien">Administration</Link>
                 <button type="button" onClick={() => { close(); signOut(); }} className="menu-lien text-left">Se déconnecter</button>
               </>
             )}
