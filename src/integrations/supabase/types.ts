@@ -773,16 +773,19 @@ export type Database = {
           consentement: boolean
           created_at: string
           date_souhaitee: string | null
+          details: NonNullable<Json>
           email: string
+          entreprise: string | null
           id: string
           message: string | null
           nom: string
-          nombre_convives: number
+          nombre_convives: number | null
           notes_admin: string | null
           occasion: string
           statut: Database["public"]["Enums"]["project_request_status"]
-          telephone: string
-          ville_ou_code_postal: string
+          telephone: string | null
+          type_demande: string
+          ville_ou_code_postal: string | null
         }
         ComputedFields: never
         Insert: {
@@ -791,16 +794,19 @@ export type Database = {
           consentement?: boolean
           created_at?: string
           date_souhaitee?: string | null
+          details?: NonNullable<Json>
           email: string
+          entreprise?: string | null
           id?: string
           message?: string | null
           nom: string
-          nombre_convives: number
+          nombre_convives?: number | null
           notes_admin?: string | null
           occasion: string
           statut?: Database["public"]["Enums"]["project_request_status"]
-          telephone: string
-          ville_ou_code_postal: string
+          telephone?: string | null
+          type_demande?: string
+          ville_ou_code_postal?: string | null
         }
         Update: {
           allergies?: string | null
@@ -808,16 +814,19 @@ export type Database = {
           consentement?: boolean
           created_at?: string
           date_souhaitee?: string | null
+          details?: NonNullable<Json>
           email?: string
+          entreprise?: string | null
           id?: string
           message?: string | null
           nom?: string
-          nombre_convives?: number
+          nombre_convives?: number | null
           notes_admin?: string | null
           occasion?: string
           statut?: Database["public"]["Enums"]["project_request_status"]
-          telephone?: string
-          ville_ou_code_postal?: string
+          telephone?: string | null
+          type_demande?: string
+          ville_ou_code_postal?: string | null
         }
         Relationships: []
       }
