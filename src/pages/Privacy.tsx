@@ -22,12 +22,15 @@ const Privacy = () => (
       <ul>
         <li>Harry Chelly, qui traite les demandes</li>
         <li>Le chef, le traiteur ou l’extra concerné, pour les seules informations utiles à la prestation</li>
-        <li>Nos prestataires techniques : Lovable (hébergement et base de données) et Google (messagerie Gmail, polices du site)</li>
+        <li>Nos prestataires techniques : Lovable (hébergement, base de données et envoi des e-mails) et Google (messagerie Gmail, polices du site)</li>
       </ul>
-      <p>Vos données ne sont jamais vendues. Ces prestataires peuvent traiter des données hors de l’Union européenne, notamment aux États-Unis.</p>
+      <p>Vos données ne sont jamais vendues.</p>
+    </LegalSection>
+    <LegalSection title="Vos données sortent-elles de l’Union européenne ?">
+      <p>Oui, c’est possible : ces prestataires peuvent traiter des données hors de l’Union européenne, notamment aux États-Unis. Pour Lovable, ces transferts sont encadrés par les clauses contractuelles types de la Commission européenne, incluses dans son <a href="https://lovable.dev/en/data-processing-agreement" target="_blank" rel="noopener noreferrer">accord de traitement des données</a>.</p>
     </LegalSection>
     <LegalSection title="Combien de temps les gardons-nous ?">
-      <p>Une demande est conservée le temps de la traiter. Vous pouvez demander sa suppression à tout moment. Les documents de facturation sont conservés pendant la durée exigée par la loi.</p>
+      <p>Une demande sans suite est supprimée au plus tard 6 mois après notre dernier échange, dans la base comme dans la messagerie. Vous pouvez demander sa suppression à tout moment. Les documents de facturation sont conservés pendant la durée exigée par la loi.</p>
     </LegalSection>
     <LegalSection title="Quels sont vos droits ?">
       <p>Vous pouvez demander l’accès à vos données, leur correction, leur suppression, leur portabilité ou la limitation de leur utilisation. Écrivez-nous à l’adresse ci-dessus. Vous pouvez aussi adresser une réclamation à la CNIL, sur <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>.</p>

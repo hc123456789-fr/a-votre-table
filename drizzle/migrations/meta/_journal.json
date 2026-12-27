@@ -71,6 +71,13 @@
       "when": 1798382532420,
       "tag": "0009_project_requests_request_types",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798386842194,
+      "tag": "0010_project_requests_admin_delete",
+      "breakpoints": true
     }
   ]
 }

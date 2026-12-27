@@ -12,7 +12,7 @@
 - The chef response delay shown to clients comes from `CHEF_RESPONSE_DELAY` in `src/lib/services.ts`; one value keeps homepage, chef page and booking confirmation consistent.
 - `/booking/:chefId` is public; an account is required only when the visitor continues to payment (`BookingAuthStep`), because booking insert and card hold need an authenticated user.
 - The booking draft lives in sessionStorage via `src/lib/bookingDraft.ts`, which whitelists form fields and caps the restored step at the recap; card data never goes there.
-- `project_requests`: visitors may only insert (column grants + consent policy), admins read/update `statut` and `notes_admin`; form rules in `src/lib/projectRequest.ts` mirror the table constraints.
+- `project_requests`: visitors may only insert (column grants + consent policy), admins read, update `statut` and `notes_admin`, and delete a request (confirmed one by one, no automatic purge); form rules in `src/lib/projectRequest.ts` mirror the table constraints.
 - The public domain and SEO defaults live in `src/lib/site.ts` (`SITE_URL`); index.html (`__SITE_URL__` via a Vite plugin), `<Seo>` and `scripts/generate-sitemap.ts` read it, so the domain changes in one place.
 - Per-page head tags use react-helmet-async: pages render `<Seo>`, `SiteHead` sets defaults and noindex from `NOINDEX_PATH_PREFIXES`; static index.html tags carry `data-rh` so Helmet replaces rather than duplicates them.
 - `public/sitemap.xml` and the robots.txt Sitemap line are generated from `PUBLIC_STATIC_PATHS` before dev/build; edit that list, not the XML.

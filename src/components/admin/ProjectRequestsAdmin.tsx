@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Mail, Phone, MapPin, Users, CalendarDays, Euro, Sparkles } from "lucide-react";
+import { Mail, Phone, MapPin, Users, CalendarDays, Euro, Sparkles, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/ui/button";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+  AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { PROJECT_REQUEST_STATUSES, ProjectRequestStatus } from "@/lib/projectRequest";
@@ -63,6 +67,21 @@ const RequestCard = ({ request, onLog }: { request: ProjectRequestRow; onLog: (a
     onError: (e: Error) => toast({ variant: "destructive", title: "Modification impossible", description: e.message }),
   });
 
+  const remove = useMutation({
+    mutationFn: async () => {
+      // Without the right to delete, the database answers "no row" instead of an error.
+      const { data, error } = await supabase.from("project_requests").delete().eq("id", request.id).select("id");
+      if (error) throw error;
+      if (!data.length) throw new Error("La demande n’a pas été supprimée.");
+      await onLog("project_request_deleted", request.id);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: PROJECT_REQUESTS_KEY });
+      toast({ title: "Demande supprimée" });
+    },
+    onError: (e: Error) => toast({ variant: "destructive", title: "Suppression impossible", description: e.message }),
+  });
+
   const notesChanged = notes !== (request.notes_admin ?? "");
 
   return (
@@ -115,7 +134,26 @@ const RequestCard = ({ request, onLog }: { request: ProjectRequestRow; onLog: (a
       <div className="space-y-2 border-t border-border pt-4">
         <label htmlFor={`notes-${request.id}`} className="text-sm font-medium text-foreground">Notes internes</label>
         <Textarea id={`notes-${request.id}`} value={notes} maxLength={5000} onChange={e => setNotes(e.target.value)} placeholder="Chefs proposés, suite donnée..." />
-        <div className="flex justify-end">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button size="sm" variant="ghost" disabled={remove.isPending} className="rounded-lg text-destructive hover:text-destructive">
+                <Trash2 aria-hidden="true" />{remove.isPending ? "Suppression…" : "Supprimer"}
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Supprimer la demande de {request.nom} ?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Elle disparaît définitivement du site, avec vos notes. L’e-mail reçu dans Gmail reste à supprimer à part.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Annuler</AlertDialogCancel>
+                <AlertDialogAction onClick={() => remove.mutate()} className={buttonVariants({ variant: "destructive" })}>Supprimer</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
           <Button size="sm" variant="outline" disabled={!notesChanged || update.isPending} onClick={() => update.mutate({ notes_admin: notes.trim() ? notes : null })} className="rounded-lg">
             Enregistrer les notes
           </Button>
