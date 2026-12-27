@@ -19,7 +19,11 @@ const statusTone: Record<ProjectRequestStatus, string> = {
   clos: "bg-muted text-muted-foreground",
 };
 
-const TYPE_LABELS: Record<string, string> = { particulier: "Particulier", entreprise: "Entreprise", extra: "Demande d’extra", contact: "Contact" };
+const TYPE_LABELS: Record<string, string> = { particulier: "Particulier", entreprise: "Entreprise", extra: "Demande d’extra", contact: "Contact", candidature: "Candidature d’extra" };
+
+/** Applications from extras are stored as contact rows whose subject starts with "Candidature". */
+const typeOf = (r: ProjectRequestRow) =>
+  r.type_demande === "contact" && r.occasion.startsWith("Candidature") ? "candidature" : r.type_demande;
 
 const detailsOf = (r: ProjectRequestRow) =>
   Object.entries((r.details ?? {}) as Record<string, string | number>).filter(([, v]) => v !== "" && v != null);
@@ -68,7 +72,7 @@ const RequestCard = ({ request, onLog }: { request: ProjectRequestRow; onLog: (a
           <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${statusTone[request.statut as ProjectRequestStatus]}`}>
             {labelOf(request.statut)}
           </span>
-          <span className="ml-3 text-sm text-muted-foreground">{TYPE_LABELS[request.type_demande] ?? request.type_demande}</span>
+          <span className="ml-3 text-sm text-muted-foreground">{TYPE_LABELS[typeOf(request)] ?? request.type_demande}</span>
           <h2 className="font-serif text-lg font-medium text-foreground mt-2">{request.occasion} · {request.nom}{request.entreprise ? ` (${request.entreprise})` : ""}</h2>
           <p className="text-xs text-muted-foreground">
             Reçue le {new Date(request.created_at).toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}
@@ -124,19 +128,26 @@ const RequestCard = ({ request, onLog }: { request: ProjectRequestRow; onLog: (a
 const ProjectRequestsAdmin = ({ onLog }: { onLog: (action: string, id: string, details?: unknown) => Promise<void> }) => {
   const { data, isLoading, isError } = useProjectRequests();
   const [filter, setFilter] = useState<"all" | ProjectRequestStatus>("all");
-  const requests = data ?? [];
+  const [type, setType] = useState("all");
+  const requests = (data ?? []).filter(r => type === "all" || typeOf(r) === type);
   const filtered = filter === "all" ? requests : requests.filter(r => r.statut === filter);
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-4">
         <h1 className="font-serif text-3xl font-medium text-foreground">Demandes reçues ({filtered.length})</h1>
+        <div className="flex flex-wrap gap-3">
+        <select value={type} onChange={e => setType(e.target.value)} aria-label="Filtrer par type" className="text-sm border border-input bg-background rounded-lg px-3 py-2">
+          <option value="all">Tous les types</option>
+          {Object.entries(TYPE_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select>
         <select value={filter} onChange={e => setFilter(e.target.value as typeof filter)} aria-label="Filtrer par statut" className="text-sm border border-input bg-background rounded-lg px-3 py-2">
           <option value="all">Tous les statuts</option>
           {PROJECT_REQUEST_STATUSES.map(s => (
             <option key={s.value} value={s.value}>{s.label} ({requests.filter(r => r.statut === s.value).length})</option>
           ))}
         </select>
+        </div>
       </div>
       {isLoading ? (
         <p className="text-muted-foreground text-center py-12">Chargement…</p>
@@ -145,7 +156,7 @@ const ProjectRequestsAdmin = ({ onLog }: { onLog: (action: string, id: string, d
       ) : filtered.length === 0 ? (
         <div className="bg-card rounded-2xl border border-border/70 p-12 text-center">
           <Sparkles size={36} className="mx-auto text-muted-foreground/40 mb-4" aria-hidden="true" />
-          <p className="text-muted-foreground">{filter === "all" ? "Aucune demande pour le moment." : "Aucune demande avec ce statut."}</p>
+          <p className="text-muted-foreground">{filter === "all" && type === "all" ? "Aucune demande pour le moment." : "Aucune demande avec ces filtres."}</p>
         </div>
       ) : (
         <div className="space-y-4">{filtered.map(r => <RequestCard key={r.id} request={r} onLog={onLog} />)}</div>

@@ -10,6 +10,7 @@ const QUESTIONS = [
   { q: "Intervenez-vous pour les entreprises ?", a: "Oui, à Paris et en Île-de-France, pour vos repas, cocktails et réceptions. Décrivez votre besoin dans le formulaire." },
   { q: "Je suis chef ou traiteur : comment trouver un extra ?", a: "Indiquez-nous la date, le lieu, les horaires et le métier recherché. Nous cherchons les profils. La mise en relation coûte 39 € HT par extra, pour chaque mission réalisée. La rémunération de l’extra s’y ajoute." },
   { q: "Je suis chef : quelle est votre commission ?", a: "15 % HT du montant de la prestation, quand nous vous apportons un client. Elle vous est facturée. Le client ne paie aucuns frais de mise en relation." },
+  { q: "Je veux travailler comme extra : comment faire ?", a: "Remplissez le formulaire de la page « Devenir extra » : métiers, expérience, disponibilités et secteur où vous pouvez travailler. Nous vous contactons quand une mission peut vous correspondre. L’inscription est gratuite et ne garantit pas une mission." },
 ];
 
 const FAQ = () => (

@@ -113,7 +113,7 @@ const Extras = () => {
       <section className="site-largeur site-section grid items-start gap-x-24 gap-y-9 lg:grid-cols-2">
         <div>
           <h2 className="site-h2">Vos questions</h2>
-          <p className="site-texte mt-6">Vous êtes extra ? <Link to="/contact?sujet=extra" className="font-semibold underline underline-offset-4">Présentez-vous</Link> : nous vous contactons quand une mission vous correspond.</p>
+          <p className="site-texte mt-6">Vous êtes extra ? <Link to="/devenir-extra" className="font-semibold underline underline-offset-4">Proposez votre candidature</Link> : nous vous contactons quand une mission vous correspond.</p>
         </div>
         <Questions items={QUESTIONS} />
       </section>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { TextPage } from "@/components/site/SiteLayout";
 import { ConsentAndTrap, Field, LongText, SubmitRow } from "@/components/site/fields";
@@ -9,7 +9,6 @@ import { sendRequest } from "@/lib/siteRequest";
 const EMAIL = "avotretable.chefadomicile@gmail.com";
 const SUJETS: Record<string, { occasion: string; title: string; intro: string; placeholder: string }> = {
   chef: { occasion: "Chef ou traiteur", title: "Proposez vos services", intro: "Chef ou traiteur : présentez votre cuisine et le type de prestations que vous acceptez.", placeholder: "Votre parcours, votre cuisine, vos tarifs, les villes où vous vous déplacez…" },
-  extra: { occasion: "Extra", title: "Trouvez des missions", intro: "Présentez-vous : nous vous contactons quand une mission vous correspond.", placeholder: "Les postes que vous connaissez, votre expérience, vos disponibilités…" },
   autre: { occasion: "Question", title: "Contactez-nous", intro: "Une question, une demande particulière ? Écrivez-nous.", placeholder: "Votre message…" },
 };
 
@@ -19,6 +18,9 @@ const Contact = () => {
   const sujet = SUJETS[key] ?? SUJETS.autre;
   const [sent, setSent] = useState(false);
   const send = useMutation({ mutationFn: (form: HTMLFormElement) => sendRequest("contact", form), onSuccess: () => setSent(true) });
+
+  // Former link for people looking for missions: they now have their own page.
+  if (key === "extra") return <Navigate to="/devenir-extra" replace />;
 
   return (
     <TextPage title={sujet.title} intro={sujet.intro}>

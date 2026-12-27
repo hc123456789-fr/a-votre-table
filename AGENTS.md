@@ -19,3 +19,4 @@
 - Public site is a showcase (Dec 2026): no catalogue, sign-up or online booking in public navigation; former addresses redirect in `App.tsx`. Dashboards and `/admin` stay reachable for existing accounts.
 - Every public form goes through the `submit-request` backend function, which validates, stores in `project_requests` (`type_demande`, `entreprise`, `details`) and then emails the team; an email failure never fails the form. Allergies are never written in emails.
 - Brand gradients live in `src/index.css` (`--degrade-pourpre`, `--degrade-creme`, `--degrade-bouton`); public pages use the `fond-pourpre`, `fond-creme`, `btn-pourpre`, `btn-creme` classes instead of one-off colours.
+- Applications from extras (`/devenir-extra`, request type `candidature`) are stored in `project_requests` as `contact` rows whose `occasion` starts with "Candidature"; the admin page and email subject rely on that prefix.

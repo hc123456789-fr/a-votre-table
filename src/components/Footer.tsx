@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 
 const COLUMNS = [
-  { title: "Nos services", links: [["Particuliers", "/#particuliers"], ["Entreprises", "/entreprises"], ["Extras", "/extras"]] },
-  { title: "Nous rejoindre", links: [["Je suis chef ou traiteur", "/contact?sujet=chef"], ["Je cherche des missions", "/contact?sujet=extra"]] },
+  { title: "Nos services", links: [["Particuliers", "/#particuliers"], ["Entreprises", "/entreprises"], ["Trouver un extra", "/extras"]] },
+  { title: "Nous rejoindre", links: [["Je suis chef ou traiteur", "/contact?sujet=chef"], ["Devenir extra", "/devenir-extra"]] },
   { title: "Infos", links: [["Comment ça marche", "/comment-ca-marche"], ["Questions fréquentes", "/faq"], ["À propos", "/a-propos"], ["Contact", "/contact"]] },
 ] as const;
 

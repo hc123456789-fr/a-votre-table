@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
+import { useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
 import { Link } from "react-router-dom";
 
 const Label = ({ id, label, required }: { id: string; label: string; required?: boolean }) => (
@@ -22,6 +22,34 @@ export const Choice = ({ label, name, options, required }: { label: string; name
         {options.map((o) => <option key={o}>{o}</option>)}
       </select>
     </div>
+  );
+};
+
+/** Several choices under one name; when required, at least one box must be ticked. */
+export const Boxes = ({ label, name, options, required }: { label: string; name: string; options: string[]; required?: boolean }) => {
+  const first = useRef<HTMLInputElement>(null);
+  const [picked, setPicked] = useState<string[]>([]);
+  const missing = Boolean(required) && picked.length === 0;
+  useEffect(() => first.current?.setCustomValidity(missing ? "Cochez au moins une case." : ""), [missing]);
+  return (
+    <fieldset>
+      <legend className="champ-label">{label}{!required && <span className="font-normal">, facultatif</span>}</legend>
+      <div className="grid gap-x-5 sm:grid-cols-2">
+        {options.map((o, i) => (
+          <label key={o} className="flex min-h-[44px] cursor-pointer items-center gap-3 text-base">
+            <input
+              ref={i === 0 ? first : undefined}
+              type="checkbox"
+              name={name}
+              value={o}
+              onChange={(e) => setPicked((all) => (e.target.checked ? [...all, o] : all.filter((x) => x !== o)))}
+              className="h-5 w-5 shrink-0 accent-[hsl(var(--bordeaux-vif))]"
+            />
+            {o}
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 };
 

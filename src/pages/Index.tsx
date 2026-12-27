@@ -108,9 +108,19 @@ const Index = () => {
         </div>
       </section>
 
-      <Steps heading="Un message, et nous cherchons pour vous" steps={STEPS} />
+      <section className="site-largeur site-section grid items-end gap-x-24 gap-y-7 lg:grid-cols-2">
+        <div>
+          <h2 className="site-h2">Vous cherchez des missions ?</h2>
+          <p className="site-texte mt-5">Commis, service, bar, plonge : présentez-vous une fois, nous vous contactons quand une mission peut vous correspondre.</p>
+        </div>
+        <div className="lg:justify-self-end">
+          <Link to="/devenir-extra" className="btn-site btn-pourpre">Devenir extra</Link>
+        </div>
+      </section>
 
-      <section id="besoin" className="fond-creme">
+      <div className="fond-creme"><Steps heading="Un message, et nous cherchons pour vous" steps={STEPS} /></div>
+
+      <section id="besoin">
         <div className="site-largeur site-section grid items-start gap-x-24 gap-y-9 lg:grid-cols-2">
           <div>
             <h2 className="site-h2">Décrivez votre besoin</h2>

@@ -7,7 +7,8 @@ import NotificationBell from "@/components/NotificationBell";
 const LINKS = [
   { label: "Particuliers", to: "/#particuliers" },
   { label: "Entreprises", to: "/entreprises" },
-  { label: "Extras", to: "/extras" },
+  { label: "Trouver un extra", to: "/extras" },
+  { label: "Devenir extra", to: "/devenir-extra" },
   { label: "Comment ça marche", to: "/comment-ca-marche" },
 ];
 
@@ -26,7 +27,7 @@ const Navbar = () => {
           À Votre Table
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Navigation principale" className="hidden items-center gap-6 xl:flex">
           {LINKS.map((l) =>
             l.to.includes("#") ? (
               <Link key={l.to} to={l.to} className="py-3 font-medium hover:underline hover:underline-offset-8">{l.label}</Link>
@@ -48,13 +49,13 @@ const Navbar = () => {
           <Link to="/#besoin" className="btn-site btn-pourpre">Décrire mon besoin</Link>
         </nav>
 
-        <button type="button" onClick={() => setOpen(!open)} aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={open} className="-mr-3 inline-flex h-12 w-12 items-center justify-center lg:hidden">
+        <button type="button" onClick={() => setOpen(!open)} aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={open} className="-mr-3 inline-flex h-12 w-12 items-center justify-center xl:hidden">
           {open ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
         </button>
       </div>
 
       {open && (
-        <nav aria-label="Menu mobile" className="site-largeur flex flex-col pb-6 text-xl lg:hidden">
+        <nav aria-label="Menu mobile" className="site-largeur flex flex-col pb-6 text-xl xl:hidden">
           {LINKS.map((l) => (
             <Link key={l.to} to={l.to} onClick={close} className="border-b border-border py-4">{l.label}</Link>
           ))}

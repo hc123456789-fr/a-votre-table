@@ -40,12 +40,21 @@ const schema = z.discriminatedUnion("type", [
     remuneration: optionalNumber(500), entreprise: optional(160), telephone: text(30, 6),
   }),
   z.object({ type: z.literal("contact"), ...contact, occasion: text(100), message: text(2000), telephone: optional(30) }),
+  z.object({
+    type: z.literal("candidature"), ...contact, metiers: text(200), disponibilites: text(200), experience: text(60),
+    ville: text(100, 2), telephone: text(30, 6),
+  }),
 ]);
 type Demande = z.output<typeof schema>;
 
 const toRow = (d: Demande) => {
   const base = { type_demande: d.type, nom: d.nom, email: d.email, telephone: d.telephone, message: d.message, consentement: true };
   if (d.type === "contact") return { ...base, occasion: d.occasion };
+  if (d.type === "candidature") {
+    // Stored as a contact row: the table only knows four types. The admin page recognises it by this prefix.
+    const details = { "Métiers": d.metiers, "Disponibilités": d.disponibilites, "Expérience": d.experience };
+    return { ...base, type_demande: "contact" as const, occasion: "Candidature d’extra", ville_ou_code_postal: d.ville, details };
+  }
   if (d.type === "extra") {
     const details = Object.fromEntries(Object.entries({
       "Nombre d’extras": d.nombre, "Heure de début": d.heure, "Durée": `${d.duree} h`,
@@ -72,7 +81,7 @@ const header = (s: string) =>
 const emailBody = (r: Row) => {
   const lines: [string, unknown][] = [
     ["Demande", r.occasion], ["Nom", r.nom], ["Entreprise", r.entreprise], ["E-mail", r.email], ["Téléphone", r.telephone],
-    ["Ville", r.ville_ou_code_postal], ["Date", r.date_souhaitee], ["Convives", r.nombre_convives],
+    ["Lieu", r.ville_ou_code_postal], ["Date", r.date_souhaitee], ["Convives", r.nombre_convives],
     ["Budget par personne", r.budget_indicatif != null ? `${r.budget_indicatif} €` : null],
     ...Object.entries((r.details as Record<string, unknown>) ?? {}),
     ["Allergies ou régimes", r.allergies ? "renseignés, à lire dans l’administration du site" : null],
@@ -85,7 +94,7 @@ const sendEmail = async (r: Row): Promise<boolean> => {
   const lovableKey = Deno.env.get("LOVABLE_API_KEY");
   const gmailKey = Deno.env.get("GOOGLE_MAIL_API_KEY");
   if (!lovableKey || !gmailKey) return false;
-  const subject = ["Nouvelle demande", r.occasion, r.ville_ou_code_postal].filter(Boolean).join(" · ");
+  const subject = [r.occasion.startsWith("Candidature") ? null : "Nouvelle demande", r.occasion, r.ville_ou_code_postal].filter(Boolean).join(" · ");
   const mime = [
     `To: ${RECIPIENT}`, `Reply-To: ${r.email}`, `Subject: ${header(subject)}`, "MIME-Version: 1.0",
     "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: base64", "",

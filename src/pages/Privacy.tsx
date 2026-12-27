@@ -14,6 +14,10 @@ const Privacy = () => (
       <p>Quand vous remplissez un formulaire, nous enregistrons les informations que vous y indiquez : votre projet, vos coordonnées et votre message. Nous les utilisons uniquement pour répondre à votre demande et vous proposer un chef, un traiteur ou un extra. Les champs facultatifs sont signalés ; les autres sont nécessaires pour vous répondre.</p>
       <p>La base légale est votre consentement, donné en cochant la case du formulaire. Vous pouvez le retirer à tout moment en nous écrivant. Si vous indiquez une allergie ou un régime, limitez-vous à ce qui est utile au repas.</p>
     </LegalSection>
+    <LegalSection title="Vous candidatez comme extra ?">
+      <p>Nous enregistrons vos coordonnées, vos métiers, votre expérience, vos disponibilités et le secteur où vous pouvez travailler. Ces informations servent uniquement à évaluer votre candidature et à vous proposer des missions. Nous les transmettons à un chef ou à un traiteur seulement pour une mission qui peut vous correspondre.</p>
+      <p>Nous gardons votre candidature 2 ans au plus après notre dernier échange, pour vous proposer d’autres missions. Vous pouvez demander sa suppression à tout moment. N’indiquez ni numéro de sécurité sociale, ni coordonnées bancaires, ni information sur votre santé ou votre famille.</p>
+    </LegalSection>
     <LegalSection title="Qui reçoit vos données ?">
       <ul>
         <li>Harry Chelly, qui traite les demandes</li>
