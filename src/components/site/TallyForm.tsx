@@ -7,9 +7,10 @@ declare global {
 const SCRIPT = "https://tally.so/widgets/embed.js";
 
 /** Formulaire Tally intégré. La hauteur suit le contenu ; Make reçoit la réponse depuis Tally, rien ne passe par le site. */
-const TallyForm = ({ formId, title }: { formId: string; title: string }) => {
+const TallyForm = ({ formId, title, profil }: { formId: string; title: string; profil?: "Particulier" | "Entreprise" | "Chef ou traiteur" }) => {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const profilQuery = profil ? `profil=${encodeURIComponent(profil)}` : "";
 
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
@@ -44,7 +45,7 @@ const TallyForm = ({ formId, title }: { formId: string; title: string }) => {
       {!loaded && !failed && <p role="status" className="pb-4">Chargement du formulaire…</p>}
       {!failed && (
         <iframe
-          data-tally-src={`https://tally.so/embed/${formId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`}
+          data-tally-src={`https://tally.so/embed/${formId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1${profilQuery ? `&${profilQuery}` : ""}`}
           title={title}
           width="100%"
           height={900}
@@ -53,7 +54,7 @@ const TallyForm = ({ formId, title }: { formId: string; title: string }) => {
       )}
       <p className="mt-4 text-base">
         Le formulaire ne s’affiche pas ?{" "}
-        <a href={`https://tally.so/r/${formId}`} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+        <a href={`https://tally.so/r/${formId}${profilQuery ? `?${profilQuery}` : ""}`} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
           Ouvrez-le dans un nouvel onglet
         </a>.
       </p>

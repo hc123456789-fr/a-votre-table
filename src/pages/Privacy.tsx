@@ -26,7 +26,7 @@ const Privacy = () => (
       <ul>
         <li>Harry Chelly, qui traite les demandes</li>
         <li>Le chef, le traiteur ou l’extra concerné, pour les seules informations utiles à la prestation</li>
-        <li>Nos prestataires techniques&nbsp;: Lovable (hébergement, demandes des clients et envoi des e-mails), Google (messagerie Gmail, polices du site), Tally (formulaires des chefs et des extras), Make (transmission des réponses), Notion (suivi des chefs et des candidatures) et Calendly (prise de rendez-vous)</li>
+        <li>Nos prestataires techniques&nbsp;: Lovable (hébergement, formulaire de contact et envoi de ses e-mails), Google (messagerie Gmail, polices du site), Tally (formulaires des demandes, des chefs et des extras), Make (transmission des réponses et e-mails de confirmation), Notion (suivi des demandes, des chefs et des candidatures) et Calendly (prise de rendez-vous)</li>
       </ul>
       <p>Vos données ne sont jamais vendues.</p>
     </LegalSection>
@@ -34,7 +34,7 @@ const Privacy = () => (
       <p>Oui, c’est possible. Tally conserve les réponses en Europe, mais certains de ses sous-traitants sont situés ailleurs. Calendly conserve ses données aux États-Unis. Lovable, Google, Make et Notion peuvent aussi en traiter hors de l’Union européenne. Lovable, Make, Notion et Calendly indiquent s’appuyer pour cela sur les clauses contractuelles types de la Commission européenne. Vous pouvez nous écrire pour en savoir plus.</p>
     </LegalSection>
     <LegalSection title="Combien de temps les gardons-nous ?">
-      <p>Une demande sans suite est supprimée au plus tard 6 mois après notre dernier échange, dans la base comme dans la messagerie. Vous pouvez demander sa suppression à tout moment. Les documents de facturation sont conservés pendant la durée exigée par la loi.</p>
+      <p>Une demande sans suite est supprimée au plus tard 6 mois après notre dernier échange, dans nos outils de suivi, dans Tally et dans la messagerie. Vous pouvez demander sa suppression à tout moment. Les documents de facturation sont conservés pendant la durée exigée par la loi.</p>
     </LegalSection>
     <LegalSection title="Quels sont vos droits ?">
       <p>Vous pouvez demander l’accès à vos données, leur correction, leur suppression, leur portabilité ou la limitation de leur utilisation. Écrivez-nous à l’adresse ci-dessus. Vous pouvez aussi adresser une réclamation à la CNIL, sur <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>.</p>
@@ -58,7 +58,7 @@ const Privacy = () => (
       </p>
     </LegalSection>
     <LegalSection title="Cookies et polices">
-      <p>Notre hébergeur dépose un cookie strictement nécessaire, qui garantit que chaque page provient de la même version du site et expire sous 7 jours. Les formulaires des chefs et des extras, ainsi que l’agenda de prise de rendez-vous, s’affichent depuis les sites de Tally et de Calendly, qui peuvent déposer leurs propres cookies. Les polices sont téléchargées depuis Google, qui reçoit alors votre adresse IP.</p>
+      <p>Notre hébergeur dépose un cookie strictement nécessaire, qui garantit que chaque page provient de la même version du site et expire sous 7 jours. Les formulaires de demande, des chefs et des extras, ainsi que l’agenda de prise de rendez-vous, s’affichent depuis les sites de Tally et de Calendly, qui peuvent déposer leurs propres cookies. Les polices sont téléchargées depuis Google, qui reçoit alors votre adresse IP.</p>
     </LegalSection>
   </TextPage>
 );

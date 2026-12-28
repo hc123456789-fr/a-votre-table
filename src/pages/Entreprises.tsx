@@ -2,7 +2,7 @@ import SiteLayout from "@/components/site/SiteLayout";
 import PageHero from "@/components/site/PageHero";
 import Steps from "@/components/site/Steps";
 import Questions from "@/components/site/Questions";
-import RequestForm from "@/components/site/RequestForm";
+import TallyForm from "@/components/site/TallyForm";
 import Cta from "@/components/site/Cta";
 import Cadre from "@/components/site/Cadre";
 import { Titre } from "@/components/site/Mots";
@@ -88,7 +88,7 @@ const Entreprises = () => (
             <li>Y a-t-il des horaires ou des règles d’accès au bâtiment&nbsp;?</li>
           </ul>
         </div>
-        <div className="carte-form"><RequestForm profil="entreprise" /></div>
+        <div className="carte-form"><TallyForm formId="e5Lqgx" title="Formulaire de demande" profil="Entreprise" /></div>
       </div>
     </section>
 

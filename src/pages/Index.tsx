@@ -1,16 +1,14 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import SiteLayout from "@/components/site/SiteLayout";
 import PageHero from "@/components/site/PageHero";
 import Recit from "@/components/site/Recit";
 import type { Step } from "@/components/site/Steps";
-import RequestForm from "@/components/site/RequestForm";
+import TallyForm from "@/components/site/TallyForm";
 import Cadre from "@/components/site/Cadre";
 import Cta from "@/components/site/Cta";
 import { Phrase, Titre } from "@/components/site/Mots";
 import Seo from "@/components/Seo";
-import type { Profil } from "@/lib/siteRequest";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_IMAGE_PATH, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 import brigade from "@/assets/site/brigade-large.jpg";
 import chezSoi from "@/assets/site/chez-soi.jpg";
@@ -46,7 +44,6 @@ const RECIT: [Step, Step, Step, Step] = [
 ];
 
 const Index = () => {
-  const [profil, setProfil] = useState<Profil>("particulier");
   return (
     <SiteLayout>
       <Seo title={DEFAULT_TITLE} description={DEFAULT_DESCRIPTION} path="/" jsonLd={ORGANIZATION_JSON_LD} />
@@ -88,7 +85,7 @@ const Index = () => {
           <Titre>Chez vous, vous restez à table</Titre>
           <p className="site-texte">Le chef vient cuisiner chez vous un repas décidé ensemble&nbsp;: le nombre de convives, les goûts, les allergies, le budget.</p>
           <p className="site-texte">Vous ne payez aucuns frais de mise en relation.</p>
-          <Cta to="/#besoin" onClick={() => setProfil("particulier")} className="mt-2">Organiser un repas</Cta>
+          <Cta to="/#besoin" className="mt-2">Organiser un repas</Cta>
         </div>
       </section>
 
@@ -145,7 +142,7 @@ const Index = () => {
             <Titre>Décrivez votre besoin</Titre>
             <p className="site-texte mt-5">Quelques lignes suffisent. Vous n’avez pas besoin de créer un compte.</p>
           </div>
-          <div className="carte-form"><RequestForm profil={profil} onProfilChange={setProfil} /></div>
+          <div className="carte-form"><TallyForm formId="e5Lqgx" title="Formulaire de demande" profil="Particulier" /></div>
         </div>
       </section>
     </SiteLayout>

@@ -1,15 +1,13 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import SiteLayout from "@/components/site/SiteLayout";
 import PageHero from "@/components/site/PageHero";
 import Steps from "@/components/site/Steps";
 import Questions from "@/components/site/Questions";
-import RequestForm from "@/components/site/RequestForm";
+import TallyForm from "@/components/site/TallyForm";
 import Cta from "@/components/site/Cta";
 import Cadre from "@/components/site/Cadre";
 import { Titre } from "@/components/site/Mots";
 import Seo from "@/components/Seo";
-import { extrasPricing } from "@/lib/extrasPricing";
 import brigade from "@/assets/site/brigade-large.jpg";
 import commis from "@/assets/site/commis.jpg";
 
@@ -40,11 +38,7 @@ const QUESTIONS = [
   { q: "Dans quelle zone cherchez-vous des extras ?", a: "À Paris et en Île-de-France. Indiquez la ville de la mission dans votre demande." },
 ];
 
-const euros = (n: number) => `${n.toLocaleString("fr-FR")} € HT`;
-
 const Extras = () => {
-  const [n, setN] = useState(1);
-  const price = extrasPricing(n);
   return (
     <SiteLayout>
       <Seo
@@ -103,14 +97,9 @@ const Extras = () => {
           <div>
             <Titre>Demandez un extra</Titre>
             <p className="site-texte mt-5">Décrivez votre besoin. Vous n’avez pas besoin de créer un compte.</p>
-            <div aria-live="polite" className="mt-9 max-w-[440px] border-b border-foreground/25">
-              <p className="pb-4 font-semibold">Pour {n} extra{n > 1 ? "s" : ""} dans le mois</p>
-              <p className="flex justify-between gap-6 border-t border-foreground/25 py-4"><span>À l’unité</span><span className="font-semibold tabular-nums">{euros(price.unite)}</span></p>
-              <p className="flex justify-between gap-6 border-t border-foreground/25 py-4"><span>Avec l’abonnement</span><span className="font-semibold tabular-nums">{euros(price.abonnement)}</span></p>
-            </div>
-            <p className="mt-4 max-w-[440px] text-base">Hors rémunération des extras. Le pack se chiffre avec vous.</p>
+            <p className="site-texte mt-5">Indiquez le nombre d'extras : le formulaire affiche aussitôt le prix à l'unité et avec l'abonnement.</p>
           </div>
-          <div className="carte-form"><RequestForm profil="extra" onExtrasChange={setN} /></div>
+          <div className="carte-form"><TallyForm formId="e5Lqgx" title="Formulaire de demande" profil="Chef ou traiteur" /></div>
         </div>
       </section>
 
